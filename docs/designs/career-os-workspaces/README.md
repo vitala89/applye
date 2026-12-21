@@ -72,9 +72,13 @@ Mermaid only (no UI layout, no new deployment topology requiring draw.io/Excalid
 - Two simultaneous product workspaces: **Job Search** and **Professional Work**.
 - Shared capability plane (Career Profile, Evidence, Skills, Goals, L&D, Communication Profile, AI).
 - Multiple employer profiles / historical Professional Work spaces with deny-by-default isolation.
-- Product skill metadata contracts, workspace scope, progressive reference loading, Personal Voice.
-- Explicit privacy-preserving Workloom → Applye transfer (never automatic sync).
-- Threat model, evals, and roadmap reprioritization favoring Professional Work MVP after foundations.
+- Mandatory Rust authorization gate before `ai_run` dispatch; fail-closed skill compatibility policies.
+- CLI adapter threat coverage; deny sensitive Professional Work packs to CLI until isolation verified.
+- Confirm ≠ share / egress consent; workspace-scoped caches; in-flight cancel on employer switch.
+- Product skill metadata, progressive multi-reference loading, Personal Voice.
+- Explicit privacy-preserving Workloom → Applye transfer (never automatic sync); Workloom workflows
+  marked proposed until Particula pilot validation.
+- Threat model, negative security acceptance cases, evals, and roadmap reconciliation.
 
 ## Non-goals (this design PR)
 
@@ -91,10 +95,15 @@ See [acceptance-criteria.md](acceptance-criteria.md) and draft ADRs. Highest lev
 
 1. Accept **Workspace** as a product shell over logical contexts (recommended) vs new physical libraries now.
 2. Accept **two skill planes** (product vs development-agent) with hard permission separation.
-3. Accept roadmap reconciliation: finish Career Evidence persistence → Skills audit design (this) →
-   minimal workspace shell → Professional Work MVP, without abandoning Company/Network sequence.
-4. Approve threat-model constraints before any Professional Work persistence slice.
-5. Defer live Workloom content import until a separate approved transfer design revision.
+3. Accept the **mandatory Rust authorization gate** closing arbitrary `ai_run` prompt bypass, with
+   fail-closed explicit policies for all existing Product Skills.
+4. Accept CLI isolation rules: deny sensitive Professional Work context to Claude Code / Codex until
+   verified.
+5. Accept confirm ≠ share, egress consent, and cache/in-flight rules on employer switch.
+6. Accept roadmap reconciliation: CE persistence → auth gate/policies → workspace shell →
+   Professional Work MVP, without abandoning Company/Network sequence.
+7. Defer live Workloom content import; treat Workloom skills as proposed until Particula pilot
+   validation is recorded.
 
 ## Approval record
 

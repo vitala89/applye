@@ -44,6 +44,29 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-21, Career OS design review findings (PR #617)
+
+- **Status:** complete for documentation revision; still blocked on Owner approval for implementation
+- **Agent/tool:** Cursor Cloud Agent
+- **Branch:** `cursor/career-os-workspace-design-08a2`
+- **Pull request:** [#617](https://github.com/vitala89/applye/pull/617)
+- **Objective:** Address Design First review findings: auth gate before `ai_run`, CLI adapter threat
+  model, fail-closed skill policies, confirm≠share, CE lifecycle correction, English Coach
+  multi-reference loading, Workloom proposed vs Particula-validated, negative security AC;
+  reconcile diagrams/ADRs/roadmap/slices. Docs only.
+- **Completed:** Updated threat model, skill-optimization, workspace design, inventory, ADRs
+  0008–0010, diagrams (skill-runtime, evidence-confirm, workloom-transfer), acceptance N1–N13,
+  test strategy, first slices, roadmap, README/product/current-state pointers.
+- **Not completed:** Owner approval; production code; merge.
+- **Validation:** attribution via clean commit; Prettier on changed Markdown; `git diff --check`;
+  CI re-checked after push (record actual conclusion in PR).
+- **Privacy/security impact:** Design strengthens mandatory Rust authorization, CLI denies for
+  sensitive Professional Work packs until isolation verified, and separate egress consent. No runtime
+  change in this PR.
+- **Next first action:** Independent review + Owner approval of the revised design SHA; then
+  implementation only after explicit approval. Land #597 separately.
+- **Evidence:** design package under `docs/designs/career-os-workspaces/`; PR #617.
+
 ### 2026-12-21, Career OS workspaces & AI Skills design
 
 - **Status:** complete for design-only deliverable; blocked on Owner approval for implementation
@@ -63,7 +86,8 @@ Before a watch can be marked complete:
   `docs/product/feature-briefs/career-os-workspaces-ai-skills.md`, `FEATURE_INDEX.md`,
   `CURRENT_STATE.md`, `ROADMAP.md`, this log.
 - **Validation:** documentation-only gates (attribution, file-size, application-boundaries, format,
-  `git diff --check`) recorded in the PR after run.
+  `git diff --check`) recorded in the PR after run. Later CI failed on injected `Co-authored-by`;
+  rewritten clean commit `67e025a1` then passed CI before review-findings revision.
 - **Privacy/security impact:** Design introduces threat model for employer isolation and AI skills;
   no runtime change. Workloom private content was read only as skill/docs inventory via API; not
   copied into Applye product skills beyond generalized sketches.

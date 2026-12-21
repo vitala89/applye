@@ -6,33 +6,45 @@ this PR.
 
 ## Risk tiers
 
-| Area                           | Risk     | Test emphasis                                        |
-| ------------------------------ | -------- | ---------------------------------------------------- |
-| Employer / workspace isolation | Critical | Negative access tests, fixture DBs with two profiles |
-| Career Evidence confirmation   | High     | Domain unit + persistence contract (existing design) |
-| Skill routing / permissions    | High     | Unit + integration; adversarial skill ids            |
-| Prompt injection               | High     | Synthetic eval fixtures; no live PII                 |
-| Import/export / transfer       | High     | Contract + manual review checklist                   |
-| Token / latency                | Medium   | Benchmark harness with fixtures                      |
-| Workspace navigation a11y      | Medium   | Component + keyboard manual                          |
-| Expression skills quality      | Medium   | Versioned eval sets; human spot-check                |
+| Area                                           | Risk     | Test emphasis                                             |
+| ---------------------------------------------- | -------- | --------------------------------------------------------- |
+| Authorization gate / arbitrary `ai_run` bypass | Critical | N1–N2; IPC contract tests                                 |
+| Employer / workspace isolation                 | Critical | Negative access tests; N3–N4; two-profile fixtures        |
+| CLI adapter isolation                          | Critical | N5; filesystem/MCP/tool/network assertions                |
+| Confirm vs share / egress                      | Critical | N6; consent matrix                                        |
+| Cache / in-flight on switch                    | High     | N7–N8                                                     |
+| Career Evidence lifecycle                      | High     | Distinct draft vs proposal initials; persistence contract |
+| Skill routing / metadata fail-closed           | High     | Unit + integration; N2                                    |
+| Prompt injection                               | High     | N9–N10; synthetic evals                                   |
+| Import/export / transfer                       | High     | N11; contract + manual checklist                          |
+| English Coach multi-reference modes            | Medium   | N12; composition fixtures                                 |
+| Workloom validation claims                     | Medium   | N13; docs/process                                         |
+| Token / latency                                | Medium   | Benchmark harness with fixtures                           |
+| Workspace navigation a11y                      | Medium   | Component + keyboard manual                               |
+| Expression skills quality                      | Medium   | Versioned eval sets; human spot-check                     |
+
+Negative IDs N1–N13 are defined in [acceptance-criteria.md](acceptance-criteria.md).
 
 ## Test layers (when implementing)
 
 ### Unit / domain
 
 - Workspace/context pack selection pure functions.
-- Permission deny/allow matrices.
-- Career Evidence lifecycle (already present) remains green.
-- Frontmatter metadata parse (new fields).
+- Permission deny/allow matrices (including fail-closed metadata).
+- Career Evidence lifecycle: `draft` and `proposal` are distinct initials (already in core specs).
+- Frontmatter security-critical parse (new fields).
 - Router allowlist resolution.
+- Provider-class deny for CLI + sensitive Professional Work packs.
 
 ### Integration / contract
 
 - Gateway queries include `employer_profile_id` predicates.
 - IPC payloads reject cross-profile ids.
-- Skill render fails closed on `PermissionDenied` / budget exceeded.
+- Dispatch rejects unbound / arbitrary prompts (N1).
+- Skill render/dispatch fails closed on `PermissionDenied` / `SkillMetadataInvalid` / budget exceeded.
+- Egress consent required separately from confirmation (N6).
 - Output schema validation for JSON skills.
+- Cache keys include workspace + employer context; switch invalidates (N7–N8).
 
 ### E2E / accessibility
 
@@ -57,7 +69,8 @@ this PR.
 
 - Deterministic routes for known intents.
 - LLM fallback (if enabled) cannot pick skills outside allowlist.
-- Progressive reference load: only declared section included (assert prompt composition).
+- Progressive reference load: all references required by the selected mode included; unused modes
+  omitted (assert prompt composition; N12).
 
 ### AI output schema validation
 

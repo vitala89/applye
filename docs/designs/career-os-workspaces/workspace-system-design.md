@@ -98,14 +98,28 @@ profile’s private notes to Job Search AI by default.
 - Backup/restore continues to cover the whole local DB (existing VACUUM INTO path); per-profile
   export is a later privacy-preserving export slice.
 
-## Career Evidence confirmation
+## Career Evidence confirmation (aligned with `libs/core` lifecycle)
 
-See [diagrams/evidence-confirm.mmd](diagrams/evidence-confirm.mmd). Unchanged lifecycle from #590:
+See [diagrams/evidence-confirm.mmd](diagrams/evidence-confirm.mmd). Matches #590 /
+`career-evidence.ts`:
 
-`draft` → `proposal` → `confirmed` | `rejected`.
+- **Distinct initial states:** user-written text starts as `draft` via `draftCareerEvidence`
+  (origin `user`). AI or import inference starts as `proposal` via `proposeCareerEvidence`
+  (origin `ai` | `import`). There is **no** transition that turns a draft into a proposal or vice
+  versa as a required step.
+- From either initial state the user may `confirmCareerEvidence` → `confirmed` (usable as a local
+  fact) or `rejectCareerEvidence` → `rejected` (retained, not a fact).
+- Origin is independent of review state. AI/imports cannot self-confirm.
 
-Professional Work achievements and Workloom imports enter as `proposal` or `draft`, never as
-silent facts. AI and imports cannot self-confirm.
+Professional Work achievements: user-authored → `draft`; AI-suggested or imported → `proposal`.
+Never silent facts.
+
+### Confirmation is not authorization to share
+
+Confirming Career Evidence only updates local review state. It does **not** authorize egress to a
+provider, CLI adapter, export file, Workloom transfer, or another Employer Profile. Share requires
+separate explicit consent (destination, scope, purpose). See [threat-model.md](threat-model.md) §13
+and ADR-0010.
 
 ## Workspace-specific AI context
 
@@ -118,12 +132,23 @@ Deny-by-default context packs:
 | `shared-career`     | Confirmed Evidence, goals, Communication Profile                         | Unconfirmed proposals; raw imports |
 | `learning`          | Lesson state, phrase banks user opted in                                 | Employer secrets                   |
 
-Permissions and pack assembly are enforced in Rust/application code, not prompt text alone.
+Permissions and pack assembly are enforced in the Rust authorization gate before dispatch, not by
+prompt text alone. Sensitive Professional Work packs are denied to CLI adapters until isolation is
+verified ([threat-model.md](threat-model.md) §12).
+
+### Caches and in-flight requests on context switch
+
+- AI result caches, prompt-cache prefixes, and compressed packs are **workspace- and
+  employer-scoped**.
+- When the user switches Active Professional Context or workspace: do not serve another context’s
+  cache; cancel or fail in-flight requests authorized under the previous context (`ContextSwitched`).
 
 ## Local-first persistence and export/import
 
 - New Professional Work tables require a future approved persistence design (not this PR’s code).
-- Export packs are user-initiated, reviewed file manifests, redaction warnings, and explicit scopes.
+- Export packs are user-initiated, reviewed file manifests, redaction warnings, **egress consent**,
+  and explicit scopes. Employer-authorized transfer (when claimed) is recorded separately from
+  Career Evidence confirmation.
 - Import treats files as untrusted; schema validation; no instruction override (see threat model).
 
 ## Desktop / Web / Mobile

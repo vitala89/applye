@@ -51,10 +51,12 @@ Available from either workspace with consistent domain meaning:
 ## Workloom boundary (non-negotiable)
 
 - Workloom remains a personal Markdown-first system for daily work, learning, experiments, and
-  validation of AI Skills.
+  **future** validation of AI Skills (Particula pilot), distinct from merely documenting proposals.
 - **Do not** develop a separate Workloom desktop application.
-- Validated workflows may become Applye features via Design First → Owner approval.
-- Transfer of permitted professional evidence is **explicitly user-initiated and reviewed**.
+- **Proposed** Workloom workflows may inform Applye design; only **pilot-validated** workflows should
+  be described as validated. Promotion still requires Design First → Owner approval.
+- Transfer of permitted professional evidence is **explicitly user-initiated and reviewed**, with
+  egress consent separate from Career Evidence confirmation.
 - **Never** automatically synchronize private or employer-related data.
 - Workloom Git must not become an Applye import source by default.
 

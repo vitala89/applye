@@ -1,14 +1,17 @@
 stateDiagram-v2
-  [*] --> Draft: user draftCareerEvidence
+  [*] --> Draft: user draftCareerEvidence origin user
   [*] --> Proposal: AI or import proposeCareerEvidence
   Draft --> Confirmed: confirmCareerEvidence
   Proposal --> Confirmed: confirmCareerEvidence
   Draft --> Rejected: rejectCareerEvidence
   Proposal --> Rejected: rejectCareerEvidence
-  Confirmed --> [*]: usable as fact
-  Rejected --> [*]: not usable as fact
+  Confirmed --> [*]: local fact only not share consent
+  Rejected --> [*]: not a fact
+  note right of Draft
+    Distinct initial state.
+    No required path Draft to Proposal.
+  end note
   note right of Proposal
-    Professional Work achievements
-    and Workloom imports enter here
-    or as Draft — never auto-confirmed
+    Distinct initial state.
+    Workloom imports and AI suggestions enter here.
   end note

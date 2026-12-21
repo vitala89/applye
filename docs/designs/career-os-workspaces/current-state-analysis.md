@@ -51,7 +51,12 @@ runtime. Structure: `companies/`, `personal/`, `skills/`, `templates/`, privacy 
 roadmap W0–W6. Explicit privacy: no employer secrets in Git; local workspace for journals;
 AI drafts only; no automatic sync.
 
-Reusable product-oriented skills observed:
+**Validation status:** Skills and templates below are **proposed** Workloom workflows. They are not
+Applye-validated. A future **Particula** personal onboarding pilot (Workloom W1) may produce
+validation evidence for individual workflows; until then, do not claim dogfooding-validated product
+readiness in Applye.
+
+Reusable product-oriented skills observed (proposed):
 
 | Workloom skill                   | Depth                   | Applye overlap                                                     |
 | -------------------------------- | ----------------------- | ------------------------------------------------------------------ |

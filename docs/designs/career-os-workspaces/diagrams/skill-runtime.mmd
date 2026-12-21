@@ -2,18 +2,26 @@ sequenceDiagram
   participant U as User
   participant UI as Desktop UI
   participant App as Application store
-  participant Perm as Permission check Rust
+  participant Gate as Rust authorization gate
   participant Sk as Skill render
-  participant AI as Provider or CLI
+  participant AI as Provider API or CLI
 
   U->>UI: Invoke skill or intent
-  UI->>App: Select skill id and resource refs
-  App->>Perm: Request context pack
-  alt denied or over budget
-    Perm-->>UI: Structured error
+  UI->>App: skill id resourceRefs workspace context
+  App->>Gate: Authorize dispatch
+  alt raw or missing skill binding
+    Gate-->>UI: Deny arbitrary prompt bypass
+  else metadata invalid or missing security fields
+    Gate-->>UI: SkillMetadataInvalid fail closed
+  else permission provider or egress denied
+    Gate-->>UI: Structured deny
+  else CLI denied for sensitive Professional Work pack
+    Gate-->>UI: ProviderClassDenied
+  else context switched mid-flight
+    Gate-->>UI: ContextSwitched cancel
   else allowed
-    Perm->>Sk: Render with trusted prefs plus untrusted inputs labeled
-    Sk->>AI: Opt-in call
+    Gate->>Sk: Render labeled untrusted inputs
+    Sk->>AI: Opt-in dispatch only after gate
     AI-->>UI: Proposal draft
-    U->>UI: Accept edit or discard
+    U->>UI: Edit discard confirm fact or separate share consent
   end

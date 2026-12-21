@@ -19,6 +19,7 @@ employment status, plus shared career capabilities.
 4. Shared capabilities (Career Profile, Evidence, Skills/competencies, Goals, L&D, Communication
    Profile, AI Assistance) are single domain concepts consumed by both workspaces.
 5. Workloom remains a separate Markdown-first lab; no Workloom desktop app; no automatic sync.
+   Documented Workloom skills are proposed until a Particula pilot records validation.
 
 ## Consequences
 

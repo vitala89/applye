@@ -1,0 +1,12 @@
+flowchart TB
+  DB[(Local SQLite)]
+  DB --> SharedData[Shared: Profile Evidence Goals Communication L and D]
+  DB --> EmpA[Employer Profile A journals meetings onboarding]
+  DB --> EmpB[Employer Profile B journals meetings onboarding]
+  Active[Active Professional Context] -->|allows| EmpA
+  Active -.->|deny by default| EmpB
+  JobAI[Job Search AI pack] --> SharedData
+  JobAI -.->|deny| EmpA
+  JobAI -.->|deny| EmpB
+  PwAI[Professional Work AI pack] --> SharedData
+  PwAI --> Active

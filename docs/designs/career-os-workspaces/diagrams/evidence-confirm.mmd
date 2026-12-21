@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> Draft: user draftCareerEvidence
+  [*] --> Proposal: AI or import proposeCareerEvidence
+  Draft --> Confirmed: confirmCareerEvidence
+  Proposal --> Confirmed: confirmCareerEvidence
+  Draft --> Rejected: rejectCareerEvidence
+  Proposal --> Rejected: rejectCareerEvidence
+  Confirmed --> [*]: usable as fact
+  Rejected --> [*]: not usable as fact
+  note right of Proposal
+    Professional Work achievements
+    and Workloom imports enter here
+    or as Draft — never auto-confirmed
+  end note

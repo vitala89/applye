@@ -1,0 +1,10 @@
+flowchart LR
+  WL[Workloom local files] -->|user selects| Wizard[Transfer wizard]
+  Wizard --> Review[Human review and redaction]
+  Review --> Map{Map target}
+  Map -->|achievement claim| Prop[Career Evidence proposal]
+  Map -->|journal| DraftJ[Journal draft]
+  Map -->|cancel| Stop[No write]
+  Prop --> Confirm[User confirmEvidence later]
+  DraftJ --> Edit[User edits in Professional Work]
+  Note[No filesystem watcher / no auto sync] -.-> Wizard

@@ -1,0 +1,39 @@
+flowchart TB
+  subgraph shared [Shared capabilities]
+    CI[Career Intelligence]
+    LD[Learning and Development]
+    CP[Communication Profile]
+    AI[AI Assistance]
+    EP[Evidence and Provenance]
+  end
+
+  subgraph js [Job Search Workspace]
+    JD[Job Discovery]
+    AT[Application Tracking]
+    DOC[Documents]
+    CO[Company Intelligence - future]
+    NET[Network Intelligence - future]
+    IV[Interview Intelligence - partial]
+  end
+
+  subgraph pw [Professional Work Workspace]
+    PP[Professional Practice - proposed]
+    EO[Employer Onboarding]
+    JN[Journal and Tasks]
+    MT[Meetings and Rituals]
+    AR[Achievements and Review Prep]
+  end
+
+  js --> CI
+  js --> AI
+  js --> EP
+  pw --> CI
+  pw --> LD
+  pw --> CP
+  pw --> AI
+  pw --> EP
+  IV --> LD
+  PP --> EO
+  PP --> JN
+  PP --> MT
+  PP --> AR

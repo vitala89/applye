@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph product [Product Skills plane]
+    MD[libs/skills Markdown]
+    RS[Rust skills.rs render]
+    RUN[ai_run provider or CLI]
+    MD --> RS --> RUN
+  end
+
+  subgraph agent [Development-agent Skills plane]
+    AIF[.claude/skills AIF]
+    CUR[Cursor rules and skills]
+    AIF -.->|maintainers only| Repo[Applye repository]
+    CUR -.->|maintainers only| Repo
+  end
+
+  subgraph workloom [Workloom Skills plane]
+    WL[Workloom skills Markdown]
+    LOCAL[Owner local workspace]
+    WL -.->|pilot validation| LOCAL
+  end
+
+  WL -.->|explicit reviewed transfer later| MD
+  product -.->|must not load| AIF
+  agent -.->|must not read| DB[(User career SQLite)]

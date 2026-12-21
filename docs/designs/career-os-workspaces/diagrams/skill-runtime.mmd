@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant U as User
+  participant UI as Desktop UI
+  participant App as Application store
+  participant Perm as Permission check Rust
+  participant Sk as Skill render
+  participant AI as Provider or CLI
+
+  U->>UI: Invoke skill or intent
+  UI->>App: Select skill id and resource refs
+  App->>Perm: Request context pack
+  alt denied or over budget
+    Perm-->>UI: Structured error
+  else allowed
+    Perm->>Sk: Render with trusted prefs plus untrusted inputs labeled
+    Sk->>AI: Opt-in call
+    AI-->>UI: Proposal draft
+    U->>UI: Accept edit or discard
+  end

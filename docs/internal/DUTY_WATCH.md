@@ -44,6 +44,38 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-21, Career OS workspaces & AI Skills design
+
+- **Status:** complete for design-only deliverable; blocked on Owner approval for implementation
+- **Agent/tool:** Cursor Cloud Agent
+- **Branch:** `cursor/career-os-workspace-design-08a2`
+- **Pull request:** [#617](https://github.com/vitala89/applye/pull/617)
+- **Objective:** Design First package for Career Intelligence OS dual workspaces, Product Skills
+  audit/optimization, Workloom boundary, threat model, test/eval plan, and reconciled roadmap.
+  Stop without production implementation.
+- **Completed:** Discovery against `main` (`d8e6044b` lineage), open PRs (noted #597 conflicted),
+  Workloom inventory via GitHub API (git clone unavailable), design docs under
+  `docs/designs/career-os-workspaces/`, draft ADRs 0008–0010, inactive skill sketches, feature brief,
+  FEATURE_INDEX / CURRENT_STATE / ROADMAP pointers, this watch entry.
+- **Not completed:** Owner approval; production code; wiring skills into `skills.rs`; Workloom content
+  copy into the binary; merge of #597.
+- **Files or packages changed:** docs only under `docs/designs/career-os-workspaces/`,
+  `docs/product/feature-briefs/career-os-workspaces-ai-skills.md`, `FEATURE_INDEX.md`,
+  `CURRENT_STATE.md`, `ROADMAP.md`, this log.
+- **Validation:** documentation-only gates (attribution, file-size, application-boundaries, format,
+  `git diff --check`) recorded in the PR after run.
+- **Privacy/security impact:** Design introduces threat model for employer isolation and AI skills;
+  no runtime change. Workloom private content was read only as skill/docs inventory via API; not
+  copied into Applye product skills beyond generalized sketches.
+- **Decisions and assumptions:** Workspace as shell (recommended); extend existing skill runtime;
+  Vitalii Voice → Personal Voice; no second agent runtime; no auto-sync with Workloom.
+- **Risks or compatibility impact:** CURRENT_STATE was stale relative to #610/#611/#597 — corrected
+  in this PR. Reprioritization toward Professional Work MVP needs Owner ack in design approval.
+- **Open issues or blockers:** Owner approval of design revision; #597 merge conflicts.
+- **Next first action:** Owner reviews design PR, records approval SHA (or requested revisions);
+  separately resolve and land #597.
+- **Evidence:** `docs/designs/career-os-workspaces/README.md` status Pending Owner approval.
+
 ### 2026-11-20, compact public web changelog
 
 - **Status:** implementation ready for review, production-build and browser verification pending.

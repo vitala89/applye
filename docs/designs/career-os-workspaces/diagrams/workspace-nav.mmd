@@ -1,0 +1,9 @@
+flowchart LR
+  User[User] --> Shell[Desktop chrome]
+  Shell --> WS{Workspace switcher}
+  WS -->|always available| JS[Job Search routes]
+  WS -->|always available| PW[Professional Work routes]
+  JS --> Shared[Shared Profile / Evidence / Goals]
+  PW --> Shared
+  PW --> Active[Active Employer Profile context]
+  Shell --> A11y[Accessible name state focus]

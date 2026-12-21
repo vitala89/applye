@@ -6,24 +6,26 @@ this PR.
 
 ## Risk tiers
 
-| Area                                           | Risk     | Test emphasis                                             |
-| ---------------------------------------------- | -------- | --------------------------------------------------------- |
-| Authorization gate / arbitrary `ai_run` bypass | Critical | N1–N2; IPC contract tests                                 |
-| Employer / workspace isolation                 | Critical | Negative access tests; N3–N4; two-profile fixtures        |
-| CLI adapter isolation                          | Critical | N5; filesystem/MCP/tool/network assertions                |
-| Confirm vs share / egress                      | Critical | N6; consent matrix                                        |
-| Cache / in-flight on switch                    | High     | N7–N8                                                     |
-| Career Evidence lifecycle                      | High     | Distinct draft vs proposal initials; persistence contract |
-| Skill routing / metadata fail-closed           | High     | Unit + integration; N2                                    |
-| Prompt injection                               | High     | N9–N10; synthetic evals                                   |
-| Import/export / transfer                       | High     | N11; contract + manual checklist                          |
-| English Coach multi-reference modes            | Medium   | N12; composition fixtures                                 |
-| Workloom validation claims                     | Medium   | N13; docs/process                                         |
-| Token / latency                                | Medium   | Benchmark harness with fixtures                           |
-| Workspace navigation a11y                      | Medium   | Component + keyboard manual                               |
-| Expression skills quality                      | Medium   | Versioned eval sets; human spot-check                     |
+| Area                                             | Risk     | Test emphasis                                             |
+| ------------------------------------------------ | -------- | --------------------------------------------------------- |
+| Authorization gate / arbitrary `ai_run` bypass   | Critical | N1–N2; N20; IPC contract tests                            |
+| Ticket binding / tamper / replay / stale consent | Critical | N14–N17                                                   |
+| Employer / workspace isolation                   | Critical | Negative access tests; N3–N4; two-profile fixtures        |
+| CLI sensitivity across workspaces                | Critical | N5; N18–N19; filesystem/MCP/tool/network assertions       |
+| Confirm vs share / egress                        | Critical | N6; N16; consent matrix                                   |
+| Cache / in-flight on switch                      | High     | N7–N8; N19                                                |
+| Atomic skill/caller cutover                      | High     | N21; migration regression list                            |
+| Career Evidence lifecycle                        | High     | Distinct draft vs proposal initials; persistence contract |
+| Skill routing / metadata fail-closed             | High     | Unit + integration; N2                                    |
+| Prompt injection                                 | High     | N9–N10; synthetic evals                                   |
+| Import/export / transfer                         | High     | N11; contract + manual checklist                          |
+| English Coach multi-reference modes              | Medium   | N12; composition fixtures                                 |
+| Workloom validation claims                       | Medium   | N13; docs/process                                         |
+| Token / latency                                  | Medium   | Benchmark harness with fixtures                           |
+| Workspace navigation a11y                        | Medium   | Component + keyboard manual                               |
+| Expression skills quality                        | Medium   | Versioned eval sets; human spot-check                     |
 
-Negative IDs N1–N13 are defined in [acceptance-criteria.md](acceptance-criteria.md).
+Negative IDs N1–N21 are defined in [acceptance-criteria.md](acceptance-criteria.md).
 
 ## Test layers (when implementing)
 

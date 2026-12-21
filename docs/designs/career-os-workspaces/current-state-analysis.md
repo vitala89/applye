@@ -122,4 +122,5 @@ useful UX contracts for Professional Work MVP — as **design references**, not 
 
 - Resolve #597 conflicts and land Career Evidence persistence before Professional Work data.
 - Approve or amend this design’s workspace and skill-plane decisions before any shell UI work.
-- Treat Workloom as validation lab; promote workflows only after Design First approval.
+- Treat Workloom as a proposal and future validation lab; promote workflows only after Particula
+  pilot evidence and Design First approval.

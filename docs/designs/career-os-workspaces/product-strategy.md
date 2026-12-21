@@ -25,7 +25,8 @@ Maps largely to today’s desktop product plus accepted Career/Company/Network/I
 
 ### Professional Work Workspace
 
-New product surface validated in Workloom Markdown pilot:
+New product surface **proposed** from Workloom Markdown workflows (not yet pilot-validated in
+Applye; Particula W1 validation is future):
 
 - Employer Onboarding (30/60/90) — distinct from Job Search Onboarding
 - Daily Journal and Personal Tasks

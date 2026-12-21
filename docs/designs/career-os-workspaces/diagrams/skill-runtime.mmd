@@ -7,21 +7,26 @@ sequenceDiagram
   participant AI as Provider API or CLI
 
   U->>UI: Invoke skill or intent
-  UI->>App: skill id resourceRefs workspace context
-  App->>Gate: Authorize dispatch
-  alt raw or missing skill binding
+  UI->>App: skill id resourceRefs workspace context provider
+  App->>Gate: Authorize and bind ticket
+  alt raw prompts or missing skill binding
     Gate-->>UI: Deny arbitrary prompt bypass
-  else metadata invalid or missing security fields
+  else metadata invalid
     Gate-->>UI: SkillMetadataInvalid fail closed
-  else permission provider or egress denied
-    Gate-->>UI: Structured deny
-  else CLI denied for sensitive Professional Work pack
+  else sensitivity denies CLI including shared evidence
     Gate-->>UI: ProviderClassDenied
+  else stale revoked or mismatched consent
+    Gate-->>UI: EgressConsentStale
+  else payload changed after approve
+    Gate-->>UI: PayloadDigestMismatch
+  else replayed or invalid ticket
+    Gate-->>UI: AuthorizationReplay or AuthorizationInvalid
   else context switched mid-flight
     Gate-->>UI: ContextSwitched cancel
   else allowed
-    Gate->>Sk: Render labeled untrusted inputs
-    Sk->>AI: Opt-in dispatch only after gate
+    Gate->>Sk: Render inside gate
+    Gate->>Gate: Issue single-use bound ticket
+    Sk->>AI: Dispatch only with ticket
     AI-->>UI: Proposal draft
     U->>UI: Edit discard confirm fact or separate share consent
   end

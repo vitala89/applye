@@ -28,7 +28,7 @@ roadmap. No production implementation.
 | ----------------- | --------------------------------------------------------------------------------------------- |
 | **Strengths**     | Shipped job-search desktop; versioned skills; CE domain; Design First culture; Workloom pilot |
 | **Weaknesses**    | CE persistence not on main; CURRENT_STATE drift; no workspace shell; skill metadata limited   |
-| **Opportunities** | Dogfood Professional Work; promote validated skills; deepen L&D/#611 without new runtime      |
+| **Opportunities** | Dogfood Professional Work after Particula pilot evidence; deepen L&D/#611 without new runtime |
 | **Threats**       | Cross-employer leaks; prompt injection; scope explosion; abandoning Company track perception  |
 
 ## RACI

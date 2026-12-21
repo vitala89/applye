@@ -38,20 +38,50 @@ Proposed order (all fail closed):
 
 1. Resolve **skill id** (or deny anonymous/raw prompt requests).
 2. Load and validate **security-critical metadata** (workspaces, permissions, provider_classes,
-   max_input_tokens, untrusted_inputs). Missing or invalid → `SkillMetadataInvalid` / deny.
+   max_input_tokens, untrusted_inputs, sensitivity_ceiling). Missing or invalid →
+   `SkillMetadataInvalid` / deny.
 3. Check **workspace** and **Active Professional Context** against the skill’s allowlist.
-4. Assemble **context pack** from explicit `resourceRefs` + permitted shared data only.
-5. Check **provider class** (`api` | `cli:claude` | `cli:codex`): Professional Work sensitive packs
-   denied to CLI until isolation review passes ([threat-model.md](threat-model.md) §12).
-6. Check **egress consent** for this destination (confirmation of Career Evidence ≠ consent).
-7. Enforce **token budget**; render skill with labeled untrusted inputs.
-8. Only then call provider HTTP or CLI adapter.
+4. Assemble **context pack** from explicit `resourceRefs` + permitted shared data only; compute
+   pack **sensitivity** and **provenance** (see threat model §12).
+5. Check **provider class** (`api` | `cli:claude` | `cli:codex`) against sensitivity/provenance
+   rules — not merely against which workspace chrome is visible. Workspace switching must never
+   reclassify or bypass this check.
+6. Check **egress consent** for this destination (confirmation of Career Evidence ≠ consent);
+   reject **stale** consent (expired, revoked, or bound to a different destination/scope).
+7. Enforce **token budget**; render skill with labeled untrusted inputs **inside** the gate.
+8. Issue a short-lived, single-use **authorization ticket** bound to the exact approved skill,
+   payload digest, context identifiers, provider class, and destination.
+9. Dispatch only with that ticket; then invalidate it.
 
-See [diagrams/skill-runtime.mmd](diagrams/skill-runtime.mmd).
+See [diagrams/skill-runtime.mmd](diagrams/skill-runtime.mmd) and
+[ai-caller-migration.md](ai-caller-migration.md).
 
-Frontend must not be able to bypass steps 1–7 by invoking `ai_run` with hand-built prompts. The
-preferred shape is a skill-centric command (e.g. authorize-and-run) or an `ai_run` that rejects
-requests lacking a gate token / skill binding produced in-process.
+### Authorization ticket binding
+
+The ticket (or equivalent in-process binding) must bind at least:
+
+| Bound field                               | Purpose                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `skill_id`                                | Exact Product Skill approved                                            |
+| `payload_digest`                          | Hash of context vars / resourceRefs / rendered inputs the gate approved |
+| `workspace` + Active Professional Context | Context that was authorized                                             |
+| `provider_class` + destination            | API provider id or CLI adapter id                                       |
+| `consent_id` + consent expiry             | Egress consent that matched this destination/scope                      |
+| `nonce` / single-use flag                 | Prevent replay                                                          |
+| `issued_at` / TTL                         | Bound lifetime                                                          |
+
+**Reject (fail closed):**
+
+- Modified payload after approval (digest mismatch).
+- Replayed or already-consumed ticket.
+- Invalid / forged / missing ticket.
+- Stale, revoked, or differently-scoped consent.
+- Provider/destination different from the bound one.
+- Context switch that invalidates the bound Active Professional Context.
+
+Frontend must not bypass the gate by invoking `ai_run` with hand-built prompts. Preferred shape:
+skill-centric authorize-and-run IPC. If `ai_run` remains, it accepts only a gate-issued ticket and
+refuses free-form `systemPrompt` / `userPrompt` from the webview.
 
 ## Proposed skill package layout (post-approval)
 
@@ -78,7 +108,8 @@ workspaces: [professional-work]
 permissions:
   - professional-work.journal.read_selected
   - shared.communication-profile.read
-provider_classes: [api] # cli denied until isolation verified for this pack
+provider_classes: [api] # cli only if sensitivity rules permit
+sensitivity_ceiling: professional-work.employer-notes
 inputs:
   - name: yesterday
   - name: today
@@ -98,20 +129,22 @@ grant itself access.
 ### Explicit compatibility policies (existing 19 Product Skills)
 
 Do **not** treat empty permissions as “allow everything.” Each shipped skill gets an **explicit
-compatibility policy** recorded in design and enforced in code:
+compatibility policy** — full catalog, caller migration, and **atomic cutover**:
+[ai-caller-migration.md](ai-caller-migration.md).
 
-| Policy field       | Rule                                                                        |
-| ------------------ | --------------------------------------------------------------------------- |
-| `workspaces`       | Explicit list (typically `[job-search]` for current skills)                 |
-| `permissions`      | Explicit minimum set for that skill’s real inputs (e.g. profile + job text) |
-| `provider_classes` | Explicit allowlist; may include `cli:*` only where threat model allows      |
-| `max_input_tokens` | Explicit positive budget                                                    |
-| `untrusted_inputs` | Explicit names of fields treated as untrusted data                          |
+| Policy field          | Rule                                                                        |
+| --------------------- | --------------------------------------------------------------------------- |
+| `workspaces`          | Explicit list (typically `[job-search]` for current skills)                 |
+| `permissions`         | Explicit minimum set for that skill’s real inputs (e.g. profile + job text) |
+| `provider_classes`    | Explicit allowlist; CLI only where sensitivity/provenance rules allow       |
+| `sensitivity_ceiling` | Max pack sensitivity the skill may assemble                                 |
+| `max_input_tokens`    | Explicit positive budget                                                    |
+| `untrusted_inputs`    | Explicit names of fields treated as untrusted data                          |
 
-**Cutover:** Until a skill’s policy is present and valid, that skill **fails closed** (cannot
-dispatch) rather than running under implicit legacy allow. Migration may land policies for all 19
-skills in the first authorization-gate slice so Job Search does not regress. Unknown non-security
-keys may still be ignored; security-critical keys may not.
+**Cutover:** Atomic — all 19 policies + gate + caller migration land together (or under a global
+flag that disables the old path entirely). No mixed raw `ai_run` + gated production mode. Until a
+skill’s policy is present and valid, that skill **fails closed**. Unknown non-security keys may
+still be ignored; security-critical keys may not.
 
 ## Discovery and routing
 
@@ -173,7 +206,8 @@ before/after with eval fixtures ([test-strategy.md](test-strategy.md)).
 ## Error handling
 
 Structured errors (proposed): `SkillNotFound`, `SkillMetadataInvalid`, `PermissionDenied`,
-`ProviderClassDenied`, `EgressConsentRequired`, `ContextBudgetExceeded`, `UntrustedContentRejected`,
+`ProviderClassDenied`, `EgressConsentRequired`, `EgressConsentStale`, `AuthorizationInvalid`,
+`AuthorizationReplay`, `PayloadDigestMismatch`, `ContextBudgetExceeded`, `UntrustedContentRejected`,
 `OutputSchemaInvalid`, `ContextSwitched`, `ProviderFailed`, `Cancelled`.
 
 UI maps these to i18n strings; no raw provider payloads in logs.

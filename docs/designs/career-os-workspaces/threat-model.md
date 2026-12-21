@@ -140,18 +140,35 @@ workspace, skill, context-pack, provider/CLI mode, and egress checks succeed (se
 - Prompt or response retention in vendor CLI logs outside Applye.
 - Configuration drift when vendors change flags (docs note re-verify before edits).
 
+**Sensitivity and provenance (apply across all workspaces)**
+
+CLI eligibility is decided by **data sensitivity and provenance of the assembled pack**, not by
+which workspace chrome is selected. Switching Job Search ↔ Professional Work must never bypass or
+downgrade these rules.
+
+| Sensitivity class (examples)       | Includes                                                                         | CLI until isolation verified                              |
+| ---------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `synthetic` / empty                | Fixtures, ping                                                                   | Allowed under gate                                        |
+| `job-search.profile-jd`            | Compact profile + selected JD / scoring inputs                                   | Allowed under current CLI mitigations + gate              |
+| `shared.career-evidence`           | Confirmed Career Evidence, goals, Communication Profile used as AI context       | **Denied** to CLI (treat as sensitive shared career data) |
+| `shared.derived-from-evidence`     | Compressed/derived packs built from confirmed Evidence or employer-linked claims | **Denied** to CLI                                         |
+| `professional-work.employer-notes` | Journals, 1:1s, meetings, onboarding notes, colleague-identifying content        | **Denied** to CLI                                         |
+
+Provenance matters: `ai` / `import` proposals in a pack do not lower sensitivity; employer-scoped
+provenance never becomes CLI-eligible via a Job Search workspace switch.
+
 **Design rules (proposed, mandatory for Career OS)**
 
 1. Treat CLI adapters as a distinct **provider class** in the Rust authorization gate (`AiMode::Cli`).
-2. **Deny** sensitive Professional Work context packs (journals, 1:1s, meeting notes, employer
-   onboarding notes, colleague-identifying content) to CLI adapters until a recorded isolation
-   review verifies: no unintended filesystem access, no MCP/tool execution for product calls,
-   network limited to the vendor’s model endpoint as documented, and config cannot widen access
-   for that invocation.
-3. Until that review passes, Professional Work AI that needs those packs uses **API mode only**, or
-   does not run.
-4. Job Search skills may continue on CLI under current mitigations, still subject to the same
-   authorization gate (skill id, workspace, context pack, budgets).
+2. Enforce the sensitivity table above for **every** skill and workspace. Deny CLI when the pack
+   ceiling is `shared.career-evidence`, `shared.derived-from-evidence`, or
+   `professional-work.employer-notes` until a recorded isolation review verifies: no unintended
+   filesystem access, no MCP/tool execution for product calls, network limited to the vendor’s
+   model endpoint as documented, and config cannot widen access for that invocation.
+3. Until that review passes, any skill whose pack hits a denied ceiling uses **API mode only**, or
+   does not run — including Job Search UI that pulled Shared Career Evidence into context.
+4. Job Search skills that stay within `job-search.profile-jd` may continue on CLI under current
+   mitigations, still subject to the full authorization gate and ticket binding.
 5. Re-verify vendor CLI flags before any adapter change; document residual risk in the
    implementation PR.
 

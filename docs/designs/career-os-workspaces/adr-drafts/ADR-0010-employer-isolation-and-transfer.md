@@ -30,6 +30,8 @@ employer boundaries. Career Evidence confirmation must not be mistaken for permi
 9. **Workspace-scoped caches** key on workspace + Active Professional Context (+ skill). On switch:
    do not reuse foreign cache entries; cancel or fail in-flight requests authorized under the prior
    context.
+10. CLI eligibility for any pack (including Shared Career Evidence pulled into Job Search) follows
+    sensitivity/provenance rules; switching workspace does not bypass them.
 
 ## Consequences
 

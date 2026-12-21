@@ -7,27 +7,27 @@ design PR itself.
 
 Prefer small PRs rather than one XL change. Order matters for security.
 
-### Slice A — Authorization gate + explicit skill compatibility policies
+### Slice A — Authorization gate + atomic caller/skill cutover
 
-**In scope**
+**In scope** (see [ai-caller-migration.md](ai-caller-migration.md))
 
 - Mandatory Rust authorization boundary before provider/CLI dispatch.
-- Reject arbitrary frontend prompt requests that bypass skill/workspace/context/provider/egress
-  checks (close today’s `AiRequest` prompt-bypass shape, or bind `ai_run` to in-process gate
-  tokens only).
-- Explicit compatibility policies for **all 19** existing Product Skills (workspaces, permissions,
-  `provider_classes`, budgets, `untrusted_inputs`). Missing/invalid security-critical metadata
-  fails closed.
-- Structured errors including `SkillMetadataInvalid`, `ProviderClassDenied`, `EgressConsentRequired`,
-  `ContextSwitched`.
-- Unit/contract tests for N1–N2 and baseline Job Search skill dispatch still succeeding with
-  policies present.
+- Single-use tickets bound to skill, payload digest, context, provider, destination; reject
+  tamper, replay, invalid tickets, stale consent (N14–N17).
+- Reject arbitrary frontend prompt requests (close today’s `AiRequest` prompt-bypass).
+- Explicit compatibility policies for **all 19** Product Skills including `sensitivity_ceiling`.
+- Migrate **all** `AiService` / `renderSkill` / `ai_run` callers; **atomic cutover** — no mixed
+  raw + gated production path (N20–N21).
+- Structured errors including `SkillMetadataInvalid`, `ProviderClassDenied`,
+  `EgressConsentStale`, `AuthorizationReplay`, `PayloadDigestMismatch`, `ContextSwitched`.
+- Regression coverage for existing Job Search AI workflows listed in the migration doc.
+- Unit/contract tests for N1–N2, N14–N21.
 - No new Markdown Product Skills wired into `skill_source`.
 
 **Out of scope**
 
 - Professional Work features, journal tables, English Coach pack, Workloom import.
-- Enabling CLI for Professional Work sensitive packs (blocked until isolation review).
+- Enabling CLI for packs at denied sensitivity ceilings (blocked until isolation review).
 
 **Depends on:** Owner approval of this design.
 
@@ -37,7 +37,9 @@ Prefer small PRs rather than one XL change. Order matters for security.
 
 - Recorded verification of Claude Code and Codex adapters: filesystem, sandbox, MCP/tools, network,
   configuration boundaries against threat model §12.
-- Keep deny of sensitive Professional Work context to CLI until verification passes.
+- Enforce sensitivity/provenance CLI denies for Shared Career Evidence, derived packs, and
+  Professional Work employer notes across **all** workspaces (N18–N19); workspace switch cannot
+  bypass.
 
 **Out of scope**
 

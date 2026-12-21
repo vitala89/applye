@@ -32,6 +32,7 @@ repository development-agent skills with end-user product skills.
 | [workspace-system-design.md](workspace-system-design.md) | DDD, navigation, data ownership, isolation, platforms      |
 | [ai-skills-inventory.md](ai-skills-inventory.md)         | Applye + Workloom inventory and migration mapping          |
 | [skill-optimization.md](skill-optimization.md)           | Modular skill architecture and token optimization          |
+| [ai-caller-migration.md](ai-caller-migration.md)         | AiService/ai_run caller migration and atomic cutover       |
 | [threat-model.md](threat-model.md)                       | Security, privacy, AI safety                               |
 | [test-strategy.md](test-strategy.md)                     | Risk-based tests and AI evaluation plan                    |
 | [roadmap.md](roadmap.md)                                 | Dependency-aware roadmap reconciled with current sequence  |
@@ -95,10 +96,11 @@ See [acceptance-criteria.md](acceptance-criteria.md) and draft ADRs. Highest lev
 
 1. Accept **Workspace** as a product shell over logical contexts (recommended) vs new physical libraries now.
 2. Accept **two skill planes** (product vs development-agent) with hard permission separation.
-3. Accept the **mandatory Rust authorization gate** closing arbitrary `ai_run` prompt bypass, with
-   fail-closed explicit policies for all existing Product Skills.
-4. Accept CLI isolation rules: deny sensitive Professional Work context to Claude Code / Codex until
-   verified.
+3. Accept the **mandatory Rust authorization gate** with ticket binding (skill/payload/context/
+   provider/destination) and fail-closed explicit policies for all 19 Product Skills, plus atomic
+   caller cutover.
+4. Accept CLI isolation rules by **sensitivity/provenance** (including Shared Career Evidence), not
+   workspace chrome alone; deny until verified.
 5. Accept confirm ≠ share, egress consent, and cache/in-flight rules on employer switch.
 6. Accept roadmap reconciliation: CE persistence → auth gate/policies → workspace shell →
    Professional Work MVP, without abandoning Company/Network sequence.

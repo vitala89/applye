@@ -44,6 +44,23 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-22, Career OS design remaining security findings (PR #617)
+
+- **Status:** complete for documentation revision; awaiting Owner review
+- **Branch:** `cursor/career-os-workspace-design-08a2`
+- **Pull request:** [#617](https://github.com/vitala89/applye/pull/617)
+- **Objective:** Address remaining design findings: authorization ticket binding; CLI sensitivity
+  across workspaces including Shared Evidence; AiService/ai_run atomic cutover migration; fix
+  premature Workloom “validated” claim; extend N14–N21; reconcile ADRs/slices.
+- **Completed:** Updates to skill-optimization, threat-model, ai-caller-migration.md (new),
+  product-strategy, acceptance, test strategy, first-minimal-slice, ADR-0009/0010, skill-runtime
+  diagram, README/Duty Watch.
+- **Not completed:** Owner approval; production implementation; merge.
+- **Validation:** Prettier on changed Markdown; attribution clean commit; `git diff --check`; CI
+  after push (record conclusion when available).
+- **Next first action:** Owner review of revised design SHA; do not merge as runtime approval.
+- **Evidence:** PR #617.
+
 ### 2026-12-21, Career OS design review findings (PR #617)
 
 - **Status:** complete for documentation revision; still blocked on Owner approval for implementation

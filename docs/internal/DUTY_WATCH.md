@@ -44,6 +44,20 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-22, Career OS design approval recorded (#617)
+
+- **Status:** complete for approval record; implementation not started
+- **Branch:** `cursor/record-career-os-design-approval-08a2`
+- **Objective:** Record Owner merge of [#617](https://github.com/vitala89/applye/pull/617) as
+  approval of design revision `52144d7ce092834367574b8df98cb016f39273c3` (2026-12-22 Europe/Berlin).
+  Update CURRENT_STATE, FEATURE_INDEX, feature brief, design README approval table.
+- **Completed:** Approval record and operational state pointers.
+- **Not completed:** No runtime implementation; #597 still open.
+- **Validation:** docs formatting/attribution on the approval record PR.
+- **Next first action:** Resolve and land Career Evidence desktop persistence (#597), then Career OS
+  Slice A (auth gate + atomic skill/caller cutover) from the approved design.
+- **Evidence:** design README Status Approved for `52144d7ce092834367574b8df98cb016f39273c3`.
+
 ### 2026-12-22, Career OS design remaining security findings (PR #617)
 
 - **Status:** complete for documentation revision; awaiting Owner review

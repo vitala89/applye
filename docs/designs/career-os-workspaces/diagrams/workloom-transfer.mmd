@@ -1,0 +1,14 @@
+flowchart LR
+  WL[Workloom local files] -->|user selects| Wizard[Transfer wizard]
+  Wizard --> Review[Human review and redaction]
+  Review --> Egress[Explicit egress consent]
+  Egress --> Map{Map target}
+  Map -->|user authored claim| Draft[Career Evidence draft]
+  Map -->|imported inference| Prop[Career Evidence proposal]
+  Map -->|journal| DraftJ[Journal draft]
+  Map -->|cancel| Stop[No write]
+  Draft --> Confirm[confirmEvidence local fact only]
+  Prop --> Confirm
+  Confirm -.->|does not imply| Share[Separate share or provider consent]
+  DraftJ --> Edit[User edits in Professional Work]
+  Note[No filesystem watcher / no auto sync] -.-> Wizard

@@ -25,7 +25,7 @@ This is the lens through which every other principle is read — not a slogan, a
   context, history, and real priorities — the user has those. So the AI prepares material and gives
   honest assessment; the person judges and acts.
 - This is why the app **never auto-submits**, why the HR check is a blunt honest mirror rather than a
-  gatekeeper, why prep produces study-cards the user *learns from* (not "AI does the interview for you"),
+  gatekeeper, why prep produces study-cards the user _learns from_ (not "AI does the interview for you"),
   and why desktop workflows remain local/BYOK while every web or hosted data boundary is explicit: the user's career is never silently handed to a black box.
 - Deliberately anti-hype. The AI is an excellent assistant and a poor judge of someone's life.
   Applye is honest about that line — which is exactly why engineers can trust it.
@@ -47,6 +47,7 @@ This is the lens through which every other principle is read — not a slogan, a
 - **Privacy & legality first.** Especially relevant for German / EU context (GDPR, visa situation). No scraping of closed job boards.
 
 ### Decision filter (every architectural choice must pass)
+
 1. Does it improve the job search?
 2. Does it respect user privacy?
 3. For desktop work: does it preserve local-first operation? For web work: is the cloud boundary explicit and justified?
@@ -97,29 +98,43 @@ Desktop and web should share domain language, pure rules and use cases through N
 that improves cohesion, while keeping infrastructure adapters separate.
 
 See:
+
 - `docs/product/WEB_PRODUCT_STRATEGY.md` — candidate web product and monetization strategy; not committed scope by itself.
 - `docs/product/decisions/ADR-0006-career-company-network-interview-intelligence.md`
 - `docs/product/decisions/ADR-0007-web-backend-platform.md`
 - `docs/product/feature-briefs/career-company-network-interview-intelligence.md`
 - `docs/product/feature-briefs/ai-first-learning-career-development.md` — proposed extension; no change to execution order.
 - `docs/domain-architecture.md`
+- `docs/designs/career-os-workspaces/README.md` — **proposed** Career OS dual-workspace + Product Skills
+  System Design (Job Search + Professional Work, Workloom boundary, threat model, reconciled roadmap).
+  Not approved for implementation until the Owner records an approval SHA. Does not authorize a
+  Workloom desktop app or automatic sync.
+
+### Career OS workspaces (proposed)
+
+Applye targets a Career Intelligence OS with two simultaneous workspaces (Job Search and
+Professional Work) and shared career capabilities. Professional Work and reusable Product Skills are
+strategic priorities after Career Evidence foundations. See the design package for the dependency-aware
+sequence and explicit reconciliation with Company/Network milestones. Until approval, agents must not
+implement workspace shells, new skill runtime metadata, or Professional Work persistence from that
+design.
 
 ---
 
 ## 2. Tech Stack
 
-| Layer | Choice | Why |
-|---|---|---|
-| Desktop shell | **Tauri 2** | Tiny binary, secure native shell |
-| Frontend | **Angular + TypeScript** | Shared frontend stack across desktop and web |
-| State | **SignalStore (NgRx)** | Existing stack |
-| Desktop backend | **Rust (Tauri commands)** | Keys, AI dispatch, files, local DB access |
-| Desktop database | **SQLite** (via `rusqlite`/`sqlx` in Rust) | One file, zero-config, local-first |
-| Web backend (planned) | **Cloudflare Workers + TypeScript + Hono** | Edge-native HTTP/API layer with first-class TypeScript support |
-| Web data (planned) | **D1 initially + R2 for objects** | Low-ops Cloudflare-native persistence; repository boundaries keep PostgreSQL via Hyperdrive available later |
-| Drag & drop | **Angular CDK Drag and Drop** | Official, no extra deps, canonical kanban pattern |
-| Key storage | **OS keychain** (`keyring` crate) | Keys never in plaintext, never logged |
-| Documents | DOCX-first → PDF (existing pipeline) | ATS reliability |
+| Layer                 | Choice                                     | Why                                                                                                         |
+| --------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Desktop shell         | **Tauri 2**                                | Tiny binary, secure native shell                                                                            |
+| Frontend              | **Angular + TypeScript**                   | Shared frontend stack across desktop and web                                                                |
+| State                 | **SignalStore (NgRx)**                     | Existing stack                                                                                              |
+| Desktop backend       | **Rust (Tauri commands)**                  | Keys, AI dispatch, files, local DB access                                                                   |
+| Desktop database      | **SQLite** (via `rusqlite`/`sqlx` in Rust) | One file, zero-config, local-first                                                                          |
+| Web backend (planned) | **Cloudflare Workers + TypeScript + Hono** | Edge-native HTTP/API layer with first-class TypeScript support                                              |
+| Web data (planned)    | **D1 initially + R2 for objects**          | Low-ops Cloudflare-native persistence; repository boundaries keep PostgreSQL via Hyperdrive available later |
+| Drag & drop           | **Angular CDK Drag and Drop**              | Official, no extra deps, canonical kanban pattern                                                           |
+| Key storage           | **OS keychain** (`keyring` crate)          | Keys never in plaintext, never logged                                                                       |
+| Documents             | DOCX-first → PDF (existing pipeline)       | ATS reliability                                                                                             |
 
 ---
 
@@ -142,10 +157,11 @@ Angular AiService.run(req)  ->  invoke('ai_run', { req })
   they change and should not be written from memory.
 
 ### Skill files (start simple, early)
+
 Every AI task's prompt lives in a **versioned Markdown skill file** bundled with the app
 (`skills/job-scoring.md`, `ats-check.md`, `resume-tailoring.md`, ...). The app loads the file,
 injects context (profile, JD, language), and sends it. This shapes the architecture cheaply from
-day one and keeps prompts out of code. The *heavy* evolution — user-authored skills, a skill
+day one and keeps prompts out of code. The _heavy_ evolution — user-authored skills, a skill
 registry — is vision-horizon (§13). MVP just needs the file-loading pattern.
 
 ---
@@ -154,17 +170,18 @@ registry — is vision-horizon (§13). MVP just needs the file-loading pattern.
 
 **Core rule: don't call AI where code suffices.**
 
-| Task | Tokens | How |
-|---|---|---|
-| Parse pasted job text/URL | 0 | Rust regex/DOM parsing |
-| Deduplicate jobs | 0 | UNIQUE index on `jd_hash` |
-| Hard filter (location, visa, language, salary) | 0 | Plain code, before scoring |
-| First-pass ATS check (hyperref, fonts, formatting) | 0 | Rules, not judgement |
-| Pipeline analytics / funnel | 0 | SQL `GROUP BY` |
-| Final rubric scoring | low | Only jobs that passed the code filter |
-| Tailoring / cover letter / pitch | medium | On demand only |
+| Task                                               | Tokens | How                                   |
+| -------------------------------------------------- | ------ | ------------------------------------- |
+| Parse pasted job text/URL                          | 0      | Rust regex/DOM parsing                |
+| Deduplicate jobs                                   | 0      | UNIQUE index on `jd_hash`             |
+| Hard filter (location, visa, language, salary)     | 0      | Plain code, before scoring            |
+| First-pass ATS check (hyperref, fonts, formatting) | 0      | Rules, not judgement                  |
+| Pipeline analytics / funnel                        | 0      | SQL `GROUP BY`                        |
+| Final rubric scoring                               | low    | Only jobs that passed the code filter |
+| Tailoring / cover letter / pitch                   | medium | On demand only                        |
 
 **Additional techniques**
+
 - **Compressed scoring profile** (`scoring_json`) instead of the full `profile.md` in every request.
 - **Prompt caching** (API mode): same profile prefix across many jobs → cheaper repeats. Verify rates/TTL against current docs.
 - **Structured short output**: JSON + short rationales; full breakdown only on demand, as a separate request.
@@ -256,11 +273,13 @@ German benefit recipients must document Eigenbemühungen (proof of job-search ef
 All from existing data via SQL. 0 tokens. Keep it lean — 5-6 meaningful metrics, not 20 for show.
 
 **Progress & motivation**
+
 - Funnel: saved → applied → interview → offer (the single most valuable chart).
 - Activity over time: applications per week (also feeds the Agentur report).
 - Counters: total applied, active processes, awaiting reply, interviews this week.
 
 **Insight (what to improve)**
+
 - Conversion rate applied → interview (honest mirror of CV/targeting quality).
 - Average time-in-status (when to follow up).
 - Breakdown by source (where interviews actually come from).
@@ -273,12 +292,12 @@ All from existing data via SQL. 0 tokens. Keep it lean — 5-6 meaningful metric
 
 **Hard truth:** closed boards cannot be connected.
 
-| Source | Connector possible? | Notes |
-|---|---|---|
-| LinkedIn | **No** | No job-search API for third parties; scraping breaches ToS, actively litigated |
-| Indeed | **No (practically)** | Public API closed/restricted to employer partners |
-| Glassdoor | **No** | Public API effectively withdrawn |
-| StepStone (DE) | **No** | No public API for job-seeker apps |
+| Source         | Connector possible?  | Notes                                                                          |
+| -------------- | -------------------- | ------------------------------------------------------------------------------ |
+| LinkedIn       | **No**               | No job-search API for third parties; scraping breaches ToS, actively litigated |
+| Indeed         | **No (practically)** | Public API closed/restricted to employer partners                              |
+| Glassdoor      | **No**               | Public API effectively withdrawn                                               |
+| StepStone (DE) | **No**               | No public API for job-seeker apps                                              |
 
 **Three legal tiers instead:**
 
@@ -286,15 +305,17 @@ All from existing data via SQL. 0 tokens. Keep it lean — 5-6 meaningful metric
 - **Tier 2 — Friendly APIs / RSS (early v2, legal by design).** Remotive, We Work Remotely, Himalayas — public APIs/RSS feeds built for machine reading.
 - **Tier 3 — ATS scrapers, career-ops model (late v2 / later, with care).** Greenhouse / Lever / Ashby company career pages — public, structured employer hiring pages, not aggregators. Formats change; always read each source's ToS.
 
-**Search is code, not AI.** RSS/ATS/paste parsing is deterministic Rust (0 tokens). AI only acts *after* a job is in the DB (scoring, tailoring). "Auto-search jobs by prompt" is a costly myth — code collects, AI evaluates.
+**Search is code, not AI.** RSS/ATS/paste parsing is deterministic Rust (0 tokens). AI only acts _after_ a job is in the DB (scoring, tailoring). "Auto-search jobs by prompt" is a costly myth — code collects, AI evaluates.
 
 ### Geographic filtering
+
 User chooses scope on top of the source tiers: **Worldwide / Europe / EU / USA / specific countries**.
 Stored in `settings.geo_scope` + `geo_filters` (selectable country codes, plus `remote`).
 Useful for the visa case: "Germany + remote-EU". Sources carry `geo_tags_json`, so collection
 respects the active scope automatically.
 
 ### User-added sources
+
 Users can add their own **RSS feeds** or **company career pages** (Greenhouse / Lever / Ashby).
 Stored in `sources` (`is_builtin = 0`). Makes the system extensible without app updates — each user
 builds their own board set. UI gently steers toward legal source types (RSS / public career pages)
@@ -493,6 +514,7 @@ CREATE TABLE geo_filters (
 ## 13. Release Phasing
 
 ### MVP (build first)
+
 - Tauri 2 + Angular skeleton; Settings screen with key entry (keyring working).
 - `ai_run` abstraction; API mode + one provider end-to-end.
 - Profile editor (form over `profile.md`) + compressed `scoring_json`.
@@ -504,6 +526,7 @@ CREATE TABLE geo_filters (
 - Per-application document language (output language separate from UI language).
 
 ### v2
+
 - CLI-bridge mode (second layer over the AI abstraction).
 - Interview prep: stages, study-card Q&A / STAR+R, default + adapted pitch.
 - Export interview prep to PDF (card layout).
@@ -515,6 +538,7 @@ CREATE TABLE geo_filters (
 - Company research subsection.
 
 ### Later
+
 - Gmail integration (interviewer name/role/context — public professional info only, GDPR-careful; no personality profiling).
 - Auto-export on `applied` (settings flag already in schema).
 - STAR+R story bank reuse across companies.
@@ -522,13 +546,15 @@ CREATE TABLE geo_filters (
 - Tier-3 ATS scrapers (Greenhouse / Lever / Ashby), per-source ToS review.
 
 ### Vision horizon (aspirational — the "Career OS", NOT near-term)
+
 These define the long-term north star. Each is a subsystem the size of its own project, so they
 are deliberately parked beyond `later`. **Do not start any of these until the core loop ships and
 is genuinely used.** They are written down so the vision isn't lost, not so they're built soon.
+
 - **Skills-driven architecture.** All AI logic lives in versioned Markdown skill files
   (`job-scoring.md`, `ats-check.md`, `resume-tailoring.md`, `interview-hr.md`, `star-r.md`, ...),
   each with version / description / inputs / output format / recommended model / language.
-  Eventually users author their own skills. *(Lightweight version starts early — see note below.)*
+  Eventually users author their own skills. _(Lightweight version starts early — see note below.)_
 - **Local RAG.** Index the user's own corpus (profile, resumes, JDs, applications, notes, stories,
   company research) locally; feed only relevant context into prompts — cheaper and higher quality.
 - **Long-term memory.** Local memory of preferences, constraints, past decisions, lessons learned,
@@ -551,12 +577,14 @@ When deciding the next feature, score candidates against:
 4. **Does it unlock other features?** (Foundational beats cosmetic.)
 
 **Likely first post-MVP features** (high need, moderate effort, immediate self-use):
+
 - **Agentur für Arbeit report** — concrete real-world need; near-free once kanban + status dates exist.
 - **Interview prep (stages + study-cards)** — used the moment any application reaches an interview.
 - **CLI-bridge mode** — removes API cost for the daily driver; high payoff once the AI abstraction is in.
 
 **Lightweight now vs. heavy later** — one nuance worth respecting:
-- The **skill-files pattern** (prompts as versioned Markdown) should start *early and simple* — it's
+
+- The **skill-files pattern** (prompts as versioned Markdown) should start _early and simple_ — it's
   cheap and shapes the architecture. The heavy parts (user-authored skills, RAG, memory) come much later.
 - **RAG / memory / plugins / marketplace** are vision-horizon. Resist starting them until the core loop
   is shipped and dogfooded — otherwise the "OS" ambition stalls the actual product.
@@ -570,6 +598,7 @@ When deciding the next feature, score candidates against:
 `.dev` is on the HSTS preload list — browsers force HTTPS automatically. Good security signal out of the box.
 
 ### Distribution model (important)
+
 Applye has two deliberately different deployment models.
 
 - **Desktop** is downloaded and runs on the user's machine. Its core workflow does not require
@@ -578,20 +607,21 @@ Applye has two deliberately different deployment models.
   account-backed hosted product. Per ADR-0007, the preferred backend is Cloudflare Workers +
   TypeScript + Hono, with D1/R2 as the initial data/storage layer.
 
-| Need | Solution | Cost model |
-|---|---|---|
-| Domain | Cloudflare Registrar (applye.dev) | at-cost |
-| Current static web | Cloudflare Pages | near-free |
-| Future web API | Cloudflare Workers | usage-based |
-| Future relational web data | Cloudflare D1 initially | usage-based |
-| Future object/file storage | Cloudflare R2 | usage-based |
-| Desktop binaries (Win/Mac/Linux) | GitHub Releases | free |
-| CI builds | GitHub Actions (Tauri action) | plan/usage-dependent |
+| Need                             | Solution                          | Cost model           |
+| -------------------------------- | --------------------------------- | -------------------- |
+| Domain                           | Cloudflare Registrar (applye.dev) | at-cost              |
+| Current static web               | Cloudflare Pages                  | near-free            |
+| Future web API                   | Cloudflare Workers                | usage-based          |
+| Future relational web data       | Cloudflare D1 initially           | usage-based          |
+| Future object/file storage       | Cloudflare R2                     | usage-based          |
+| Desktop binaries (Win/Mac/Linux) | GitHub Releases                   | free                 |
+| CI builds                        | GitHub Actions (Tauri action)     | plan/usage-dependent |
 
 The desktop trust model does not depend on the hosted web stack. Hosted infrastructure is introduced
 only for web capabilities that need accounts, persistence, managed services, or shared intelligence.
 
 ### GitHub setup
+
 - Private now; **public after the job change**.
 - MIT `LICENSE`.
 - Strong README: what it is, demo gif/screenshot, install, privacy/keys, source legality, token-economy.
@@ -600,6 +630,7 @@ only for web capabilities that need accounts, persistence, managed services, or 
 - **GitHub Releases** per version (`v0.1.0`) with signed binaries — also the auto-update source.
 
 ### Auto-updates
+
 - **Tauri 2 built-in updater plugin** — no custom update server.
 - Source: GitHub Releases + a small `latest.json` manifest (version + download links).
 - App checks the manifest on launch → prompts user → downloads & installs.
@@ -608,11 +639,13 @@ only for web capabilities that need accounts, persistence, managed services, or 
   current Tauri 2 docs at build time — the updater API has changed across versions; do not write from memory.
 
 ### Documentation
+
 - **MVP:** docs live in the repo — README + `docs/` markdown. Enough for first users.
 - **Later:** dedicated docs site (VitePress / Docusaurus / Starlight) hosted on Cloudflare Pages,
   generated from the same markdown. Write once, lives in both repo and site.
 
 ### Launch plan (each channel doubles as engineer visibility)
+
 - **GitHub** itself — good README, tags, releases, trending.
 - **vitaliikasap.com** — projects section with screenshots + GitHub link. Highest-value channel
   for the job-search goal: recruiters see a serious open-source project.

@@ -1,26 +1,35 @@
 # Current Operational State
 
-**As of 2026-10-19.** Verify `git rev-parse --short HEAD` before trusting a hash. Architecture
+**As of 2026-12-21.** Verify `git rev-parse --short HEAD` before trusting a hash. Recent `main`
+includes AI-first learning strategy docs ([#611](https://github.com/vitala89/applye/pull/611)) and
+the compact web changelog ([#610](https://github.com/vitala89/applye/pull/610)). Architecture
 Stabilization PR #589 merged at `b827f539`. Career Evidence domain foundation merged as
 [#590](https://github.com/vitala89/applye/pull/590). `CareerEvidence` is a nominal type with no
 runtime class and no persistence id. The **Career Evidence desktop persistence** System Design
-is approved. The approved revision is `805acf14f0cf982edbeaa42c2dfcbf3951e54f2b`, from design pull
-request [#595](https://github.com/vitala89/applye/pull/595), merged as
-`22ebbb3b43a50626b379bdf194b702a4cd3f9735`. Vitalii Kasap approved that revision on 2026-10-19.
-Implementation has not started from that design. [#591](https://github.com/vitala89/applye/pull/591)
-was closed without merge and is not the implementation. The next implementation slice is Career
-Evidence desktop persistence. Career Profile / Evidence UI, AI Career Discovery, and a web backend
-remain later. Existing Profile, Experience, Education, and Story Bank rows are not converted.
+is approved at `805acf14f0cf982edbeaa42c2dfcbf3951e54f2b` ([#595](https://github.com/vitala89/applye/pull/595)).
+Implementation PR [#597](https://github.com/vitala89/applye/pull/597) is open but not merged (merge
+conflicts with `main` as of this update). [#591](https://github.com/vitala89/applye/pull/591) was
+closed without merge. **Career OS workspaces & AI Skills** System Design is proposed under
+[`docs/designs/career-os-workspaces/`](../designs/career-os-workspaces/README.md) — design-only;
+await Owner approval before any workspace/skill runtime implementation. Next coding priority remains
+landing Career Evidence desktop persistence, then post-approval Career OS slices. Career Profile /
+Evidence UI, AI Career Discovery, and a web backend remain later. Existing Profile, Experience,
+Education, and Story Bank rows are not converted.
 
 ## Active product direction
 
 Applye is entering phased implementation of Career Intelligence, Company Intelligence, Network
-Intelligence, Interview Intelligence, and Community Intelligence. The accepted decisions are
+Intelligence, Interview Intelligence, and Community Intelligence. The Owner has additionally
+approved the strategic evolution toward a **Career Intelligence OS** with simultaneous Job Search
+and Professional Work workspaces; the System Design for that evolution is pending approval at
+[`docs/designs/career-os-workspaces/`](../designs/career-os-workspaces/README.md). The accepted
+decisions remain
 [ADR-0006](decisions/ADR-0006-career-company-network-interview-intelligence.md),
 [ADR-0007](decisions/ADR-0007-web-backend-platform.md),
 [the web product strategy](WEB_PRODUCT_STRATEGY.md), and
 [the domain architecture](../domain-architecture.md). Do not reopen them unless current `main`
-contradicts them.
+contradicts them. Do not implement Career OS workspace or new Product Skill runtime changes until
+the design revision is explicitly approved.
 
 The product people can use today is **Applye Desktop**: local-first, local SQLite, no Applye account
 required, MIT-licensed desktop core, BYOK / supported CLI AI, user-controlled AI calls. Desktop career
@@ -52,8 +61,9 @@ counts on that audit were 298/350 and 236/300; Cover Letter detail was 232/350 a
 production source was decomposed. PR 8 merged as [#589](https://github.com/vitala89/applye/pull/589)
 at `b827f539` and reconciled architecture docs, domain vocabulary, and agent instructions with that
 enforcement. Architecture Stabilization is complete. Career Evidence domain foundation merged as
-#590. The Career Evidence desktop persistence System Design is approved, and implementation has
-not started. Career Profile UI and AI Career Discovery have not started.
+#590. The Career Evidence desktop persistence System Design is approved; implementation PR #597 is
+open and not yet on `main`. Career Profile UI and AI Career Discovery have not started. Career OS
+workspace design is proposed and not approved for implementation.
 
 ## Implementation sequence
 
@@ -93,10 +103,13 @@ delivered as focused PRs; it is not one large rewrite.
 ```
 
 Career Evidence domain foundation is merged. The Career Evidence desktop persistence System Design
-is approved at `805acf14f0cf982edbeaa42c2dfcbf3951e54f2b`. Implementation has not started from that
-design. The next implementation slice is Career Evidence desktop persistence. Career Profile /
-Evidence UI remains later. [#591](https://github.com/vitala89/applye/pull/591) was closed without
-merge and is not the implementation.
+is approved at `805acf14f0cf982edbeaa42c2dfcbf3951e54f2b`. Implementation PR
+[#597](https://github.com/vitala89/applye/pull/597) is open (resolve conflicts and land on `main`).
+Career Profile / Evidence UI remains later. [#591](https://github.com/vitala89/applye/pull/591) was
+closed without merge. After Owner approval of the Career OS design, minimal workspace switching and
+Professional Work MVP follow the reconciled sequence in
+[`docs/designs/career-os-workspaces/roadmap.md`](../designs/career-os-workspaces/roadmap.md) without
+silently dropping Company/Network commitments.
 
 ## Maintenance backlog
 

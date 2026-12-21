@@ -1,0 +1,32 @@
+sequenceDiagram
+  participant U as User
+  participant UI as Desktop UI
+  participant App as Application store
+  participant Gate as Rust authorization gate
+  participant Sk as Skill render
+  participant AI as Provider API or CLI
+
+  U->>UI: Invoke skill or intent
+  UI->>App: skill id resourceRefs workspace context provider
+  App->>Gate: Authorize and bind ticket
+  alt raw prompts or missing skill binding
+    Gate-->>UI: Deny arbitrary prompt bypass
+  else metadata invalid
+    Gate-->>UI: SkillMetadataInvalid fail closed
+  else sensitivity denies CLI including shared evidence
+    Gate-->>UI: ProviderClassDenied
+  else stale revoked or mismatched consent
+    Gate-->>UI: EgressConsentStale
+  else payload changed after approve
+    Gate-->>UI: PayloadDigestMismatch
+  else replayed or invalid ticket
+    Gate-->>UI: AuthorizationReplay or AuthorizationInvalid
+  else context switched mid-flight
+    Gate-->>UI: ContextSwitched cancel
+  else allowed
+    Gate->>Sk: Render inside gate
+    Gate->>Gate: Issue single-use bound ticket
+    Sk->>AI: Dispatch only with ticket
+    AI-->>UI: Proposal draft
+    U->>UI: Edit discard confirm fact or separate share consent
+  end

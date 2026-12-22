@@ -1,15 +1,19 @@
 # Career OS — Workspace Architecture & AI Skills
 
-Design-only proposal. **Not approved for implementation.** No production schema, API, IPC,
-dependency, or runtime behavior changes are authorized by this document.
+Design proposal. Vitalii Kasap merged the design pull request
+[#617](https://github.com/vitala89/applye/pull/617) on 2026-12-22, approving revision
+`52144d7ce092834367574b8df98cb016f39273c3`. Implementation remains a separate Design First step:
+implement only approved slices after that revision, in separate PRs. No silent runtime/schema work
+from this document alone.
 
-|                |                                                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Status         | Pending Owner approval                                                                                                                     |
-| Task slug      | `career-os-workspaces`                                                                                                                     |
-| Base           | `origin/main` at design-branch creation (`d8e6044b` or newer)                                                                              |
-| Implementation | Forbidden until explicit Owner approval of a named revision                                                                                |
-| Related        | ADR-0005, ADR-0006, ADR-0007; Career Evidence persistence design; AI-first learning brief (#611); Workloom (Markdown-first personal pilot) |
+|                          |                                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status                   | Approved                                                                                                                                                |
+| Task slug                | `career-os-workspaces`                                                                                                                                  |
+| Approved design revision | `52144d7ce092834367574b8df98cb016f39273c3`                                                                                                              |
+| Design PR                | [#617](https://github.com/vitala89/applye/pull/617) (squash merge)                                                                                      |
+| Implementation           | Not started. Next coding priority remains Career Evidence desktop persistence (#597), then post-approval Career OS slices per `first-minimal-slice.md`. |
+| Related                  | ADR-0005, ADR-0006, ADR-0007; Career Evidence persistence design; AI-first learning brief (#611); Workloom (Markdown-first personal pilot)              |
 
 Canon: [architecture.md](../../architecture.md), [domain-architecture.md](../../domain-architecture.md),
 [DESIGN_FIRST.md](../../governance/DESIGN_FIRST.md), [VALIDATION_MATRIX.md](../../governance/VALIDATION_MATRIX.md),
@@ -109,13 +113,14 @@ See [acceptance-criteria.md](acceptance-criteria.md) and draft ADRs. Highest lev
 
 ## Approval record
 
-| Field                 | Value   |
-| --------------------- | ------- |
-| Reviewer              |         |
-| Decision              | Pending |
-| Date                  |         |
-| Approved revision SHA |         |
-| Implementation PR     | none    |
+| Field                 | Value                                               |
+| --------------------- | --------------------------------------------------- |
+| Reviewer              | Vitalii Kasap                                       |
+| Decision              | Approved (design PR merged)                         |
+| Date                  | 2026-12-22 (Europe/Berlin)                          |
+| Approved revision SHA | `52144d7ce092834367574b8df98cb016f39273c3`          |
+| Design PR             | [#617](https://github.com/vitala89/applye/pull/617) |
+| Implementation PR     | none                                                |
 
 ## Security and privacy posture
 

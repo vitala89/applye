@@ -50,10 +50,20 @@
     background var(--dur-fast) var(--ease-standard),
     border-color var(--dur-fast) var(--ease-standard),
     color var(--dur-fast) var(--ease-standard),
-    transform var(--dur-instant) var(--ease-standard);
+    box-shadow 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
-.btn:active {
-  transform: translateY(1px);
+/* Buttons rise a little instead of taking the underline global.scss gives links. */
+.btn:hover {
+  text-decoration: none;
+}
+.btn:hover:not(:disabled, [aria-disabled='true']) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+.btn:active:not(:disabled, [aria-disabled='true']) {
+  transform: none;
+  box-shadow: none;
 }
 .btn--primary {
   background: var(--accent);

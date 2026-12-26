@@ -44,6 +44,22 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website footer and hover polish
+
+- **Status:** complete; waiting for review
+- **Branch:** `claude/website-footer-polish`
+- **Objective:** Owner feedback on the live redesign: language dropdown, no underlines, small hover motion.
+- **Completed:** Language switcher is a dropdown again and now closes on Escape, on a click elsewhere and
+  when Tab leaves it. Buttons rise on hover; footer links shift. Footer links compared with the version
+  before the redesign: none were added.
+- **Not completed:** The press kit still holds the old hero banner.
+- **Validation:** `web` lint, type-check, tests and build passed. Hover, dropdown and language change
+  checked in Chromium at 320, 375 and 1440px. 13 pages measured in both themes: no text under 4.5:1 and
+  no sideways scroll. No screen reader or real phone pass.
+- **Risks:** none beyond the visual change.
+- **Privacy/security impact:** none. The language event is unchanged.
+- **Next first action:** Owner reviews and merges the pull request.
+
 ### 2026-12-26, Website redesign slice 4: social card
 
 - **Status:** partial; press kit not rebuilt, waiting for review

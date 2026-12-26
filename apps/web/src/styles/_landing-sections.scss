@@ -28,9 +28,21 @@
   text-wrap: pretty;
 }
 .facts__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   font-size: 17px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: var(--weight-medium);
+}
+.facts__link::after {
+  content: '\2192' / '';
+  transition: transform 220ms var(--ease-out);
+}
+.facts__link:hover {
+  text-decoration: none;
+}
+.facts__link:hover::after {
+  transform: translateX(4px);
 }
 .facts__cells {
   display: grid;

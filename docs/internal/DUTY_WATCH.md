@@ -44,6 +44,21 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website redesign slice 4: social card
+
+- **Status:** partial; press kit not rebuilt, waiting for review
+- **Branch:** `claude/website-redesign-social`, stacked on `claude/website-redesign-pages` (PR 629)
+- **Objective:** Match the picture of shared links to the new website.
+- **Completed:** `applye-og.png` and `.svg` drawn by the site's own horizon geometry through
+  `apps/web/tools/generate-og.mjs`, which replaces the macOS-only script.
+- **Not completed:** The press kit still holds the old hero banner. Its archive is stored in Git LFS,
+  and this environment could not reach `lfs.github.com`. The README hero banner, the wordmark files and the app screenshots are unchanged,
+  because the desktop app keeps its current look.
+- **Validation:** card viewed at full size (1200x630); `web` build passed.
+- **Risks:** social networks cache the old card until they fetch the page again.
+- **Privacy/security impact:** none.
+- **Next first action:** Owner merges PRs 626, 627, 628, 629 and this one in order.
+
 ### 2026-12-26, Website redesign slice 3: remaining pages
 
 - **Status:** partial; slice 3 of 4, waiting for review

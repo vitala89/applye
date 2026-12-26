@@ -189,8 +189,8 @@ the recorder emits. Check a re-encode by eye at 1:1 before shipping it; these we
   actual, dark theme. API mode, Claude (Anthropic) provider, the full privacy note, and the API key
   block in its "stored in the keychain, field stays empty" state, so no key is visible and nothing
   had to be redacted by hand.
-- `og/applye-og.png` - the 1200x630 Open Graph card. Regenerate with `npm run web:og` after editing
-  `og/applye-og.svg`; the script uses macOS built-ins only.
+- `og/applye-og.png` - the 1200x630 Open Graph card. Regenerate with `npm run web:og` where
+  Playwright and the Inter font are installed; the script also writes `og/applye-og.svg`.
 - `brand/*.svg` - wordmark and icon in light and dark variants.
 
 ## Non-media placeholders still open

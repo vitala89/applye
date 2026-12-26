@@ -18,4 +18,10 @@ export class App {
   // that stay dormant until the visitor opts in.
   readonly seo = inject(SeoService);
   readonly analytics = inject(AnalyticsService);
+
+  /** Moves focus itself: with `<base href>`, following `#main` would open the landing page. */
+  skipToContent(event: Event, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+  }
 }

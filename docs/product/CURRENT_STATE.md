@@ -18,8 +18,8 @@ Career Discovery, and a web backend remain later. Existing Profile, Experience, 
 Story Bank rows are not converted.
 
 **Website redesign** (website only) is approved: [`docs/designs/website-redesign/`](../designs/website-redesign/README.md)
-(2026-12-26). Slice 1 (site theme, header and footer) and slice 2 (landing page in six languages) are
-implemented and wait for review. The remaining pages and the social image follow.
+(2026-12-26). Slices 1 to 3 (site theme, header and footer; landing page in six languages; all other
+pages) are implemented and wait for review. The social image and press kit follow.
 
 ## Active product direction
 

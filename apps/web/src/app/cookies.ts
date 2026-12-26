@@ -11,11 +11,10 @@ import { ConsentService } from './analytics/consent.service';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <div class="docs__page shell shell--narrow">
-      <header class="docs__head">
-        <p class="applye-eyebrow">Cookies &amp; analytics</p>
-        <h1 class="docs__h1">What this website measures.</h1>
-        <p class="docs__lede">
+    <div class="page shell shell--narrow">
+      <header class="page__head">
+        <h1 class="page__title">What this website measures.</h1>
+        <p class="page__lede">
           The Applye app collects nothing, ever. This website counts visits two ways: one that
           stores nothing and identifies nobody, and one that waits for your permission. Neither sets
           a cookie.

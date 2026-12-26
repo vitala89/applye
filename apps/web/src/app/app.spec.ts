@@ -47,6 +47,16 @@ describe('App (shell)', () => {
     fixture.nativeElement.remove();
   });
 
+  it('skips to the content without leaving the page', async () => {
+    const root = await render();
+    document.body.append(root);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    root.querySelector('.skip-link')?.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(document.activeElement?.id).toBe('main');
+    root.remove();
+  });
+
   it('links every language from the footer', async () => {
     const links = (await render()).querySelectorAll('.langs a');
     expect([...links].map((a) => a.getAttribute('hreflang')).sort()).toEqual([

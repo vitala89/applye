@@ -108,15 +108,21 @@ export class DocsLayout {
   ];
 
   readonly collapsed = signal<Record<string, boolean>>(this.readCollapsed());
+  /** Phones only: the page list is folded behind a button there. */
+  readonly menuOpen = signal(false);
+  /** `<base href>` sends a bare `#anchor` to the landing page, so links carry the path. */
+  readonly page = signal(this.router.url.split('#')[0]);
   readonly toc = signal<TocItem[]>([]);
   readonly activeId = signal<string>('');
 
   constructor() {
     // Rebuild the "On this page" TOC after each docs page renders.
     afterNextRender(() => this.rescan());
-    this.router.events
-      .pipe(filter((e) => e instanceof NavigationEnd))
-      .subscribe(() => queueMicrotask(() => this.rescan()));
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
+      this.menuOpen.set(false);
+      this.page.set(this.router.url.split('#')[0]);
+      queueMicrotask(() => this.rescan());
+    });
   }
 
   isCollapsed(id: string): boolean {
@@ -172,7 +178,7 @@ export class DocsLayout {
     this.activeId.set(id);
     // Keep the address bar in step so the heading stays linkable, without
     // pushing a history entry for every glance at the table of contents.
-    this.doc.defaultView?.history.replaceState(null, '', `#${id}`);
+    this.doc.defaultView?.history.replaceState(null, '', `${this.page()}#${id}`);
   }
 
   private rescan(): void {

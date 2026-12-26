@@ -1,7 +1,17 @@
-<div class="dx shell">
+<div class="dx wrap">
   <!-- LEFT: grouped, collapsible navigation -->
   <aside class="dx__left" aria-label="Documentation navigation">
-    <nav>
+    <button
+      type="button"
+      class="dx__menu"
+      aria-controls="docs-nav"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      All docs pages
+      <app-icon name="chevron-down" [size]="16" [strokeWidth]="2" />
+    </button>
+    <nav id="docs-nav">
       @for (g of groups; track g.id) {
       <div class="dx__group" [class.is-collapsed]="isCollapsed(g.id)">
         <button
@@ -45,7 +55,7 @@
     <nav>
       @for (t of toc(); track t.id) {
       <a
-        [href]="'#' + t.id"
+        [href]="page() + '#' + t.id"
         (click)="jumpTo(t.id, $event)"
         [class.is-active]="activeId() === t.id"
         [class.is-sub]="t.level === 3"

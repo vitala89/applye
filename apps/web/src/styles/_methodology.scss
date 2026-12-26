@@ -1,0 +1,119 @@
+/* ============================================================
+   METHODOLOGY (reuses .docs layout)
+   ============================================================ */
+.meth__gauge {
+  position: relative;
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+}
+.meth__bands {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  border: var(--border-width) solid var(--border-default);
+}
+.meth__band {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--text-primary);
+}
+.meth__band--weak {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+.meth__band--partial {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+.meth__band--strong {
+  background: var(--success-tint);
+  color: var(--success);
+}
+.meth__needle {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.meth__needle span {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-fg);
+  background: var(--accent);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-badge);
+  white-space: nowrap;
+}
+.meth__needle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--accent);
+}
+
+.meth__tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+.meth__tier {
+  padding: var(--space-6);
+}
+.meth__tier + .meth__tier {
+  border-left: 1px solid var(--border-subtle);
+}
+.meth__tier p:last-child {
+  font-size: 15px;
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  margin: 0;
+}
+.meth__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+.meth__tier--green .meth__dot {
+  background: var(--success);
+}
+.meth__tier--yellow .meth__dot {
+  background: var(--warning);
+}
+.meth__tier--red .meth__dot {
+  background: var(--danger);
+}
+.meth__tiername {
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3) !important;
+}
+.meth__scan {
+  font-size: 15px !important;
+  color: var(--text-tertiary) !important;
+}
+.meth__scan span {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 920px) {
+  .meth__tiers {
+    grid-template-columns: 1fr;
+  }
+  .meth__tier + .meth__tier {
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+}

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="still">
+  <head>
+    <meta charset="utf-8" />
+    <title>Applye website redesign</title>
+    <meta
+      name="claude:search"
+      content="Clickable prototype of the redesigned Applye landing page. A field of slanted strokes taken from the logo forms the horizon, the header folds into a floating bar, and an app screen grows and plays through a job application as you scroll. Light and dark themes."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@1&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script>
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        document.documentElement.classList.remove('still');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 64 64">
+        <path d="M37 10h8L15 54H7z" fill="currentColor" />
+        <path d="M50 10h8v44h-8z" fill="var(--accent)" />
+      </symbol>
+    </svg>
+
+    <header class="top" id="top">
+      <div class="bar">
+        <a class="logo" href="#main" aria-label="applye home"
+          ><svg aria-hidden="true"><use href="#mark" /></svg>applye</a
+        >
+        <nav id="menu" aria-label="Primary">
+          <a href="#work">How it works</a><a href="https://applye.dev/methodology/">Methodology</a
+          ><a href="https://applye.dev/docs/">Docs</a
+          ><a href="https://applye.dev/changelog/">Changelog</a>
+        </nav>
+        <div class="acts">
+          <button class="ic" id="theme" type="button" aria-label="Switch theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle
+                cx="12"
+                cy="12"
+                r="8.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+            </svg>
+          </button>
+          <a class="btn p sm" href="https://github.com/vitala89/applye/releases">Download</a>
+          <button
+            class="ic burger"
+            id="burger"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="menu"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 8.5h16M4 15.5h16"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="open" id="open">
+        <div class="sky"><canvas class="field" aria-hidden="true"></canvas></div>
+        <div class="over">
+          <div class="wrap hero">
+            <div>
+              <h1>Drafting is automated.<br /><em>Submitting is not.</em></h1>
+              <p class="lead">
+                Applye reads a job the way a recruiter would, drafts the CV for it, and stops there.
+                It runs on your computer, and your data stays on it.
+              </p>
+              <div class="row">
+                <a class="btn p" href="https://github.com/vitala89/applye/releases">Download</a
+                ><a class="btn g" href="https://github.com/vitala89/applye">View on GitHub</a>
+              </div>
+            </div>
+            <div
+              class="paste"
+              role="img"
+              aria-label="Example: a pasted job for a Fullstack Engineer gets a recruiter fit score of 72 and one missing requirement, German B2."
+            >
+              <div aria-hidden="true">
+                <p class="fld">
+                  <span id="typed">Fullstack Engineer, Vantaform GmbH. German B2 required.</span
+                  ><i></i>
+                </p>
+                <div class="res" id="res">
+                  <svg viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" />
+                    <circle class="v" cx="22" cy="22" r="18" pathLength="100" />
+                  </svg>
+                  <div>
+                    <b><span class="cnt">72</span> recruiter fit</b>German B2 is missing. You state
+                    B1.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wrap about">
+            <p class="say" data-words>
+              Applye is a desktop app for the whole job search. It checks the fit, drafts the
+              documents and keeps every application in one place.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap facts">
+        <div class="ftxt">
+          <p>
+            Free, open source, and built so that you never have to hand your job search to someone
+            else's server.
+          </p>
+          <a class="more" href="https://applye.dev/privacy/">Read the data guarantee</a>
+        </div>
+        <dl class="cells">
+          <div>
+            <dt>Applye accounts to create</dt>
+            <dd>0</dd>
+          </div>
+          <div>
+            <dt>Languages for your CVs and cover letters</dt>
+            <dd>6</dd>
+          </div>
+          <div>
+            <dt>SQLite file on your disk holds everything</dt>
+            <dd>1</dd>
+          </div>
+          <div>
+            <dt>License for the free desktop core</dt>
+            <dd>MIT</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="scene" id="scene" aria-label="Applye at work">
+        <div class="stage">
+          <h2 class="say" data-words="scene">
+            Paste one posting and watch where the machine stops.
+          </h2>
+          <div
+            class="screen"
+            id="screen"
+            role="img"
+            aria-label="Applye app: a pasted job is scored 72, one CV line is rewritten for review, and the last step, submitting, is left to the person."
+          >
+            <div class="app" id="app" aria-hidden="true">
+              <aside>
+                <div class="logo">
+                  <svg><use href="#mark" /></svg>applye
+                </div>
+                <span>Dashboard</span><span>Discover</span><span class="on">My Jobs</span
+                ><span>Pipeline</span><span>Interview Prep</span><span>Documents</span
+                ><span>Analytics</span>
+              </aside>
+              <div class="pane">
+                <div class="ph">
+                  <b>Fullstack Engineer</b><span>Vantaform GmbH, Munich, hybrid</span>
+                </div>
+                <ol class="steps">
+                  <li>Score</li>
+                  <li>Draft</li>
+                  <li>Review</li>
+                  <li>Submit</li>
+                </ol>
+                <div class="views">
+                  <div class="v">
+                    <div class="score">
+                      <svg viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="18" />
+                        <circle class="v2" cx="22" cy="22" r="18" pathLength="100" />
+                      </svg>
+                      <div><strong id="num">72</strong><span>Recruiter fit</span></div>
+                    </div>
+                    <div class="lst">
+                      <p><i class="ok"></i>Likely to pass the ATS scan</p>
+                      <p><i class="wa"></i>German is B1, the role asks for B2</p>
+                      <p><i class="wa"></i>No notice period stated</p>
+                    </div>
+                  </div>
+                  <div class="v">
+                    <div class="sheet">
+                      <b>Mira Halvorsen</b><span>Senior Frontend Engineer, Berlin</span>
+                      <p class="o">Worked on bundle size and performance.</p>
+                      <p class="n">
+                        Cut the largest bundle from 1.9 MB to 640 KB by splitting the editor route
+                        and dropping three overlapping date libraries.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="v">
+                    <div class="ask">
+                      <b>Is this line true?</b>
+                      <p>
+                        Cut the largest bundle from 1.9 MB to 640 KB by splitting the editor route.
+                      </p>
+                      <div>
+                        <span class="b1">Keep</span><span class="b2">Edit</span
+                        ><span class="b2">Use the original</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="v on">
+                    <div class="stop">
+                      <b>Applye stops here.</b>
+                      <p>
+                        Your PDF is ready. Open the posting, read everything once more, and send it
+                        yourself.
+                      </p>
+                      <div>
+                        <span class="b1">Open posting</span><span class="b2">Show the PDF</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap engines">
+        <p>Works with the AI you already pay for</p>
+        <ul>
+          <li>Anthropic API</li>
+          <li>DeepSeek API</li>
+          <li>Claude Code</li>
+          <li>Codex CLI</li>
+        </ul>
+      </section>
+
+      <section class="wrap work" id="work">
+        <h2>Four jobs it takes off you</h2>
+        <div class="rail">
+          <ol class="idx" id="idx">
+            <li><a href="#w1">Reading the posting</a></li>
+            <li><a href="#w2">Rewriting the CV</a></li>
+            <li><a href="#w3">Keeping track</a></li>
+            <li><a href="#w4">Local paperwork</a></li>
+          </ol>
+          <div class="cards">
+            <article class="card" id="w1">
+              <div>
+                <h3>Reads the posting like a recruiter</h3>
+                <p>
+                  You get a fit score, the keywords you are missing and the red flags. The same job
+                  is never scored twice, so you do not pay for it twice.
+                </p>
+              </div>
+              <div class="demo">
+                <p class="jd">
+                  You will build our <mark>TypeScript</mark> frontend, own
+                  <mark>accessibility</mark> across the product and run
+                  <mark class="x">stakeholder interviews in German (B2)</mark>.
+                </p>
+                <p class="key">
+                  <span><i class="ok"></i>In your profile</span
+                  ><span><i class="wa"></i>Missing</span>
+                </p>
+              </div>
+            </article>
+            <article class="card" id="w2">
+              <div>
+                <h3>Rewrites the CV, then argues with it</h3>
+                <p>
+                  One pass rewrites, the next criticises, the last builds a clean PDF that an ATS
+                  can parse. You read every line before it becomes a file.
+                </p>
+              </div>
+              <div class="demo">
+                <p class="o">Helped the team with accessibility.</p>
+                <p class="n">
+                  Introduced accessibility review as a release gate. The console now passes WCAG 2.2
+                  AA on every shipped screen.
+                </p>
+              </div>
+            </article>
+            <article class="card" id="w3">
+              <div>
+                <h3>Remembers every application</h3>
+                <p>
+                  Drag a role from applied to interview to offer. Dates are filled in for you, and
+                  an overdue follow-up gets a badge.
+                </p>
+              </div>
+              <div class="demo board">
+                <div>
+                  <h4>Applied</h4>
+                  <p>Kestrel Analytics<small class="wa">Follow-up overdue</small></p>
+                </div>
+                <div>
+                  <h4>Interview</h4>
+                  <p>Pellworm Digital<small>Final round</small></p>
+                  <p>Northlane Systems<small>Technical round</small></p>
+                </div>
+                <div>
+                  <h4>Offer</h4>
+                  <p>Marlowe &amp; Fen<small>Received 22 Jun</small></p>
+                </div>
+              </div>
+            </article>
+            <article class="card" id="w4">
+              <div>
+                <h3>Prepares the local paperwork</h3>
+                <p>
+                  In Germany the Agentur für Arbeit asks for proof that you are applying. Applye
+                  builds that report from the applications you already track.
+                </p>
+              </div>
+              <div class="demo rep">
+                <img
+                  src="report.jpg"
+                  width="1618"
+                  height="867"
+                  loading="lazy"
+                  alt="German job-search activity report made by Applye, listing five applications with status and date"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap line" id="line">
+        <h2>There is a line, and Applye stays on its side</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Applye</th>
+              <th scope="col">You</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reads and scores the job</td>
+              <td>Decide if it is worth applying</td>
+            </tr>
+            <tr>
+              <td>Drafts the CV and cover letter</td>
+              <td>Check every line</td>
+            </tr>
+            <tr class="end">
+              <td>Does nothing here</td>
+              <td>Submit</td>
+            </tr>
+            <tr>
+              <td>Dates the stages and reminds you</td>
+              <td>Talk to the people</td>
+            </tr>
+          </tbody>
+        </table>
+        <i class="rod" id="rod" aria-hidden="true"></i>
+      </section>
+
+      <section class="wrap faq">
+        <h2>Straight answers</h2>
+        <div>
+          <details open>
+            <summary>Is it really free?</summary>
+            <p>
+              The desktop core is MIT-licensed and works without an Applye subscription. Optional
+              hosted services may have paid plans later. The local workflow stays usable without
+              them.
+            </p>
+          </details>
+          <details>
+            <summary>What AI do I need?</summary>
+            <p>
+              An Anthropic or DeepSeek API key, or a Claude Code or Codex subscription you already
+              have. Nothing calls a model until you ask.
+            </p>
+          </details>
+          <details>
+            <summary>Is my data private?</summary>
+            <p>
+              Your profile, jobs and documents live in a local SQLite database. Data leaves the
+              machine only when you call an AI provider you configured.
+            </p>
+          </details>
+          <details>
+            <summary>Does it apply for me?</summary>
+            <p>Never. Applye scores, drafts and suggests. You read it and you submit it.</p>
+          </details>
+          <details>
+            <summary>Does it work outside Germany?</summary>
+            <p>
+              Yes. Nothing in the core loop assumes a country. The local paperwork is an extra,
+              never a requirement.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap get">
+        <h2>The last click is yours</h2>
+        <p class="lead">Everything before it can be faster.</p>
+        <div class="row">
+          <a class="btn p" href="https://github.com/vitala89/applye/releases">Download</a
+          ><a class="btn g" href="https://applye.dev/docs/">Read the docs</a>
+        </div>
+        <p class="os">macOS, Windows and Linux</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="cols">
+        <nav aria-label="Product">
+          <h3>Product</h3>
+          <a href="https://applye.dev/docs/">Docs</a
+          ><a href="https://applye.dev/methodology/">Methodology</a
+          ><a href="https://applye.dev/compare/">Compare</a
+          ><a href="https://applye.dev/changelog/">Changelog</a>
+        </nav>
+        <nav aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://applye.dev/manifesto/">Manifesto</a
+          ><a href="https://applye.dev/blog/">Blog</a><a href="https://applye.dev/press/">Press</a
+          ><a href="https://applye.dev/sustain/">Sustain</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h3>Legal</h3>
+          <a href="https://applye.dev/privacy/">Privacy</a
+          ><a href="https://applye.dev/cookies/">Cookies</a>
+        </nav>
+        <nav aria-label="Connect">
+          <h3>Connect</h3>
+          <a href="https://github.com/vitala89/applye">GitHub</a
+          ><a href="mailto:hello@applye.dev">Email</a>
+        </nav>
+      </div>
+      <div class="big" aria-hidden="true"><span>applye</span><canvas class="field"></canvas></div>
+      <div class="fine">
+        <span>MIT licensed, © 2026 Applye. Built by Vitalii Kasap.</span>
+        <ul aria-label="Language">
+          <li lang="en" aria-current="true">English</li>
+          <li><a lang="de" href="https://applye.dev/de/">Deutsch</a></li>
+          <li><a lang="es" href="https://applye.dev/es/">Español</a></li>
+          <li><a lang="pl" href="https://applye.dev/pl/">Polski</a></li>
+          <li><a lang="ru" href="https://applye.dev/ru/">Русский</a></li>
+          <li><a lang="uk" href="https://applye.dev/uk/">Українська</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

@@ -44,6 +44,27 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website redesign proposed
+
+- **Status:** partial; design waiting for Owner approval, implementation not started
+- **Branch:** `claude/project-thread-kezme1`
+- **Objective:** Redesign applye.dev without glowing buttons and backgrounds. The Owner narrowed it to
+  the website only, with the scroll-led rhythm of heynatively.com, a flat open screen instead of a
+  laptop, our own light background and no added libraries.
+- **Completed:** Design proposal (revision 2) and working landing prototype in
+  `docs/designs/website-redesign/`.
+- **Not completed:** `apps/web`, `libs/ui/tokens.css` and `design-system/MASTER.md` are unchanged.
+  Prototype copy is English only.
+- **Validation:** `nx build web` passed on the unchanged site. On the prototype: text contrast at least
+  5:1 in both themes, no sideways page scroll at 320, 375, 820, 1024 and 1440px, all content visible
+  with reduced motion and with scripts off, no long frames in a scripted headless scroll. The
+  impeccable detector gave one warning, kept: Inter is a brand typeface. No screen reader or real phone
+  pass yet.
+- **Privacy/security impact:** none.
+- **Decisions and assumptions:** the prototype follows the Owner's December design system artifact for
+  type (Inter, one Instrument Serif phrase) and opens in light; `MASTER.md` differs until approval.
+- **Next first action:** Owner reviews the prototype and approves or edits revision 2; then slice 1.
+
 ### 2026-12-22, Career OS design approval recorded (#617)
 
 - **Status:** complete for approval record; implementation not started

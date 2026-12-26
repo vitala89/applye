@@ -1,6 +1,6 @@
 # Current Operational State
 
-**As of 2026-12-22.** Verify `git rev-parse --short HEAD` before trusting a hash. Recent `main`
+**As of 2026-12-26.** Verify `git rev-parse --short HEAD` before trusting a hash. Recent `main`
 includes AI-first learning strategy docs ([#611](https://github.com/vitala89/applye/pull/611)) and
 the compact web changelog ([#610](https://github.com/vitala89/applye/pull/610)). Architecture
 Stabilization PR #589 merged at `b827f539`. Career Evidence domain foundation merged as
@@ -16,6 +16,10 @@ Evidence desktop persistence (#597), then approved Career OS slices
 (`docs/designs/career-os-workspaces/first-minimal-slice.md`). Career Profile / Evidence UI, AI
 Career Discovery, and a web backend remain later. Existing Profile, Experience, Education, and
 Story Bank rows are not converted.
+
+**Website redesign** (website only) is proposed at
+[`docs/designs/website-redesign/`](../designs/website-redesign/README.md) (2026-12-26) and waits for
+Owner approval. Nothing is implemented.
 
 ## Active product direction
 

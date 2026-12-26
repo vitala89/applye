@@ -19,7 +19,7 @@ Story Bank rows are not converted.
 
 **Website redesign** (website only) is approved: [`docs/designs/website-redesign/`](../designs/website-redesign/README.md)
 (2026-12-26). All four slices (site theme, header and footer; landing page in six languages; other
-pages; social image) are implemented and wait for review. The press kit still holds the old hero banner.
+pages; social image) are merged and live on applye.dev. The press kit still holds the old hero banner.
 
 ## Active product direction
 

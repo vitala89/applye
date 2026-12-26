@@ -147,18 +147,6 @@
 .cmp__table .cmp__col--us + th {
   padding-left: var(--space-5);
 }
-/* Visually hidden: the empty top-left corner still needs a name for a
-   screen reader reading the header row. */
-.cmp__vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .cmp__cta {
   margin-top: var(--space-9);
 }

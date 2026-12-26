@@ -21,3 +21,6 @@ The desktop app keeps following `MASTER.md`.
 - **Reading pages.** Use `page`, `page__head`, `page__title` and `page__lede` from `_page.scss`. Body text
   is 16 to 17px. No label above a page title and no coloured side stripe.
 - **Anchors.** `<base href="/">` sends a bare `#anchor` to the landing page, so in-page links carry the path.
+- **Hover.** Buttons rise 2px with a neutral shadow, footer links shift 4px. No underline on buttons,
+  in the footer or on standalone links. Links inside running text keep theirs on hover.
+- **Language.** A dropdown in the footer, built from real links so every locale stays crawlable.

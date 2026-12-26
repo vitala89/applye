@@ -46,7 +46,13 @@
   <div class="footer__legal">
     <span
       >{{ m().footer.licence }} · © {{ year }} Applye · {{ m().footer.builtBy }}
-      <a [href]="author" target="_blank" rel="noopener" appTrack="outbound" trackSection="footer"
+      <a
+        class="footer__author"
+        [href]="author"
+        target="_blank"
+        rel="noopener"
+        appTrack="outbound"
+        trackSection="footer"
         >Vitalii Kasap</a
       ></span
     >

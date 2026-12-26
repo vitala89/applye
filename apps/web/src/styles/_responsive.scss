@@ -13,6 +13,12 @@
     transition: none !important;
     animation: none !important;
   }
+  /* Without the easing a shift is a jump, so hover changes the colour only. */
+  a:hover,
+  a:hover::after,
+  .btn:hover {
+    transform: none !important;
+  }
 }
 
 /* The shared focus ring is a box-shadow, which forced-colors mode discards -

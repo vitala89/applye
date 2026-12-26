@@ -12,6 +12,7 @@ is the single source of truth; this file tracks what changed at each tag.
 
 ### Changed
 
+- **The website's buttons and footer are tidier.** Buttons rise a little on hover instead of showing an underline, footer links have no underlines, and the language choice is a dropdown again.
 - **Shared links show a new picture.** The social card matches the new website.
 - **The website's other pages match the new look.** Docs, methodology, compare, changelog, blog and the small pages have larger text and clearer headings, and the docs menu folds away on phones. Methodology's side links and "Skip to content" no longer open the home page.
 - **The website has a new landing page.** An app window plays one application from score to the last click while you scroll, followed by what Applye does, what it leaves to you, and the questions people ask. It is available in all six languages.

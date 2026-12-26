@@ -14,16 +14,15 @@ export interface Messages {
     methodology: string;
     docs: string;
     changelog: string;
-    blog: string;
-    viewSource: string;
     sourceSoon: string;
+    /** Accessible name of the small-screen menu button. */
+    menu: string;
     language: string;
     themeToLight: string;
     themeToDark: string;
   };
 
   footer: {
-    tagline: string;
     docs: string;
     manifesto: string;
     methodology: string;
@@ -34,10 +33,11 @@ export interface Messages {
     privacy: string;
     cookies: string;
     sustain: string;
-    /** Column headings, and the label on the mailto link under Legal. */
+    /** Column headings, and the label on the mailto link under Connect. */
     groupProduct: string;
     groupProject: string;
     groupLegal: string;
+    groupConnect: string;
     contact: string;
     licence: string;
     builtBy: string;

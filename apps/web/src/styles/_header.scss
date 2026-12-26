@@ -1,0 +1,139 @@
+/* ---- Site header (see app/shell/site-header.ts) ----
+   Open and transparent at the top of a page, folded into a floating bar once
+   the reader scrolls. Sticky on the host, so the page needs no offset. */
+app-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: block;
+  height: var(--topbar-height);
+  pointer-events: none;
+}
+.nav {
+  padding: var(--space-4) clamp(10px, 2vw, 24px) 0;
+}
+.nav__bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: 1300px;
+  min-height: 60px;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4) var(--space-3) 22px;
+  border-radius: 32px;
+  pointer-events: auto;
+  transition:
+    max-width 700ms var(--ease-out),
+    background-color var(--dur-slow) var(--ease-standard),
+    box-shadow var(--dur-slow) var(--ease-standard);
+}
+.nav--folded .nav__bar {
+  max-width: 850px;
+  background: color-mix(in srgb, var(--surface-1) 80%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    var(--shadow-float);
+  backdrop-filter: blur(16px);
+}
+.nav__links {
+  display: flex;
+  gap: var(--space-2);
+}
+.nav__links a {
+  padding: 10px 13px;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+.nav__links a:hover,
+.nav__links a.is-active {
+  color: var(--text-primary);
+}
+.nav__links a:hover {
+  background: var(--surface-hover);
+}
+.nav__actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+}
+.nav__actions .icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+}
+.nav__actions .btn {
+  min-height: 44px;
+  padding-inline: 20px;
+}
+.nav__menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav__bar {
+    grid-template-columns: 1fr auto;
+    padding-left: 18px;
+  }
+  .nav__menu {
+    display: inline-grid;
+  }
+  .nav__links {
+    position: absolute;
+    top: calc(100% + var(--space-3));
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 24px;
+    background: var(--surface-1);
+    box-shadow:
+      inset 0 0 0 1px var(--border-subtle),
+      var(--shadow-float);
+  }
+  .nav--open .nav__links {
+    display: flex;
+  }
+  .nav__links a {
+    padding: 13px 16px;
+  }
+}
+@media (max-width: 420px) {
+  .nav__bar {
+    gap: var(--space-3);
+  }
+  .nav__actions {
+    gap: 0;
+  }
+  .nav__actions .btn {
+    padding-inline: 14px;
+  }
+}
+/* "Herunterladen" leaves no room for the logo on the narrowest phones, and a
+   desktop installer is of little use there. The page itself still offers it. */
+@media (max-width: 360px) {
+  .nav__download {
+    display: none;
+  }
+}
+
+/* Translucency and shadows are gone in forced colours: draw the edge. */
+@media (forced-colors: active) {
+  .nav__bar,
+  .nav__links {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    backdrop-filter: none;
+  }
+}

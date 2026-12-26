@@ -1,0 +1,55 @@
+<footer class="footer" [attr.lang]="uiLocale()">
+  <div class="footer__cols">
+    <nav class="footer__col" [attr.aria-label]="m().footer.groupProduct">
+      <span class="footer__coltitle">{{ m().footer.groupProduct }}</span>
+      <a routerLink="/docs">{{ m().footer.docs }}</a>
+      <a routerLink="/methodology">{{ m().footer.methodology }}</a>
+      <a routerLink="/compare">{{ m().footer.compare }}</a>
+      <a routerLink="/changelog">{{ m().footer.changelog }}</a>
+    </nav>
+    <nav class="footer__col" [attr.aria-label]="m().footer.groupProject">
+      <span class="footer__coltitle">{{ m().footer.groupProject }}</span>
+      <a routerLink="/manifesto">{{ m().footer.manifesto }}</a>
+      <a routerLink="/blog">{{ m().footer.blog }}</a>
+      <a routerLink="/press">{{ m().footer.press }}</a>
+      <a routerLink="/sustain">{{ m().footer.sustain }}</a>
+    </nav>
+    <nav class="footer__col" [attr.aria-label]="m().footer.groupLegal">
+      <span class="footer__coltitle">{{ m().footer.groupLegal }}</span>
+      <a routerLink="/privacy">{{ m().footer.privacy }}</a>
+      <a routerLink="/cookies">{{ m().footer.cookies }}</a>
+    </nav>
+    <nav class="footer__col" [attr.aria-label]="m().footer.groupConnect">
+      <span class="footer__coltitle">{{ m().footer.groupConnect }}</span>
+      <app-source-link section="footer" label="GitHub" [soonLabel]="m().nav.sourceSoon" />
+      @for (channel of channels; track channel.label) {
+      <a
+        [href]="channel.url"
+        target="_blank"
+        rel="noopener"
+        appTrack="outbound"
+        trackSection="footer"
+        >{{ channel.label }}</a
+      >
+      }
+      <!-- The address itself is the link's title attribute, so the label can be
+           translated without hiding where it goes. -->
+      <a [href]="'mailto:' + contactEmail" [attr.title]="contactEmail">{{ m().footer.contact }}</a>
+    </nav>
+  </div>
+
+  <div class="footer__scene" aria-hidden="true">
+    <span class="footer__wordmark">applye</span>
+    <app-stroke-field class="footer__field" />
+  </div>
+
+  <div class="footer__legal">
+    <span
+      >{{ m().footer.licence }} · © {{ year }} Applye · {{ m().footer.builtBy }}
+      <a [href]="author" target="_blank" rel="noopener" appTrack="outbound" trackSection="footer"
+        >Vitalii Kasap</a
+      ></span
+    >
+    <app-language-switcher />
+  </div>
+</footer>

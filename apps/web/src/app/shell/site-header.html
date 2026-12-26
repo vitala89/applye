@@ -1,0 +1,74 @@
+<!-- The shell is in the reader's chosen language even on English-only pages,
+     so it carries its own lang attribute rather than inheriting the page's. -->
+<header
+  class="nav"
+  [class.nav--folded]="folded()"
+  [class.nav--open]="menuOpen()"
+  [attr.lang]="uiLocale()"
+>
+  <div class="nav__bar">
+    <a class="brand" [routerLink]="homePath()" aria-label="applye home">
+      <app-brand-mark />
+      applye
+    </a>
+
+    <nav class="nav__links" id="site-menu" aria-label="Primary">
+      <a routerLink="/methodology" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+        >{{ m().nav.methodology }}</a
+      >
+      <a routerLink="/docs" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+        >{{ m().nav.docs }}</a
+      >
+      <a routerLink="/changelog" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+        >{{ m().nav.changelog }}</a
+      >
+    </nav>
+
+    <div class="nav__actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="theme() === 'dark' ? m().nav.themeToLight : m().nav.themeToDark"
+      >
+        <app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+      </button>
+      @if (comingSoon) {
+      <app-source-link
+        variant="primary"
+        section="nav"
+        label="GitHub"
+        [soonLabel]="m().nav.sourceSoon"
+      />
+      } @else {
+      <a
+        class="btn btn--primary nav__download"
+        [href]="releases"
+        target="_blank"
+        rel="noopener"
+        appTrack="download"
+        trackSection="nav"
+        >{{ m().hero.download }}</a
+      >
+      }
+      <button
+        #menuButton
+        type="button"
+        class="icon-btn nav__menu"
+        aria-controls="site-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="m().nav.menu"
+        (click)="toggleMenu()"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M4 8.5h16M4 15.5h16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

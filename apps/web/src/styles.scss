@@ -14,8 +14,11 @@
 // partial rather than where it was written.
 @use '../../../libs/ui/src/styles/global' as *;
 
+@use 'styles/theme';
 @use 'styles/base';
 @use 'styles/landing-chrome';
+@use 'styles/header';
+@use 'styles/footer';
 @use 'styles/landing-hero';
 @use 'styles/landing-sections';
 @use 'styles/responsive';

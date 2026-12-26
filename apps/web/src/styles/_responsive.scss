@@ -19,9 +19,6 @@
   .principles {
     grid-template-columns: repeat(2, 1fr);
   }
-  .nav__links {
-    display: none;
-  }
 }
 
 @media (max-width: 560px) {
@@ -46,47 +43,10 @@
 
 /* The shared focus ring is a box-shadow, which forced-colors mode discards -
    leaving keyboard users with no visible focus at all. Put a real outline
-   back, and let the sticky nav's translucency fall back to a solid bar. */
+   back. */
 @media (forced-colors: active) {
   :focus-visible {
     outline: 3px solid Highlight;
     outline-offset: 2px;
   }
-  .nav {
-    background: Canvas;
-    backdrop-filter: none;
-  }
-}
-
-/* ============================================================
-   NAV: active + coming-soon hover label
-   ============================================================ */
-.nav__links a.is-active {
-  color: var(--text-primary);
-}
-.nav__soon {
-  position: relative;
-}
-.nav__soon::after {
-  content: attr(data-soon);
-  position: absolute;
-  top: -18px;
-  left: 50%;
-  transform: translateX(-50%) translateY(2px);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  color: var(--accent-fg);
-  background: var(--accent);
-  padding: 1px var(--space-2);
-  border-radius: var(--radius-badge);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity var(--dur-fast) var(--ease-standard),
-    transform var(--dur-fast) var(--ease-standard);
-}
-.nav__soon:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
 }

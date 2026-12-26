@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <title>Applye: Drafting is automated. Submitting is not.</title>
@@ -9,7 +9,7 @@
       name="description"
       content="Applye Desktop is a free, local-first job-search app. A Career Intelligence web platform is in development, not available yet."
     />
-    <meta name="theme-color" content="#0E0F13" />
+    <meta name="theme-color" content="#dfe1ec" />
 
     <!-- Social / Open Graph -->
     <meta property="og:type" content="website" />
@@ -70,7 +70,9 @@
       (function () {
         try {
           var t = localStorage.getItem('applye-theme');
-          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+          if (t !== 'dark') return;
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1b1b22');
         } catch (e) {}
       })();
     </script>

@@ -44,9 +44,26 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website redesign slice 1: theme, header, footer
+
+- **Status:** partial; slice 1 of 4, waiting for review
+- **Branch:** `claude/website-redesign-shell`, stacked on `claude/project-thread-kezme1` (PR 626)
+- **Objective:** Implement the approved website redesign, starting with what every page shares.
+- **Completed:** Site-only token values (`_theme.scss`), folding header with a phone menu, footer with
+  the stroke horizon, shared scroll loop (`ScrollMotion`), light default theme, two new strings in six
+  locales, `design-system/pages/website.md`. The header and footer moved out of `app.html` into
+  `apps/web/src/app/shell/`.
+- **Not completed:** Landing page, docs and other pages still have their old layout in the new colours.
+- **Validation:** `web` lint, type-check, tests and build passed. 13 pages measured in Chromium in both
+  themes at 320, 375, 820 and 1440px: no text under 4.5:1 and no sideways scroll. Menu checked with the
+  keyboard. No screen reader or real phone pass yet.
+- **Risks:** the initial bundle is 512 kB raw against a 500 kB warning (507 kB before this change).
+- **Privacy/security impact:** none. The header download link reuses the existing consent-gated event.
+- **Next first action:** Owner reviews the slice 1 pull request; slice 2 is the landing page.
+
 ### 2026-12-26, Website redesign proposed
 
-- **Status:** partial; design waiting for Owner approval, implementation not started
+- **Status:** complete; Owner approved revision 2 on 2026-12-26
 - **Branch:** `claude/project-thread-kezme1`
 - **Objective:** Redesign applye.dev without glowing buttons and backgrounds. The Owner narrowed it to
   the website only, with the scroll-led rhythm of heynatively.com, a flat open screen instead of a

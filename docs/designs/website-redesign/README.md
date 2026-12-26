@@ -1,6 +1,6 @@
 # Website redesign
 
-- **Status:** proposed, waiting for maintainer approval. No production code is changed by this revision.
+- **Status:** revision 2 approved by the maintainer on 2026-12-26. Implementation follows the plan below, one pull request per slice.
 - **Request:** redesign applye.dev on the Applye design system, without glowing buttons and backgrounds and without the look of a generic AI-made page. The maintainer then set the direction: the website only for now, the rhythm and smoothness of [heynatively.com](https://heynatively.com/), an already open screen instead of a laptop, our own light background instead of mountain pictures or a globe, our colours, and no added libraries.
 - **Prototype:** [`prototype/index.html`](prototype/index.html). Open it in a browser. English only.
 
@@ -55,7 +55,7 @@ Type is Inter throughout, with Instrument Serif italic for one phrase, "Submitti
 
 ## Boundaries
 
-`apps/web` keeps importing only `ui`, `i18n` and `core`. There are no new routes, dependencies, data flows, analytics events or storage. Fonts are self-hosted as today; Instrument Serif is one added font file. Google Fonts is used by the prototype only.
+`apps/web` keeps importing only `ui`, `i18n` and `core`. There are no new routes, dependencies, data flows, analytics events or storage. Inter keeps loading the way the shared tokens load it today. Instrument Serif is one added font file served from the site itself.
 
 ```mermaid
 flowchart LR
@@ -97,4 +97,4 @@ For the implementation: `nx lint`, `nx test` and `nx build` for `web`, the `qual
 | Revision                               | Decision                               | By         | Date       |
 | -------------------------------------- | -------------------------------------- | ---------- | ---------- |
 | 1. Quieter palette for site and app    | Replaced by the maintainer's direction | Maintainer | 2026-12-26 |
-| 2. Website only, scroll-led (this one) | Pending                                |            |            |
+| 2. Website only, scroll-led (this one) | Approved                               | Maintainer | 2026-12-26 |

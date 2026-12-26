@@ -1,0 +1,106 @@
+/* ============================================================
+   SITE THEME (web-scoped token values)
+
+   The marketing site keeps the token names of libs/ui/tokens.css and gives
+   them quieter values of its own: the same graphite and indigo at lower
+   intensity, and no blurred accent glow anywhere. The desktop app is
+   untouched. Approved in docs/designs/website-redesign/README.md.
+
+   Contrast, worst case across the surfaces of each theme: secondary text
+   5.75:1 light and 5.94:1 dark, tertiary text 5.07:1 light and 4.77:1 dark,
+   status colours 4.87:1 light and 5.27:1 dark.
+   ============================================================ */
+:root,
+[data-theme='light'] {
+  --bg-app: #f1f1f3;
+  --bg-tint: #dfe1ec; /* page opening and footer */
+  --surface-1: #f8f8f9;
+  --surface-2: #ececf0;
+  --surface-sunken: #e8e8ee;
+  --surface-hover: #e6e7f0;
+  --surface-active: #dfe1f0;
+
+  --text-primary: #1b1b1f;
+  --text-secondary: #54545d;
+  --text-tertiary: #5c5c66;
+  --text-accent: #454b9e;
+
+  --border-subtle: #d5d6de;
+  --border-default: #d5d6de;
+  --border-strong: #b5b7c6;
+  --border-accent: #4b51a8;
+
+  --accent: #4b51a8;
+  --accent-hover: #3f4593;
+  --accent-pressed: #383d84;
+  --accent-tint: rgba(75, 81, 168, 0.1);
+  --accent-tint-strong: rgba(75, 81, 168, 0.18);
+  --ring: #4b51a8;
+
+  --success: #2c6b4b;
+  --warning: #7a5714;
+  --danger: #a13a38;
+
+  --glow-accent: 0 0 0 1px var(--border-accent);
+  --shadow-float: 0 1px 2px rgba(27, 27, 45, 0.07), 0 16px 40px -20px rgba(27, 27, 45, 0.28);
+
+  /* The stroke horizon, from the farthest layer to the nearest. */
+  --field-1: #c6c9de;
+  --field-2: #a4a9ce;
+  --field-3: #7d83b8;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg-app: #141413;
+  --bg-tint: #1b1b22;
+  --surface-1: #1d1d1c;
+  --surface-2: #232322;
+  --surface-sunken: #282827;
+  --surface-hover: #27283c;
+  --surface-active: #2d2e45;
+
+  --text-primary: #e6e4df;
+  --text-secondary: #a9a69f;
+  --text-tertiary: #97948d;
+  --text-accent: #a3a7d9;
+
+  --border-subtle: #30302e;
+  --border-default: #30302e;
+  --border-strong: #4a4a47;
+  --border-accent: #6f75c4;
+
+  --accent: #555bb5;
+  --accent-hover: #4b51a8;
+  --accent-pressed: #434998;
+  --accent-tint: rgba(111, 117, 196, 0.16);
+  --accent-tint-strong: rgba(111, 117, 196, 0.28);
+  --ring: #a3a7d9;
+
+  --success: #7fb598;
+  --warning: #cfa765;
+  --danger: #d08a86;
+
+  --glow-accent: 0 0 0 1px var(--border-accent);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+
+  --field-1: #24253a;
+  --field-2: #30335a;
+  --field-3: #454a86;
+
+  color-scheme: dark;
+}
+
+/* Headings are Inter on the site. The mono face stays for code. */
+:root {
+  --font-brand: var(--font-sans);
+  --topbar-height: 76px;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+}

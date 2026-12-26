@@ -1,16 +1,15 @@
-<div class="docs shell">
+<div class="docs wrap">
   <aside class="docs__nav" aria-label="On this page">
     <p class="docs__navtitle">Methodology</p>
     <nav>
       @for (s of sections; track s.id) {
-      <a [href]="'#' + s.id" [class.is-active]="active() === s.id">{{ s.title }}</a>
+      <a [href]="'/methodology#' + s.id" [class.is-active]="active() === s.id">{{ s.title }}</a>
       }
     </nav>
   </aside>
 
   <article class="docs__body">
     <header class="docs__head">
-      <p class="applye-eyebrow">Methodology</p>
       <h1 class="docs__h1">How the recruiter check works</h1>
       <p class="docs__lede">
         Applye reads a job the way a screener does, not the way you hope it reads. The check is

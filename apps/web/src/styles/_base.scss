@@ -19,3 +19,8 @@ body {
 html {
   scroll-behavior: auto;
 }
+/* Focused only by the skip link, where a ring around the whole page says nothing. */
+main:focus {
+  outline: none;
+  box-shadow: none;
+}

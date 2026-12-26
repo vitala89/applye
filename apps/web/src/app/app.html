@@ -1,8 +1,8 @@
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" (click)="skipToContent($event, main)">Skip to content</a>
 
 <app-site-header />
 
-<main id="main">
+<main id="main" #main tabindex="-1">
   <router-outlet></router-outlet>
 </main>
 

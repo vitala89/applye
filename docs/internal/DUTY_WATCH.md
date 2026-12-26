@@ -44,6 +44,22 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website redesign slice 3: remaining pages
+
+- **Status:** partial; slice 3 of 4, waiting for review
+- **Branch:** `claude/website-redesign-pages`, stacked on `claude/website-redesign-landing` (PR 628)
+- **Objective:** Bring docs, methodology, compare, changelog, blog and the small pages to the new look.
+- **Completed:** Shared page head (`_page.scss`), sans labels, compare page with rows beside one panel,
+  docs menu folded on phones, press fact sheet as a plain table. Fixed older defects: page heads pushed
+  to the right, and methodology links, docs heading links and the skip link opening the landing page.
+- **Not completed:** Social image and press kit. Page copy is unchanged except two compare headings.
+- **Validation:** `web` lint, type-check, tests and build passed. Pages measured in Chromium in both
+  themes at 320, 375, 820 and 1440px: no text under 4.5:1 and no sideways scroll. No screen reader or
+  real phone pass yet.
+- **Risks:** none beyond the visual change.
+- **Privacy/security impact:** none.
+- **Next first action:** Owner reviews the slice 3 pull request; slice 4 is the social image and press kit.
+
 ### 2026-12-26, Website redesign slice 2: landing page
 
 - **Status:** partial; slice 2 of 4, waiting for review

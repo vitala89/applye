@@ -1,8 +1,7 @@
-<div class="clog shell shell--narrow press">
-  <header class="clog__head">
-    <p class="applye-eyebrow">Press</p>
-    <h1 class="clog__h1">Writing about Applye?</h1>
-    <p class="clog__lede">
+<div class="page shell shell--narrow press">
+  <header class="page__head">
+    <h1 class="page__title">Writing about Applye?</h1>
+    <p class="page__lede">
       Everything you need is on this page: a boilerplate description you may quote, a fact sheet,
       and brand assets. For interviews or questions, reach the author directly - there is no PR
       agency in between.
@@ -27,18 +26,16 @@
     <h2 class="docs__h2">Fact sheet</h2>
   </div>
 
-  <div class="docs__section">
-    <table class="docs__table">
-      <tbody>
-        @for (f of facts; track f.label) {
-        <tr class="docs__trow">
-          <th>{{ f.label }}</th>
-          <td>{{ f.value }}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+  <table class="facts-table">
+    <tbody>
+      @for (f of facts; track f.label) {
+      <tr>
+        <th>{{ f.label }}</th>
+        <td>{{ f.value }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
 
   <div class="prose">
     <h2 class="docs__h2">Brand assets</h2>

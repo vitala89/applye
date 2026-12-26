@@ -18,3 +18,6 @@ The desktop app keeps following `MASTER.md`.
 - **Motion.** Everything that follows the scroll listens to `ScrollMotion`. The page scrolls natively,
   and reduced motion shows the finished state.
 - **Translucency.** The folded header is the only translucent surface.
+- **Reading pages.** Use `page`, `page__head`, `page__title` and `page__lede` from `_page.scss`. Body text
+  is 16 to 17px. No label above a page title and no coloured side stripe.
+- **Anchors.** `<base href="/">` sends a bare `#anchor` to the landing page, so in-page links carry the path.

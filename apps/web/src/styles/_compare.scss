@@ -1,68 +1,49 @@
 /* ============================================================
    COMPARE PAGE
-
-   The landing page has its own `.compare` strip of three market cards;
-   this is the dedicated /compare route and deliberately does not share
-   those class names. The page states its recommendation in four cards
-   and keeps the eleven-row matrix underneath as the evidence, which is
-   why the table here is quieter than the cards rather than the reverse.
+   Applye stands in one dark panel, the same surface as the app window
+   on the landing page. The alternatives are rows beside it, and the
+   full table underneath is the evidence.
    ============================================================ */
 .cmp {
   display: grid;
-  grid-template-columns: 1.35fr repeat(3, 1fr);
-  gap: var(--space-5);
-  align-items: stretch;
-  margin-bottom: var(--space-11);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  column-gap: clamp(28px, 4vw, 64px);
+  margin-bottom: clamp(64px, 8vw, 120px);
 }
 .cmp__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: var(--space-6);
+  align-content: center;
+  padding-block: var(--space-7);
+  border-top: 1px solid var(--border-default);
+}
+.cmp__card:last-child {
+  border-bottom: 1px solid var(--border-default);
+}
+.cmp__card--us {
+  grid-row: 1 / span 3;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: var(--space-6);
-  border-radius: var(--radius-card);
-  border: var(--border-width) solid var(--border-default);
-  background: var(--surface-1);
-}
-
-/* Applye's card is the one the page is arguing for, so it is the only
-   one carrying the accent. In the light theme it inverts to the brand
-   graphite, which is the strongest contrast available; inverting in the
-   dark theme would make it vanish into the canvas, so there it keeps the
-   surface and takes the accent border and glow instead - the same pair
-   the landing page's own "us" card uses. */
-.cmp__card--us {
-  gap: var(--space-6);
-  border-color: var(--border-accent);
-  box-shadow: var(--glow-accent);
-}
-[data-theme='light'] .cmp__card--us {
-  background: var(--graphite-950);
-  border-color: transparent;
-  box-shadow: none;
-}
-.cmp__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-}
-.cmp__head--stacked {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
+  padding: clamp(24px, 3vw, 40px);
+  border: 0;
+  border-radius: 24px;
+  background: #181817;
+  box-shadow: inset 0 0 0 1px #3b3b3f;
+  color: #e6e4df;
 }
 .cmp__name {
-  font-family: var(--font-mono);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-normal);
+  font-size: 21px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 .cmp__card--us .cmp__name {
-  font-size: var(--text-title);
-}
-[data-theme='light'] .cmp__card--us .cmp__name {
-  color: #f4f2ed;
+  font-size: 32px;
+  letter-spacing: -0.034em;
+  color: inherit;
 }
 .cmp__name a {
   color: inherit;
@@ -73,157 +54,98 @@
 .cmp__name a:hover {
   text-decoration-color: var(--accent);
 }
-.cmp__tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--accent-fg);
-  background: var(--accent);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-badge);
-}
 .cmp__meta {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
+  margin-top: var(--space-2);
+  font-size: 15px;
+  line-height: var(--leading-normal);
   color: var(--text-tertiary);
 }
 .cmp__blurb {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+  color: #a9a69f;
   text-wrap: pretty;
 }
-[data-theme='light'] .cmp__card--us .cmp__blurb {
-  color: var(--graphite-300);
-}
 .cmp__points {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: auto;
+  display: grid;
+  gap: var(--space-4);
+  margin: auto 0 0;
+  padding: var(--space-6) 0 0;
   list-style: none;
 }
 .cmp__point {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
-  color: var(--text-primary);
-  text-wrap: pretty;
-}
-[data-theme='light'] .cmp__card--us .cmp__point {
-  color: #f4f2ed;
+  display: grid;
+  grid-template-columns: 1.1em 1fr;
+  font-size: 16px;
+  line-height: 1.45;
 }
 .cmp__point--limit {
-  color: var(--text-secondary);
-}
-[data-theme='light'] .cmp__card--us .cmp__point--limit {
-  color: var(--graphite-400);
+  color: #a9a69f;
 }
 .cmp__mark {
-  color: var(--success);
-  flex-shrink: 0;
+  color: #7fb598;
 }
 .cmp__mark--limit {
-  color: var(--warning);
-}
-.cmp__block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.cmp__block--last {
-  margin-top: auto;
+  color: #cfa765;
 }
 .cmp__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  margin-bottom: var(--space-2);
+  font-size: 15px;
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
   color: var(--text-tertiary);
 }
 .cmp__text {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--text-primary);
   text-wrap: pretty;
 }
 .cmp__text--muted {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
-/* ---- The matrix, demoted to reference ---- */
-.cmp__specshead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-5);
-  margin-bottom: var(--space-4);
-}
+/* ---- The full table ---- */
 .cmp__specstitle {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-.cmp__specscount {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
+  margin-bottom: var(--space-6);
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.034em;
 }
 .cmp__scroll {
   overflow-x: auto;
-  border-radius: var(--radius-card);
 }
 .cmp__table {
   width: 100%;
-  min-width: 44rem;
+  min-width: 50rem;
   border-collapse: collapse;
-  border: var(--border-width) solid var(--border-default);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: 15px;
+  line-height: 1.5;
 }
 .cmp__table th,
 .cmp__table td {
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-4) 0;
   text-align: left;
   vertical-align: top;
   color: var(--text-secondary);
-  border-bottom: var(--border-width) solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-default);
 }
 .cmp__table thead th {
-  background: var(--surface-sunken);
-  color: var(--text-tertiary);
-  font-weight: var(--weight-regular);
-  border-bottom: var(--border-width) solid var(--border-default);
+  font-weight: var(--weight-medium);
 }
 .cmp__table tbody th {
-  font-family: var(--font-sans);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-medium);
   color: var(--text-primary);
 }
-.cmp__table tbody tr:last-child th,
-.cmp__table tbody tr:last-child td {
-  border-bottom: none;
-}
-/* The one column the page is about keeps a tint down its whole length, so
-   the eye can follow Applye's answers without reading the header again. */
+/* The column the page is about keeps a tint down its whole length, so the eye
+   can follow Applye's answers without reading the header again. */
 .cmp__table .cmp__col--us {
-  background: var(--accent-tint);
+  padding-inline: var(--space-5);
+  background: var(--surface-active);
   color: var(--text-primary);
 }
-.cmp__table thead .cmp__col--us {
-  color: var(--text-accent);
+.cmp__table .cmp__col--us + td,
+.cmp__table .cmp__col--us + th {
+  padding-left: var(--space-5);
 }
 /* Visually hidden: the empty top-left corner still needs a name for a
    screen reader reading the header row. */
@@ -238,19 +160,24 @@
   white-space: nowrap;
 }
 .cmp__cta {
-  margin-top: var(--space-8);
+  margin-top: var(--space-9);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .cmp {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .cmp__card--us {
-    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-bottom: var(--space-7);
+  }
+  .cmp__card--us + .cmp__card {
+    border-top: 0;
   }
 }
 @media (max-width: 600px) {
-  .cmp {
-    grid-template-columns: 1fr;
+  .cmp__card:not(.cmp__card--us) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
   }
 }

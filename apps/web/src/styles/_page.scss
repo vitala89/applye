@@ -1,0 +1,75 @@
+/* ============================================================
+   READING PAGES
+   Blog, compare, changelog, cookies, manifesto, press, privacy and
+   sustain share this head and text size. Docs and methodology add
+   their own columns in _docs.scss and _docs-layout.scss.
+   ============================================================ */
+.page {
+  padding-block: clamp(48px, 7vw, 104px) var(--space-13);
+}
+.page__head {
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+/* A title with one action beside it. */
+.page__head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.page__title {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 58px);
+  font-weight: var(--weight-semibold);
+  line-height: 1.06;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.page__lede {
+  max-width: 60ch;
+  margin: var(--space-6) 0 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+.prose {
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.prose strong {
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+.prose p + p {
+  margin-top: var(--space-5);
+}
+.prose .docs__h2:not(:first-child) {
+  margin-top: var(--space-11);
+}
+
+/* Label and value, side by side (the press fact sheet). */
+.facts-table {
+  width: 100%;
+  margin-block: var(--space-6) var(--space-11);
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.facts-table :is(th, td) {
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--border-default);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+.facts-table th {
+  width: 28%;
+  padding-right: var(--space-5);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}

@@ -1,0 +1,79 @@
+<section class="work wrap" id="work">
+  <h2>{{ m().work.title }}</h2>
+  <div class="work__rail" #rail>
+    <ol class="work__index">
+      @for (item of m().work.items; track item.nav) {
+      <li>
+        <a
+          [href]="page() + '#work-' + $index"
+          [attr.aria-current]="current() === $index ? 'true' : null"
+          (click)="jump($event, $index)"
+          >{{ item.nav }}</a
+        >
+      </li>
+      }
+    </ol>
+
+    <div class="work__cards" #list>
+      @for (item of m().work.items; track item.nav) {
+      <article class="work__card" [id]="'work-' + $index" tabindex="-1">
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.body }}</p>
+        </div>
+
+        <!-- Samples from the app, in the language of the sample documents. -->
+        <div class="work__demo">
+          @switch ($index) { @case (0) {
+          <div aria-hidden="true" lang="en">
+            <p class="posting">
+              You will build our <mark>TypeScript</mark> frontend, own <mark>accessibility</mark>
+              across the product and run
+              <mark class="is-gap">stakeholder interviews in German (B2)</mark>.
+            </p>
+            <p class="posting__key">
+              <span><i class="dot dot--ok"></i>In your profile</span>
+              <span><i class="dot dot--gap"></i>Missing</span>
+            </p>
+          </div>
+          } @case (1) {
+          <div class="redline" aria-hidden="true" lang="en">
+            <p class="redline__old">Helped the team with accessibility.</p>
+            <p class="redline__new">
+              Introduced accessibility review as a release gate. The console now passes WCAG 2.2 AA
+              on every shipped screen.
+            </p>
+          </div>
+          } @case (2) {
+          <div class="board" aria-hidden="true" lang="en">
+            <div>
+              <b>Applied</b>
+              <p>Kestrel Analytics<small class="is-late">Follow-up overdue</small></p>
+            </div>
+            <div>
+              <b>Interview</b>
+              <p>Pellworm Digital<small>Final round</small></p>
+              <p>Northlane Systems<small>Technical round</small></p>
+            </div>
+            <div>
+              <b>Offer</b>
+              <p>Marlowe &amp; Fen<small>Received 22 Jun</small></p>
+            </div>
+          </div>
+          } @case (3) {
+          <img
+            class="report"
+            src="/landing/agentur-report.jpg"
+            width="1618"
+            height="867"
+            loading="lazy"
+            decoding="async"
+            [alt]="m().work.reportAlt"
+          />
+          } }
+        </div>
+      </article>
+      }
+    </div>
+  </div>
+</section>

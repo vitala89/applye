@@ -1,0 +1,32 @@
+/* ---- Manifesto ---- */
+.manifesto__body section + section {
+  margin-top: var(--space-8);
+}
+.manifesto__body h2 {
+  font-family: var(--font-mono);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+.manifesto__sign {
+  margin-top: var(--space-10);
+  padding-top: var(--space-7);
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+.manifesto__signname {
+  font-family: var(--font-mono);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+.manifesto__signrole {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-6);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+.manifesto__sign .btn + .btn {
+  margin-left: var(--space-4);
+}

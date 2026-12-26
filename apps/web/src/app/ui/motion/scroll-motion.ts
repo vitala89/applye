@@ -5,6 +5,8 @@ import { approach, clamp } from './easing';
 export interface MotionFrame {
   /** Eased scroll position. Trails the real one, so scenes glide between wheel steps. */
   readonly y: number;
+  /** How far the eased position trails the real one, in pixels. */
+  readonly lag: number;
   /** Viewport height. */
   readonly vh: number;
   /** Signed scroll speed, -0.35..0.35, settling back to 0. */
@@ -13,6 +15,11 @@ export interface MotionFrame {
   readonly dt: number;
   /** The visitor asked for reduced motion: draw the finished state. */
   readonly still: boolean;
+}
+
+/** Where an element's top edge sits in the viewport, measured at the eased position. */
+export function topOf(element: Element, frame: MotionFrame): number {
+  return element.getBoundingClientRect().top + frame.lag;
 }
 
 /** Draws one frame. Returns `true` to ask for another while its own animation runs. */
@@ -74,7 +81,14 @@ export class ScrollMotion {
     if (Math.abs(target - this.y) < 0.3) this.y = target;
     this.push = still ? 0 : approach(this.push, clamp(gap / 900, -0.35, 0.35), dt, 160);
 
-    const frame: MotionFrame = { y: this.y, vh: win.innerHeight, push: this.push, dt, still };
+    const frame: MotionFrame = {
+      y: this.y,
+      lag: target - this.y,
+      vh: win.innerHeight,
+      push: this.push,
+      dt,
+      still,
+    };
     let more = this.y !== target || Math.abs(this.push) > 0.002;
     for (const listener of this.listeners) more = listener(frame) === true || more;
 

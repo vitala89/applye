@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Track } from './analytics/track.directive';
 import { I18nService } from './i18n/i18n.service';
+import { LandingLine } from './landing/landing-line';
+import { LandingOpening } from './landing/landing-opening';
+import { LandingScene } from './landing/landing-scene';
+import { LandingWork } from './landing/landing-work';
 import { COMING_SOON, RELEASES } from './site';
-import { Icon, IconName } from './ui/icon';
-import { SourceLink } from './ui/source-link';
 
-/** Icons for the principles strip, paired with the translated labels by index. */
-const PRINCIPLE_ICONS: IconName[] = ['hard-drive', 'shield-check', 'file-text', 'key', 'sparkles'];
+/** Paired with the translated labels by index. */
+const FACT_VALUES = ['0', '6', '1', 'MIT'];
 
 /**
  * Engines Applye can talk to. Names are proper nouns, so they are not
@@ -28,7 +30,7 @@ const CLI_ENGINES = ['Claude Code', 'Codex CLI'];
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [RouterLink, SourceLink, Icon, Track],
+  imports: [RouterLink, LandingLine, LandingOpening, LandingScene, LandingWork, Track],
   templateUrl: './landing.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,16 +44,6 @@ export class Landing {
   readonly releases = RELEASES;
   readonly comingSoon = COMING_SOON;
 
-  readonly apiEngines = API_ENGINES;
-  readonly cliEngines = CLI_ENGINES;
-
-  readonly openFaq = signal<number | null>(0);
-
-  readonly principles = computed(() =>
-    this.m().principles.map((p, i) => ({ ...p, icon: PRINCIPLE_ICONS[i] })),
-  );
-
-  toggleFaq(index: number): void {
-    this.openFaq.set(this.openFaq() === index ? null : index);
-  }
+  readonly engines = [...API_ENGINES, ...CLI_ENGINES];
+  readonly factValues = FACT_VALUES;
 }

@@ -14,6 +14,8 @@ export interface FieldShape {
   readonly lean: number;
   /** 0..1, how much of the horizon has grown in from the left. */
   readonly grow: number;
+  /** Keeps the ground low on the left, where the opening copy stands. */
+  readonly clearLeft?: boolean;
 }
 
 export const LAYERS = 3;
@@ -36,7 +38,8 @@ export function strokes(shape: FieldShape, layer: number): Stroke[] {
   for (let x = -height; x < width + 40; x += gap) {
     const along = (x / Math.max(width, 700)) * 2 + layer * 1.9;
     const grown = smooth(clamp(grow * 2.2 - (x / width) * 0.9 - layer * 0.15));
-    const tall = height * (0.94 - layer * 0.2) * ridge(along) * grown + 4;
+    const ground = shape.clearLeft ? 0.42 + 0.58 * smooth(clamp((x / width - 0.2) / 0.5)) : 1;
+    const tall = height * (0.94 - layer * 0.2) * ridge(along) * ground * grown + 4;
     const foot = x + layer * 5;
     out.push({ x: foot, tipX: foot + SLASH * lean * tall, tipY: height - tall });
   }

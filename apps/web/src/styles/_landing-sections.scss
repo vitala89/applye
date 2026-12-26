@@ -1,265 +1,272 @@
-/* ---- Features ---- */
-.features {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-}
-.feature {
-  padding: var(--space-8);
-  border-radius: var(--radius-card);
-  border: var(--border-width) solid var(--border-default);
-  background: var(--surface-1);
-  transition:
-    border-color var(--dur-fast) var(--ease-standard),
-    transform var(--dur-fast) var(--ease-standard);
-}
-.feature:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-.feature__title {
-  font-size: var(--text-h3);
-  margin-bottom: var(--space-4);
-}
-.feature__example {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--text-secondary);
-}
-.feature__note {
-  margin-top: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--text-primary);
+/* ---- Plain landing sections: facts, engines, the line, FAQ, closing ---- */
+.engines__title,
+.work h2,
+.line h2,
+.faq h2,
+.closing h2 {
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
-/* ---- Engines ("bring your own AI") ----
-   Two labelled rows of wordmarks. Not cards: these are names, and boxing each
-   one would claim more than a name deserves. The rule between the groups does
-   the separating. */
-.engines {
+/* ---- Facts ---- */
+.facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-7) var(--space-10);
-  margin-top: var(--space-9);
-  padding-top: var(--space-7);
-  border-top: var(--border-width) solid var(--border-subtle);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(36px, 7vw, 110px);
+  padding-block: clamp(48px, 7vw, 110px);
 }
-.engines__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wider);
-  color: var(--text-tertiary);
-  margin-bottom: var(--space-5);
+.facts__intro {
+  max-width: 26ch;
+  margin: 0 0 20px;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.facts__link {
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.facts__cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border: solid var(--border-default);
+  border-width: 1px 0 0 1px;
+}
+.facts__cells div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  gap: var(--space-9);
+  min-height: clamp(170px, 18vw, 250px);
+  padding: 22px;
+  border: solid var(--border-default);
+  border-width: 0 1px 1px 0;
+}
+.facts__cells dt {
+  max-width: 24ch;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.facts__cells dd {
+  margin: 0;
+  font-size: clamp(46px, 6vw, 88px);
+  font-weight: var(--weight-semibold);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+/* ---- Engines ---- */
+.engines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 56px;
+  padding-block: 40px clamp(0px, 3vw, 40px);
+}
+.engines__title {
+  font-size: 17px;
+  font-weight: var(--weight-regular);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--text-secondary);
 }
 .engines__list {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-4);
+  gap: 8px 40px;
   margin: 0;
   padding: 0;
-}
-.engines__item {
-  font-family: var(--font-mono);
-  font-size: var(--text-body);
-  font-weight: var(--weight-medium);
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-  padding: var(--space-3) var(--space-5);
-  border: var(--border-width) solid var(--border-default);
-  border-radius: var(--radius-badge);
-  background: var(--surface-1);
-  white-space: nowrap;
+  list-style: none;
+  font-size: clamp(18px, 1.7vw, 23px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.025em;
 }
 .engines__note {
-  margin-top: var(--space-7);
-  font-family: var(--font-sans);
+  flex-basis: 100%;
+  margin: 0;
   font-size: var(--text-sm);
-  line-height: var(--leading-normal);
   color: var(--text-tertiary);
-  max-width: 60ch;
 }
 
-/* ---- German market ---- */
-.german__list {
-  list-style: none;
-  margin-top: var(--space-8);
-  display: grid;
-  gap: var(--space-5);
+/* ---- The line ---- */
+.line {
+  padding-block: clamp(100px, 14vw, 200px);
 }
-/* Leading accent marker rather than a coloured left stripe per item: the same
-   affordance the docs lists already use, so the two read as one system. */
-.german__list li {
+.line h2 {
+  max-width: 15em;
+  margin-bottom: 56px;
+}
+.line__table {
   position: relative;
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--text-secondary);
-  padding-left: var(--space-6);
 }
-.german__list li::before {
+/* The bar from the logo, drawn down between the two sides. */
+.line__table::after {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border-radius: var(--radius-full);
+  inset: 0 auto 0 calc(50% - 4px);
+  width: 8px;
   background: var(--accent);
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: 0 0;
 }
-.german__list strong {
+.line table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.line th {
+  padding: 0 0 18px;
+  font-size: 17px;
+  font-weight: var(--weight-medium);
+  text-align: left;
+  color: var(--text-secondary);
+}
+.line td {
+  padding-block: 20px;
+  border-top: 1px solid var(--border-default);
+  font-size: clamp(16px, 1.7vw, 22px);
+  letter-spacing: -0.015em;
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+}
+.line :is(th, td):first-child {
+  padding-right: clamp(16px, 4vw, 56px);
+}
+.line :is(th, td):last-child {
+  padding-left: clamp(18px, 4vw, 56px);
+}
+.line td:last-child {
   color: var(--text-primary);
 }
-
-/* ---- Principles strip ---- */
-.principles {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-6);
-}
-.principle__icon {
-  color: var(--accent);
-  display: inline-flex;
-  margin-bottom: var(--space-4);
-}
-.principle__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-body);
+.line .line__submit td {
+  padding-block: clamp(28px, 4vw, 52px);
+  font-size: clamp(21px, 4vw, 56px);
   font-weight: var(--weight-semibold);
-  color: var(--text-primary);
-  margin-bottom: var(--space-2);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
-.principle__line {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--text-secondary);
-}
-
-/* ---- Trust / honest expectations ---- */
-.trust__links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin: var(--space-8) 0 var(--space-11);
-}
-.honest {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-}
-.honest__col {
-  padding: var(--space-8);
-  border-radius: var(--radius-card);
-  border: var(--border-width) solid var(--border-default);
-  background: var(--surface-1);
-}
-.honest__col h3 {
-  font-size: var(--text-title);
-  margin-bottom: var(--space-5);
-}
-.honest__col ul {
-  list-style: none;
-  display: grid;
-  gap: var(--space-4);
-}
-.honest__col li {
-  position: relative;
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-normal);
-  color: var(--text-secondary);
-  padding-left: var(--space-6);
-}
-.honest__col li::before {
-  position: absolute;
-  left: 0;
-  font-family: var(--font-mono);
-  font-weight: var(--weight-bold);
-}
-.honest__col--use li::before {
-  content: '✓';
-  color: var(--success);
-}
-.honest__col--not li::before {
-  content: '✕';
-  color: var(--danger);
+.line .line__submit td:first-child {
+  font-weight: var(--weight-medium);
+  color: var(--text-tertiary);
 }
 
 /* ---- FAQ ---- */
 .faq {
-  border-top: var(--border-width) solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
 }
-.faq__item {
-  border-bottom: var(--border-width) solid var(--border-subtle);
+.faq h2 {
+  position: sticky;
+  top: 120px;
 }
-.faq__q {
-  width: 100%;
+.faq details {
+  border-top: 1px solid var(--border-default);
+}
+.faq details:last-of-type {
+  border-bottom: 1px solid var(--border-default);
+}
+.faq summary {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--space-5);
-  padding: var(--space-6) 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: var(--text-title);
+  gap: 20px;
+  padding-block: 22px;
+  font-size: clamp(18px, 1.5vw, 21px);
   font-weight: var(--weight-medium);
-  color: var(--text-primary);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  list-style: none;
 }
-.faq__chev {
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
   flex: none;
-  color: var(--text-tertiary);
-  transition: transform var(--dur-fast) var(--ease-standard);
+  width: 14px;
+  height: 14px;
+  margin-top: 8px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
+  opacity: 0.7;
 }
-.faq__item--open .faq__chev {
-  transform: rotate(180deg);
-  color: var(--accent);
+.faq [open] > summary::after {
+  background-size:
+    14px 2px,
+    0 0;
 }
-.faq__a {
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
+.faq details p {
+  max-width: 62ch;
+  margin: 0;
+  padding-bottom: 26px;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--text-secondary);
-  padding: 0 0 var(--space-7);
-  max-width: 72ch;
+}
+.faq__docsnote {
+  max-width: 62ch;
+  margin: var(--space-7) 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
 }
 
-/* ---- Manifesto ---- */
-.manifesto__body section + section {
-  margin-top: var(--space-8);
+/* ---- Closing ---- */
+.closing {
+  padding-block: clamp(110px, 15vw, 210px) clamp(60px, 9vw, 130px);
+  text-align: center;
 }
-.manifesto__body h2 {
-  font-family: var(--font-mono);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-semibold);
-  color: var(--text-primary);
-  margin-bottom: var(--space-3);
+.closing h2 {
+  font-size: clamp(36px, 6.6vw, 96px);
 }
-.manifesto__sign {
-  margin-top: var(--space-10);
-  padding-top: var(--space-7);
-  border-top: var(--border-width) solid var(--border-subtle);
+.closing .lead {
+  margin: 18px auto 30px;
 }
-.manifesto__signname {
-  font-family: var(--font-mono);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-semibold);
-  color: var(--text-primary);
+.closing__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
 }
-.manifesto__signrole {
-  margin-top: var(--space-2);
-  margin-bottom: var(--space-6);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
+.closing__platforms {
+  margin: 18px 0 0;
+  font-size: 15px;
   color: var(--text-tertiary);
 }
-.manifesto__sign .btn + .btn {
-  margin-left: var(--space-4);
+
+@media (max-width: 900px) {
+  .facts,
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq h2 {
+    position: static;
+  }
+}
+@media (max-width: 400px) {
+  .facts__cells div {
+    padding: 14px;
+  }
+  .facts__cells dt {
+    font-size: 15px;
+    hyphens: auto;
+  }
+}
+@media (forced-colors: active) {
+  .line__table::after,
+  .work__index::after {
+    background: Highlight;
+  }
 }

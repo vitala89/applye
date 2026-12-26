@@ -13,6 +13,7 @@
     </a>
 
     <nav class="nav__links" id="site-menu" aria-label="Primary">
+      <a [routerLink]="homePath()" fragment="work">{{ m().nav.how }}</a>
       <a routerLink="/methodology" routerLinkActive="is-active" ariaCurrentWhenActive="page"
         >{{ m().nav.methodology }}</a
       >

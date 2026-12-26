@@ -16,11 +16,14 @@
 
 @use 'styles/theme';
 @use 'styles/base';
-@use 'styles/landing-chrome';
+@use 'styles/chrome';
 @use 'styles/header';
 @use 'styles/footer';
-@use 'styles/landing-hero';
+@use 'styles/landing-opening';
+@use 'styles/landing-scene';
+@use 'styles/landing-work';
 @use 'styles/landing-sections';
+@use 'styles/manifesto';
 @use 'styles/responsive';
 @use 'styles/widgets';
 @use 'styles/docs';

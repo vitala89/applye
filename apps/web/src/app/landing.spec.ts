@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { en } from './i18n/messages/en';
 import { Landing } from './landing';
 
 describe('Landing', () => {
@@ -19,12 +20,18 @@ describe('Landing', () => {
     expect(text).toContain('Submitting is not');
   });
 
-  it('toggles a FAQ item', () => {
+  it('answers every question in the markup, not only the open one', async () => {
     const fixture = TestBed.createComponent(Landing);
-    const c = fixture.componentInstance;
-    c.toggleFaq(0);
-    expect(c.openFaq()).toBeNull();
-    c.toggleFaq(2);
-    expect(c.openFaq()).toBe(2);
+    await fixture.whenStable();
+    const answers = (fixture.nativeElement as HTMLElement).querySelectorAll('.faq details p');
+    expect([...answers].map((a) => a.textContent)).toEqual(en.faq.items.map((i) => i.a));
+  });
+
+  it('shows the finished scene when it cannot pin', async () => {
+    const fixture = TestBed.createComponent(Landing);
+    await fixture.whenStable();
+    const shown = (fixture.nativeElement as HTMLElement).querySelectorAll('.window__view.is-shown');
+    expect(shown).toHaveLength(1);
+    expect(shown[0].textContent).toContain('Applye stops here.');
   });
 });

@@ -1,0 +1,204 @@
+/* ---- Four features (see app/landing/landing-work.ts) ---- */
+/* The space above is the section's own, so the header link does not stop with
+   the heading under the floating bar. */
+.work {
+  padding-top: 120px;
+}
+.work h2 {
+  margin-bottom: clamp(40px, 6vw, 88px);
+}
+.work__rail {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+.work__index {
+  position: sticky;
+  top: 34vh;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+/* One line that fills as the panels are read. */
+.work__index::before,
+.work__index::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--border-default);
+}
+.work__index::after {
+  background: var(--accent);
+  transform: scaleY(var(--read, 1));
+  transform-origin: 0 0;
+}
+.work__index a {
+  display: block;
+  padding-block: 10px;
+  font-size: 17px;
+  font-weight: var(--weight-medium);
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition: color var(--dur-slow) var(--ease-standard);
+}
+.work__index a:hover,
+.work__index a[aria-current] {
+  color: var(--text-primary);
+}
+.work__cards {
+  display: grid;
+  gap: 28px;
+}
+.work__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  min-height: min(54vh, 430px);
+  padding: clamp(22px, 3.4vw, 48px);
+  border-radius: 32px;
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+.work__card h3 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.work__card h3 + p {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+.work__demo {
+  transform: translateY(calc((1 - var(--enter, 1)) * 36px));
+}
+
+.dot {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.56em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: var(--success);
+}
+.dot--gap {
+  border-radius: 2px;
+  background: var(--warning);
+}
+.posting {
+  margin: 0;
+  font-size: clamp(18px, 1.7vw, 23px);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+}
+.posting mark {
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: inherit;
+  background: color-mix(in srgb, var(--success) 17%, transparent);
+  box-decoration-break: clone;
+}
+.posting mark.is-gap {
+  background: color-mix(in srgb, var(--warning) 22%, transparent);
+}
+.posting__key {
+  display: flex;
+  gap: 22px;
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.redline {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+}
+.redline__old {
+  margin: 0 0 8px;
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  text-decoration-color: #a65a56;
+}
+.redline__new {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--surface-active);
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.board b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+.board p {
+  margin: 0 0 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-app);
+  font-weight: var(--weight-medium);
+}
+.board small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: var(--weight-regular);
+  color: var(--text-tertiary);
+}
+.board .is-late {
+  color: var(--warning);
+}
+.report {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: var(--shadow-float);
+}
+[data-theme='dark'] .report {
+  filter: brightness(0.86);
+}
+
+@media (max-width: 900px) {
+  .work__rail,
+  .work__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work__index {
+    display: none;
+  }
+  .work__card {
+    min-height: 0;
+    border-radius: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .board {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .board p {
+    padding: 9px;
+  }
+  .posting {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+}

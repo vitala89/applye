@@ -8,6 +8,7 @@ export const es: Messages = {
   },
 
   nav: {
+    how: 'Cómo funciona',
     methodology: 'Metodología',
     docs: 'Documentación',
     changelog: 'Cambios',
@@ -49,10 +50,11 @@ export const es: Messages = {
     'La aplicación está disponible en seis idiomas. La documentación, de momento, solo en inglés: traducirla bien lleva tiempo, y un manual traducido a máquina sería peor que un enlace honesto al original.',
 
   hero: {
-    eyebrow: 'El principio de aumentar, no sustituir',
     titleTop: 'Redactar está automatizado.',
     titleAccent: 'Enviar, no.',
-    sub: 'Applye Desktop es una aplicación de código abierto y local para buscar trabajo con IA. Tus datos se quedan en tu equipo, traes tu propia IA y cada decisión sigue siendo tuya.',
+    sub: 'Applye lee una oferta como lo haría un reclutador, redacta el CV para ella y ahí se detiene. Funciona en tu ordenador, y tus datos se quedan en él.',
+    exampleAlt:
+      'Ejemplo: una oferta de Fullstack Engineer obtiene un encaje de 72 y le falta un requisito, alemán B2.',
     readDocs: 'Leer la documentación',
     download: 'Descargar',
     downloadSoon: 'Descarga: muy pronto',
@@ -60,124 +62,79 @@ export const es: Messages = {
       'Los instaladores firmados llegan con la primera versión pública. Hasta entonces la app se compila desde el código fuente, y la documentación te guía paso a paso.',
     viewSource: 'Ver el código en GitHub',
     sourceSoon: 'Código: muy pronto',
-    meta: 'Núcleo de escritorio gratis · MIT · Sin cuenta Applye · Sin telemetría de escritorio',
   },
 
-  gap: {
-    eyebrow: 'El hueco que llenamos',
-    title: 'Tres herramientas, falta una.',
-    saasTitle: 'SaaS en la nube',
-    saasBody:
-      'Potente, pero de pago mensual, y toda tu búsqueda vive en servidores ajenos. Cómo se contrata en tu país no es su problema.',
-    cliTitle: 'Flujos por terminal',
-    cliBody:
-      'Ciclo completo, local, gratuito y excelente. Pero solo en terminal, así que habla a desarrolladores y a nadie más.',
-    usTitle: 'Escritorio, local, gratis',
-    usBody:
-      'El ciclo completo con interfaz de escritorio: local, gratuito, MIT y consciente de cómo se contrata realmente donde estás. Configuración en 3 minutos, no en 15. Sin terminal.',
-    line: 'career-ops da a los desarrolladores una CLI. Applye da a todo el mundo un escritorio.',
-  },
+  statement:
+    'Applye es una aplicación de escritorio para toda la búsqueda de trabajo. Comprueba el encaje, redacta los documentos y guarda cada candidatura en un solo lugar.',
 
-  what: {
-    eyebrow: '¿Qué es Applye?',
-    body: 'Applye Desktop ejecuta el ciclo de búsqueda de empleo en tu equipo. Pegas una oferta; obtienes una revisión franca de RR. HH. y ATS; la aplicación redacta un CV adaptado que tú revisas y exportas; mueves la vacante por un kanban; y te ayuda a preparar la entrevista. Todo local, con tu propia IA, y el núcleo de escritorio tiene licencia MIT y es gratis. Una plataforma web de Career Intelligence está en desarrollo y aún no está disponible.',
-  },
-
-  features: {
-    eyebrow: 'Qué hace',
-    title: 'Hecho para darte señal, no ánimos.',
-    items: [
-      {
-        title: 'Revisión franca de reclutador',
-        example:
-          'Pega una oferta y recibe una puntuación honesta de encaje, las palabras clave que te faltan, las señales de alarma que detectaría un filtro y un aprobado o suspenso claro de ATS, tal como se lee de verdad en los primeros diez segundos.',
-        note: 'Sin ánimos. Solo señal.',
-        linkText: 'Cómo funciona la puntuación',
-      },
-      {
-        title: 'CV adaptado en tres pasadas',
-        example:
-          'Una reescritura XYZ, después una doble crítica que discute consigo misma, y por último una versión limpia exportada en PDF que sobrevive al análisis de un ATS. Lees cada línea antes de que exista como archivo.',
-        note: 'Applye redacta. Tú revisas, exportas y envías.',
-      },
-      {
-        title: 'Candidaturas en kanban',
-        example:
-          'Arrastra cada vacante de guardada a enviada, a entrevista y a oferta. Las fases se fechan solas y las candidaturas vencidas llevan una marca, así nada se enfría en silencio.',
-        note: 'Tu tablero, en tu equipo, no el panel de un proveedor.',
-      },
-      {
-        title: 'Trae tu propia IA',
-        example:
-          'Usa tu clave de API - Anthropic o DeepSeek - o conecta la suscripción de CLI que ya pagas: Claude Code o Codex. El código hace el trabajo barato y determinista; al modelo solo se le pide criterio.',
-        note: 'Ahorra tokens por diseño. Una búsqueda real cuesta céntimos.',
-      },
-      {
-        title: 'Local y privado',
-        example:
-          'En Applye Desktop todo vive en un único archivo SQLite en tu disco. Sin cuenta de Applye, sin sincronización en la nube, sin telemetría. Borra el archivo y desaparece.',
-        note: 'Escritorio: sin sincronización en la nube, sin cuenta de Applye, sin seguimiento.',
-      },
-    ],
-  },
-
-  local: {
-    eyebrow: 'Las reglas locales, cubiertas',
-    title: 'Hecho para la búsqueda que de verdad estás haciendo.',
+  facts: {
     intro:
-      'Buscar trabajo es siempre algo local, aunque el puesto sea remoto. Applye funciona en cualquier país y, donde un mercado tiene sus propias costumbres y papeleo, los contempla en lugar de fingir que todo el mundo se presenta igual.',
-    points: [
-      'Documentos en tu idioma: CV, cartas de presentación y preparación en cualquiera de los seis idiomas, según lo que pida la vacante.',
-      'Convenciones locales: con foto o sin foto, formatos de fecha y maquetación, y las manías de los ATS que cambian según el mercado.',
-      'Visado y permiso de trabajo, incluida la Tarjeta Azul de la UE, para quien se presenta desde otro país.',
-      'Applye Desktop guarda los datos de tu búsqueda en tu equipo. Solo salen cuando llamas expresamente a un proveedor de IA que tú configuraste. Un futuro producto web es aparte y aún no está disponible.',
-      'Alemania, en profundidad: genera el informe Eigenbemühungen para la Agentur für Arbeit directamente desde tus candidaturas registradas.',
+      'Gratis, de código abierto y pensada para que nunca tengas que dejar tu búsqueda de trabajo en el servidor de otro.',
+    link: 'Leer la garantía de datos',
+    labels: [
+      'Cuentas de Applye que tienes que crear',
+      'Idiomas para tus CV y cartas',
+      'Archivo SQLite en tu disco lo contiene todo',
+      'Licencia del núcleo de escritorio gratuito',
     ],
+  },
+
+  scene: {
+    title: 'Pega una oferta y mira dónde se detiene la máquina.',
+    alt: 'La aplicación Applye: una oferta recibe un 72, una línea del CV se reescribe para que la revises y el último paso, enviar, queda en tus manos.',
   },
 
   engines: {
     title: 'Funciona con la IA que ya pagas.',
-    intro:
-      'Applye no trae modelo propio ni revende tokens. Indícale una clave de proveedor o conecta una suscripción de CLI que ya tengas: las llamadas salen de tu equipo directamente hacia ellos.',
-    apiLabel: 'Claves de API directas',
-    cliLabel: 'Suscripciones de CLI, conectadas',
     note: 'Marcas independientes de sus titulares. No implica afiliación ni respaldo.',
   },
 
-  principles: [
-    { label: 'Local primero', line: 'Escritorio: un archivo SQLite en tu equipo.' },
-    { label: 'Privacidad por diseño', line: 'El escritorio no recoge telemetría.' },
-    { label: 'Gratis / MIT', line: 'El núcleo de escritorio es abierto y gratuito.' },
-    { label: 'Tu propia IA', line: 'Tu clave o tu suscripción de CLI.' },
-    { label: 'Aumentar, no automatizar', line: 'La IA redacta. Tú decides y envías.' },
-  ],
-
-  trust: {
-    eyebrow: 'Abierto y honesto',
-    title: 'Applye Desktop guarda tus datos en tu equipo.',
-    body: 'La aplicación de escritorio tiene licencia MIT y se desarrolla en abierto. Lee el código, lee la garantía sobre los datos, ejecútala tú mismo. Una plataforma web de Career Intelligence está en desarrollo; hoy no está disponible, y una cuenta web no subiría por sí sola los datos del escritorio.',
-    repo: 'Repositorio en GitHub',
-    repoSoon: 'Repositorio: muy pronto',
-    guarantee: 'Garantía de soberanía de los datos',
-    useTitle: 'Cuándo usar Applye',
-    usePoints: [
-      'Quieres menos candidaturas, pero mejor dirigidas.',
-      'Te importa dónde viven los datos de tu búsqueda.',
-      'Ya pagas una suscripción de IA o tienes una clave de API.',
-      'Te presentas desde otro país, o en un mercado con su propio papeleo.',
+  work: {
+    title: 'Cuatro tareas que te quita de encima',
+    items: [
+      {
+        nav: 'Leer la oferta',
+        title: 'Lee la oferta como un reclutador',
+        body: 'Recibes una puntuación de encaje, las palabras clave que faltan y las señales de alarma. La misma oferta nunca se puntúa dos veces, así que no la pagas dos veces.',
+      },
+      {
+        nav: 'Reescribir el CV',
+        title: 'Reescribe el CV y luego lo discute',
+        body: 'Una pasada reescribe, la siguiente critica y la última genera un PDF limpio que un ATS puede leer. Lees cada línea antes de que se convierta en archivo.',
+      },
+      {
+        nav: 'Llevar la cuenta',
+        title: 'Recuerda cada candidatura',
+        body: 'Arrastra un puesto de enviado a entrevista y a oferta. Las fechas se rellenan solas, y un seguimiento atrasado lleva un aviso.',
+      },
+      {
+        nav: 'Trámites locales',
+        title: 'Prepara los trámites locales',
+        body: 'En Alemania, la Agentur für Arbeit pide pruebas de que buscas trabajo. Applye crea ese informe con las candidaturas que ya sigues.',
+      },
     ],
-    notTitle: 'Qué no es Applye',
-    notPoints: [
-      'No es un bot que se inscribe solo. Nunca envía por ti.',
-      'No rastrea portales cerrados. Discover lee APIs y feeds públicos; el resto lo pegas tú.',
-      'No es un servicio en la nube para Applye Desktop: sin cuenta de Applye, sin copia en servidor, sin sincronización.',
-      'No es una web ya publicada. Esa plataforma está en desarrollo y tendrá cuentas.',
-      'No sirve para inventar experiencia. Honestidad antes que inflar.',
+    reportAlt:
+      'Informe alemán de búsqueda de empleo creado por Applye, con cinco candidaturas, su estado y su fecha',
+  },
+
+  line: {
+    title: 'Hay una línea, y Applye se queda en su lado',
+    you: 'Tú',
+    rows: [
+      { applye: 'Lee y puntúa la oferta', you: 'Decidir si vale la pena' },
+      { applye: 'Redacta el CV y la carta', you: 'Revisar cada línea' },
+      { applye: 'Aquí no hace nada', you: 'Enviar' },
+      { applye: 'Anota las fechas y te avisa', you: 'Hablar con las personas' },
     ],
   },
 
+  closing: {
+    title: 'El último clic es tuyo',
+    sub: 'Todo lo anterior puede ir más rápido.',
+    platforms: 'macOS, Windows y Linux',
+  },
+
   faq: {
-    eyebrow: 'Preguntas frecuentes',
     title: 'Respuestas directas.',
     items: [
       {

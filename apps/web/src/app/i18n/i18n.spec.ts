@@ -123,12 +123,12 @@ describe('locale bundles', () => {
     localStorage.clear();
   });
 
-  it('pairs one icon with every principle', () => {
-    // The landing pairs icons to principles by index, so a locale that adds or
-    // drops a principle would silently shift the icons.
+  it('fills every slot the landing page pairs by index', () => {
     for (const locale of LOCALES) {
-      expect(BUNDLES[locale.code].principles).toHaveLength(en.principles.length);
-      expect(BUNDLES[locale.code].features.items).toHaveLength(en.features.items.length);
+      const { facts, work, line } = BUNDLES[locale.code];
+      expect(facts.labels).toHaveLength(4);
+      expect(work.items).toHaveLength(4);
+      expect(line.rows).toHaveLength(4);
     }
   });
 });

@@ -17,6 +17,12 @@ describe('stroke field geometry', () => {
     }
   });
 
+  it('keeps the left side low when copy stands there', () => {
+    const tip = (clearLeft: boolean) =>
+      strokes({ ...shape, clearLeft }, 0).find((s) => s.x > 100)?.tipY ?? 0;
+    expect(tip(true)).toBeGreaterThan(tip(false));
+  });
+
   it('is flat before it grows', () => {
     const flat = { ...shape, grow: 0 };
     expect(

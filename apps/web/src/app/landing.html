@@ -1,279 +1,77 @@
 <span id="top"></span>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero shell">
-  <div class="hero__copy">
-    <p class="applye-eyebrow hero__eyebrow">{{ m().hero.eyebrow }}</p>
-    <h1 class="hero__title">
-      {{ m().hero.titleTop }}<br /><span class="accent">{{ m().hero.titleAccent }}</span>
-    </h1>
-    <p class="hero__sub">{{ m().hero.sub }}</p>
+<app-landing-opening />
 
-    <!-- Primary CTA is whatever the visitor can actually do today. Until
-         installers ship that is the documentation, not a dead download
-         button: a hero whose only two controls are disabled reads as broken.
-         Once COMING_SOON flips, the real download takes the primary slot and
-         the docs step back to ghost. -->
-    <div class="hero__cta">
-      @if (comingSoon) {
-      <a
-        class="btn btn--primary"
-        routerLink="/docs"
-        appTrack="cta"
-        trackId="read_docs"
-        trackSection="hero"
-        >{{ m().hero.readDocs }}</a
-      >
-      <app-source-link
-        variant="ghost"
-        section="hero"
-        [label]="m().hero.viewSource"
-        [soonLabel]="m().hero.sourceSoon"
-      />
-      } @else {
-      <a
-        class="btn btn--primary"
-        [href]="releases"
-        target="_blank"
-        rel="noopener"
-        appTrack="download"
-        trackSection="hero"
-        >{{ m().hero.download }}</a
-      >
-      <a
-        class="btn btn--ghost"
-        routerLink="/docs"
-        appTrack="cta"
-        trackId="read_docs"
-        trackSection="hero"
-        >{{ m().hero.readDocs }}</a
-      >
-      }
+<section class="facts wrap">
+  <div>
+    <p class="facts__intro">{{ m().facts.intro }}</p>
+    <a class="facts__link" routerLink="/privacy">{{ m().facts.link }}</a>
+  </div>
+  <dl class="facts__cells">
+    @for (label of m().facts.labels; track label) {
+    <div>
+      <dt>{{ label }}</dt>
+      <dd>{{ factValues[$index] }}</dd>
     </div>
-
-    @if (comingSoon) {
-    <!-- The download is not a broken button, it is a status. Stated as one,
-         with the reason attached, so the state reads as deliberate. -->
-    <p class="hero__pending">
-      <span class="soon-pill" [title]="m().hero.downloadSoonWhy">{{ m().hero.downloadSoon }}</span>
-      <span class="hero__pendingwhy">{{ m().hero.downloadSoonWhy }}</span>
-    </p>
     }
-
-    <p class="hero__meta">{{ m().hero.meta }}</p>
-  </div>
-
-  <!-- App mock: CSS-rendered scoring screen, themeable, no heavy PNG.
-       Deliberately left in English: it is a picture of the app's own UI. -->
-  <div class="mock" aria-hidden="true">
-    <div class="mock__bar">
-      <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
-      <span class="mock__path">applye · senior frontend engineer</span>
-    </div>
-    <div class="mock__body">
-      <div class="mock__score">
-        <div class="mock__ring"><span>72</span></div>
-        <div class="mock__scoremeta">
-          <p class="mock__label">Recruiter fit</p>
-          <p class="mock__verdict">Strong on stack. Light on the platform-scale requirement.</p>
-        </div>
-      </div>
-      <p class="mock__section">Missing keywords</p>
-      <div class="mock__chips">
-        <span class="chip chip--warn">TypeScript strict</span>
-        <span class="chip chip--warn">Kubernetes</span>
-        <span class="chip chip--warn">CI/CD</span>
-      </div>
-      <div class="mock__rows">
-        <div class="mock__row"><span class="tick tick--ok">✓</span> ATS parse: clean</div>
-        <div class="mock__row">
-          <span class="tick tick--warn">!</span> Red flag: 2 unexplained gaps
-        </div>
-        <div class="mock__row"><span class="tick tick--ok">✓</span> PDF export ready</div>
-      </div>
-    </div>
-  </div>
+  </dl>
 </section>
 
-<!-- ===================== MARKET POSITION ===================== -->
-<section class="band">
-  <div class="shell">
-    <p class="applye-eyebrow">{{ m().gap.eyebrow }}</p>
-    <h2 class="section-title">{{ m().gap.title }}</h2>
-    <div class="compare">
-      <article class="compare__card">
-        <h3>{{ m().gap.saasTitle }}</h3>
-        <p class="compare__who">Teal · Huntr · Jobscan</p>
-        <p>{{ m().gap.saasBody }}</p>
-      </article>
-      <article class="compare__card">
-        <h3>{{ m().gap.cliTitle }}</h3>
-        <p class="compare__who">career-ops</p>
-        <p>{{ m().gap.cliBody }}</p>
-      </article>
-      <article class="compare__card compare__card--us">
-        <span class="compare__tag">Applye</span>
-        <h3>{{ m().gap.usTitle }}</h3>
-        <p class="compare__who">applye.dev</p>
-        <p>{{ m().gap.usBody }}</p>
-      </article>
-    </div>
-    <p class="compare__line">
-      <span class="accent">{{ m().gap.line }}</span>
-    </p>
-  </div>
+<app-landing-scene />
+
+<!-- Wordmarks, not vendor logos: reproducing another company's mark on a
+     marketing page implies a partnership that does not exist. -->
+<section class="engines wrap">
+  <h2 class="engines__title">{{ m().engines.title }}</h2>
+  <ul class="engines__list">
+    @for (engine of engines; track engine) {
+    <li>{{ engine }}</li>
+    }
+  </ul>
+  <p class="engines__note">{{ m().engines.note }}</p>
 </section>
 
-<!-- ===================== WHAT IS APPLYE ===================== -->
-<section class="band band--alt">
-  <div class="shell shell--narrow">
-    <p class="applye-eyebrow">{{ m().what.eyebrow }}</p>
-    <p class="prose">{{ m().what.body }}</p>
-  </div>
-</section>
+<app-landing-work />
 
-<!-- ===================== FEATURES ===================== -->
-<section id="features" class="band">
-  <div class="shell">
-    <p class="applye-eyebrow">{{ m().features.eyebrow }}</p>
-    <h2 class="section-title">{{ m().features.title }}</h2>
-    <div class="features">
-      @for (f of m().features.items; track f.title) {
-      <article class="feature">
-        <h3 class="feature__title">{{ f.title }}</h3>
-        <p class="feature__example">{{ f.example }}</p>
-        <p class="feature__note"><span class="accent">→</span> {{ f.note }}</p>
-        @if (f.linkText) {
-        <a class="feature__link" routerLink="/methodology">{{ f.linkText }} →</a>
-        }
-      </article>
-      }
-    </div>
-  </div>
-</section>
+<app-landing-line />
 
-<!-- ===================== ENGINES ("bring your own AI" proof) =====================
-     Wordmarks, not vendor logos: reproducing another company's mark on a
-     marketing page implies a partnership that does not exist, and the honest
-     version is simply naming who Applye can talk to. The two groups are not
-     interchangeable - CLI mode has adapters only for Claude Code and Codex. -->
-<section id="engines" class="band">
-  <div class="shell">
-    <h2 class="section-title section-title--wide">{{ m().engines.title }}</h2>
-    <p class="prose">{{ m().engines.intro }}</p>
-
-    <div class="engines">
-      <div class="engines__group">
-        <p class="engines__label">{{ m().engines.apiLabel }}</p>
-        <ul class="engines__list">
-          @for (engine of apiEngines; track engine) {
-          <li class="engines__item">{{ engine }}</li>
-          }
-        </ul>
-      </div>
-      <div class="engines__group">
-        <p class="engines__label">{{ m().engines.cliLabel }}</p>
-        <ul class="engines__list">
-          @for (engine of cliEngines; track engine) {
-          <li class="engines__item">{{ engine }}</li>
-          }
-        </ul>
-      </div>
-    </div>
-
-    <p class="engines__note">{{ m().engines.note }}</p>
-  </div>
-</section>
-
-<!-- ===================== LOCAL HIRING RULES ===================== -->
-<section id="markets" class="band band--alt">
-  <div class="shell shell--narrow german">
-    <p class="applye-eyebrow">{{ m().local.eyebrow }}</p>
-    <h2 class="section-title">{{ m().local.title }}</h2>
-    <p class="prose">{{ m().local.intro }}</p>
-    <ul class="german__list">
-      @for (point of m().local.points; track point) {
-      <li>{{ point }}</li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- ===================== PRINCIPLES STRIP ===================== -->
-<section class="band">
-  <div class="shell">
-    <div class="principles">
-      @for (p of principles(); track p.label) {
-      <div class="principle">
-        <span class="principle__icon" aria-hidden="true">
-          <app-icon [name]="p.icon" />
-        </span>
-        <p class="principle__label">{{ p.label }}</p>
-        <p class="principle__line">{{ p.line }}</p>
-      </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ===================== TRUST / OPEN SOURCE ===================== -->
-<section id="trust" class="band band--alt">
-  <div class="shell">
-    <p class="applye-eyebrow">{{ m().trust.eyebrow }}</p>
-    <h2 class="section-title">{{ m().trust.title }}</h2>
-    <p class="prose prose--center">{{ m().trust.body }}</p>
-    <div class="trust__links">
-      <app-source-link variant="ghost" [label]="m().trust.repo" [soonLabel]="m().trust.repoSoon" />
-      <a class="btn btn--ghost" routerLink="/privacy">{{ m().trust.guarantee }}</a>
-    </div>
-
-    <div class="honest">
-      <div class="honest__col honest__col--use">
-        <h3>{{ m().trust.useTitle }}</h3>
-        <ul>
-          @for (point of m().trust.usePoints; track point) {
-          <li>{{ point }}</li>
-          }
-        </ul>
-      </div>
-      <div class="honest__col honest__col--not">
-        <h3>{{ m().trust.notTitle }}</h3>
-        <ul>
-          @for (point of m().trust.notPoints; track point) {
-          <li>{{ point }}</li>
-          }
-        </ul>
-      </div>
-    </div>
-
-    @if (locale() !== 'en') {
-    <p class="prose prose--center landing__docsnote">{{ m().docsInEnglishNote }}</p>
+<section class="faq wrap" id="faq">
+  <h2>{{ m().faq.title }}</h2>
+  <div>
+    @for (item of m().faq.items; track item.q) {
+    <details [open]="$first">
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a }}</p>
+    </details>
+    } @if (locale() !== 'en') {
+    <p class="faq__docsnote">{{ m().docsInEnglishNote }}</p>
     }
   </div>
 </section>
 
-<!-- ===================== FAQ ===================== -->
-<section id="faq" class="band">
-  <div class="shell shell--narrow">
-    <p class="applye-eyebrow">{{ m().faq.eyebrow }}</p>
-    <h2 class="section-title">{{ m().faq.title }}</h2>
-    <div class="faq">
-      @for (item of m().faq.items; track item.q; let i = $index) {
-      <div class="faq__item" [class.faq__item--open]="openFaq() === i">
-        <button
-          type="button"
-          class="faq__q"
-          (click)="toggleFaq(i)"
-          [attr.aria-expanded]="openFaq() === i"
-        >
-          <span>{{ item.q }}</span>
-          <app-icon class="faq__chev" name="chevron-down" [size]="18" [strokeWidth]="2" />
-        </button>
-        @if (openFaq() === i) {
-        <p class="faq__a">{{ item.a }}</p>
-        }
-      </div>
-      }
-    </div>
+<section class="closing wrap">
+  <h2>{{ m().closing.title }}</h2>
+  <p class="lead">{{ m().closing.sub }}</p>
+  <div class="closing__cta">
+    @if (!comingSoon) {
+    <a
+      class="btn btn--primary btn--lg"
+      [href]="releases"
+      target="_blank"
+      rel="noopener"
+      appTrack="download"
+      trackSection="landing"
+      >{{ m().hero.download }}</a
+    >
+    }
+    <a
+      class="btn btn--ghost btn--lg"
+      routerLink="/docs"
+      appTrack="cta"
+      trackId="read_docs"
+      trackSection="landing"
+      >{{ m().hero.readDocs }}</a
+    >
   </div>
+  <p class="closing__platforms">{{ m().closing.platforms }}</p>
 </section>

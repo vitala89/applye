@@ -8,6 +8,7 @@ export const de: Messages = {
   },
 
   nav: {
+    how: 'So funktioniert’s',
     methodology: 'Methodik',
     docs: 'Doku',
     changelog: 'Changelog',
@@ -49,10 +50,11 @@ export const de: Messages = {
     'Die App gibt es in sechs Sprachen. Die Dokumentation ist derzeit nur auf Englisch - eine saubere Übersetzung braucht Zeit, und ein maschinell übersetztes Handbuch wäre schlechter als ein ehrlicher Link.',
 
   hero: {
-    eyebrow: 'Das Prinzip der Augmentation',
     titleTop: 'Der Entwurf ist automatisiert.',
     titleAccent: 'Das Absenden nicht.',
-    sub: 'Applye Desktop ist eine quelloffene, lokal arbeitende App für die KI-gestützte Jobsuche. Deine Daten bleiben auf deinem Rechner, du bringst deine eigene KI mit, und jede Entscheidung bleibt bei dir.',
+    sub: 'Applye liest eine Stelle so, wie es ein Recruiter tun würde, entwirft den passenden Lebenslauf und hört dort auf. Es läuft auf deinem Rechner, und deine Daten bleiben dort.',
+    exampleAlt:
+      'Beispiel: Eine eingefügte Stelle als Fullstack Engineer erhält 72 Punkte für die Passung, eine Anforderung fehlt: Deutsch B2.',
     readDocs: 'Dokumentation lesen',
     download: 'Herunterladen',
     downloadSoon: 'Download: bald verfügbar',
@@ -60,124 +62,79 @@ export const de: Messages = {
       'Signierte Installer erscheinen mit dem ersten öffentlichen Release. Bis dahin wird die App aus dem Quellcode gebaut - die Dokumentation führt dich Schritt für Schritt durch.',
     viewSource: 'Quellcode auf GitHub ansehen',
     sourceSoon: 'Quellcode: bald verfügbar',
-    meta: 'Kostenloser Desktop-Kern · MIT · Kein Applye-Konto · Keine Desktop-Telemetrie',
   },
 
-  gap: {
-    eyebrow: 'Die Lücke, die wir füllen',
-    title: 'Drei Werkzeuge, eines fehlt.',
-    saasTitle: 'Cloud-SaaS',
-    saasBody:
-      'Mächtig, aber monatlich bezahlt - und deine gesamte Suche liegt auf fremden Servern. Wie Bewerbungen bei dir vor Ort laufen, ist nicht ihr Problem.',
-    cliTitle: 'CLI-Pipelines',
-    cliBody:
-      'Vollständige Pipeline, lokal, kostenlos und exzellent. Aber nur im Terminal - also gemacht für Entwickler und sonst niemanden.',
-    usTitle: 'Desktop, lokal, kostenlos',
-    usBody:
-      'Die komplette Pipeline als Desktop-Oberfläche: lokal, kostenlos, MIT-lizenziert und darauf eingestellt, wie Bewerbungen bei dir vor Ort tatsächlich laufen. Einrichtung in 3 Minuten statt 15. Kein Terminal nötig.',
-    line: 'career-ops gibt Entwicklern eine CLI. Applye gibt allen einen Desktop.',
-  },
+  statement:
+    'Applye ist eine Desktop-App für die ganze Jobsuche. Sie prüft die Passung, entwirft die Unterlagen und hält alle Bewerbungen an einem Ort.',
 
-  what: {
-    eyebrow: 'Was ist Applye?',
-    body: 'Applye Desktop bildet den Bewerbungsablauf auf deinem Rechner ab. Du fügst eine Stellenanzeige ein; du bekommst einen ehrlichen HR- und ATS-Check; die App entwirft einen angepassten Lebenslauf, den du prüfst und exportierst; du schiebst die Stelle über ein Pipeline-Kanban; und sie hilft dir bei der Interviewvorbereitung. Alles lokal, mit deiner eigenen KI, der Desktop-Kern MIT-lizenziert und kostenlos. Eine Career-Intelligence-Webplattform ist in Entwicklung und noch nicht verfügbar.',
-  },
-
-  features: {
-    eyebrow: 'Was sie kann',
-    title: 'Gebaut für Signal, nicht für Aufmunterung.',
-    items: [
-      {
-        title: 'Ehrlicher Recruiter-Check',
-        example:
-          'Stelle einfügen und einen ehrlichen Passungswert bekommen: fehlende Schlüsselbegriffe, die Warnsignale, die eine Vorauswahl entdecken würde, und ein klares ATS-Bestanden oder -Durchgefallen - so, wie eine Person in den ersten zehn Sekunden liest.',
-        note: 'Keine Aufmunterung. Nur Signal.',
-        linkText: 'Wie die Bewertung funktioniert',
-      },
-      {
-        title: 'Angepasster Lebenslauf in drei Durchgängen',
-        example:
-          'Eine XYZ-Umformulierung, dann eine doppelte Kritik, die mit sich selbst streitet, dann ein sauberer Aufbau als PDF, das ATS-Parser übersteht. Du liest jede Zeile, bevor daraus eine Datei wird.',
-        note: 'Applye entwirft. Du prüfst, exportierst und sendest.',
-      },
-      {
-        title: 'Pipeline als Kanban',
-        example:
-          'Zieh jede Stelle von gespeichert über beworben und Interview bis zum Angebot. Statuswechsel werden automatisch datiert, überfällige Bewerbungen bekommen ein Abzeichen - nichts schläft unbemerkt ein.',
-        note: 'Dein Board, auf deinem Rechner, kein Anbieter-Dashboard.',
-      },
-      {
-        title: 'Bring deine eigene KI mit',
-        example:
-          'Eigener API-Schlüssel - Anthropic oder DeepSeek - oder ein CLI-Abo anbinden, das du schon bezahlst: Claude Code oder Codex. Code erledigt die günstige, deterministische Arbeit; das Modell wird nur zum Urteilen gefragt.',
-        note: 'Token-sparsam gebaut. Eine echte Suche kostet Cent-Beträge.',
-      },
-      {
-        title: 'Lokal und privat',
-        example:
-          'In Applye Desktop liegt alles in einer einzigen SQLite-Datei auf deiner Festplatte. Kein Applye-Konto, keine Cloud-Synchronisierung, keine Telemetrie. Datei löschen - und es ist weg.',
-        note: 'Desktop: keine Cloud-Synchronisierung, kein Applye-Konto, kein Tracking.',
-      },
-    ],
-  },
-
-  local: {
-    eyebrow: 'Lokale Regeln, berücksichtigt',
-    title: 'Gemacht für die Suche, die du wirklich führst.',
+  facts: {
     intro:
-      'Eine Jobsuche ist lokal, selbst wenn die Stelle remote ist. Applye funktioniert überall - und wo ein Markt eigene Konventionen und Formalitäten hat, bildet es sie ab, statt so zu tun, als bewerbe sich die ganze Welt gleich.',
-    points: [
-      'Unterlagen in deiner Sprache: Lebenslauf, Anschreiben und Vorbereitung in sechs Sprachen, passend zu dem, was die Stelle erwartet.',
-      'Lokale Konventionen: Foto oder kein Foto, Datums- und Layout-Normen und die ATS-Eigenheiten, die sich je Markt unterscheiden.',
-      'Visum und Arbeitserlaubnis mitgedacht, inklusive Blauer Karte EU, für alle, die sich über eine Grenze hinweg bewerben.',
-      'Applye Desktop behält Bewerbungsdaten auf deinem Rechner. Sie verlassen ihn nur, wenn du ausdrücklich einen KI-Anbieter aufrufst, den du selbst eingerichtet hast. Ein künftiges Webprodukt ist davon getrennt und noch nicht verfügbar.',
-      'Deutschland im Detail: den Eigenbemühungen-Nachweis für die Agentur für Arbeit direkt aus deinen erfassten Bewerbungen erzeugen.',
+      'Kostenlos, quelloffen und so gebaut, dass du deine Jobsuche nie einem fremden Server anvertrauen musst.',
+    link: 'Die Datengarantie lesen',
+    labels: [
+      'Applye-Konten, die du anlegen musst',
+      'Sprachen für Lebenslauf und Anschreiben',
+      'SQLite-Datei auf deinem Rechner enthält alles',
+      'Lizenz für den kostenlosen Desktop-Kern',
     ],
+  },
+
+  scene: {
+    title: 'Füge eine Anzeige ein und sieh, wo die Maschine aufhört.',
+    alt: 'Die Applye-App: Eine eingefügte Stelle wird mit 72 bewertet, eine Zeile im Lebenslauf wird zur Prüfung umgeschrieben, und der letzte Schritt, das Absenden, bleibt bei dir.',
   },
 
   engines: {
     title: 'Funktioniert mit der KI, für die du ohnehin zahlst.',
-    intro:
-      'Applye bringt kein eigenes Modell mit und verkauft keine Tokens weiter. Hinterlege einen Anbieter-Schlüssel oder binde ein CLI-Abo ein, das du schon hast - die Anfragen gehen direkt von deinem Rechner dorthin.',
-    apiLabel: 'Direkte API-Schlüssel',
-    cliLabel: 'CLI-Abos, eingebunden',
     note: 'Eigenständige Marken ihrer jeweiligen Inhaber. Keine Verbindung oder Empfehlung impliziert.',
   },
 
-  principles: [
-    { label: 'Lokal zuerst', line: 'Desktop: eine SQLite-Datei auf deinem Rechner.' },
-    { label: 'Datenschutz by Design', line: 'Der Desktop erhebt keine Telemetrie.' },
-    { label: 'Kostenlos / MIT', line: 'Der Desktop-Kern ist quelloffen und kostenlos.' },
-    { label: 'Eigene KI', line: 'Dein Schlüssel oder dein CLI-Abo.' },
-    { label: 'Unterstützen statt automatisieren', line: 'Die KI entwirft. Du entscheidest.' },
-  ],
-
-  trust: {
-    eyebrow: 'Quelloffen und ehrlich',
-    title: 'Applye Desktop behält deine Daten auf deinem Rechner.',
-    body: 'Die Desktop-App ist MIT-lizenziert und wird offen entwickelt. Lies den Code, lies die Datengarantie, betreibe sie selbst. Eine Career-Intelligence-Webplattform ist in Entwicklung; sie ist heute nicht verfügbar, und ein Webkonto würde Desktop-Daten nicht von selbst hochladen.',
-    repo: 'GitHub-Repository',
-    repoSoon: 'Repository: bald verfügbar',
-    guarantee: 'Garantie zur Datenhoheit',
-    useTitle: 'Wann Applye passt',
-    usePoints: [
-      'Du willst weniger, dafür besser passende Bewerbungen.',
-      'Dir ist wichtig, wo deine Bewerbungsdaten liegen.',
-      'Du zahlst bereits für ein KI-Abo oder hast einen API-Schlüssel.',
-      'Du bewirbst dich über Ländergrenzen hinweg oder in einem Markt mit eigenen Formalitäten.',
+  work: {
+    title: 'Vier Aufgaben, die es dir abnimmt',
+    items: [
+      {
+        nav: 'Anzeige lesen',
+        title: 'Liest die Anzeige wie ein Recruiter',
+        body: 'Du bekommst einen Passungswert, die fehlenden Schlüsselbegriffe und die Warnsignale. Dieselbe Stelle wird nie zweimal bewertet, also zahlst du auch nicht zweimal.',
+      },
+      {
+        nav: 'Lebenslauf umschreiben',
+        title: 'Schreibt den Lebenslauf um und widerspricht sich dann',
+        body: 'Der erste Durchgang schreibt um, der zweite kritisiert, der letzte erzeugt ein sauberes PDF, das ein ATS lesen kann. Du liest jede Zeile, bevor daraus eine Datei wird.',
+      },
+      {
+        nav: 'Überblick behalten',
+        title: 'Merkt sich jede Bewerbung',
+        body: 'Zieh eine Stelle von beworben über Gespräch bis Angebot. Die Daten werden für dich eingetragen, und ein überfälliges Nachfassen wird markiert.',
+      },
+      {
+        nav: 'Formalitäten vor Ort',
+        title: 'Erledigt den Papierkram vor Ort',
+        body: 'In Deutschland verlangt die Agentur für Arbeit einen Nachweis über deine Eigenbemühungen. Applye erstellt ihn aus den Bewerbungen, die du ohnehin verfolgst.',
+      },
     ],
-    notTitle: 'Was Applye nicht ist',
-    notPoints: [
-      'Kein Auto-Bewerbungs-Bot. Es sendet nie für dich.',
-      'Kein Scraper für geschlossene Jobbörsen. Discover liest öffentliche APIs und Feeds; den Rest fügst du selbst ein.',
-      'Kein Cloud-Dienst für Applye Desktop: kein Applye-Konto, keine Serverkopie, keine Synchronisierung.',
-      'Keine fertige Web-App. Diese Plattform ist in Entwicklung und wird kontogestützt sein.',
-      'Kein Weg, Erfahrung vorzutäuschen. Ehrlichkeit statt Aufblähen.',
+    reportAlt:
+      'Von Applye erstellter Nachweis der Eigenbemühungen mit fünf Bewerbungen, Status und Datum',
+  },
+
+  line: {
+    title: 'Es gibt eine Grenze, und Applye bleibt auf seiner Seite',
+    you: 'Du',
+    rows: [
+      { applye: 'Liest und bewertet die Stelle', you: 'Entscheiden, ob sich die Bewerbung lohnt' },
+      { applye: 'Entwirft Lebenslauf und Anschreiben', you: 'Jede Zeile prüfen' },
+      { applye: 'Tut hier nichts', you: 'Absenden' },
+      { applye: 'Datiert die Phasen und erinnert dich', you: 'Mit den Menschen reden' },
     ],
   },
 
+  closing: {
+    title: 'Der letzte Klick gehört dir',
+    sub: 'Alles davor darf schneller gehen.',
+    platforms: 'macOS, Windows und Linux',
+  },
+
   faq: {
-    eyebrow: 'FAQ',
     title: 'Klare Antworten.',
     items: [
       {

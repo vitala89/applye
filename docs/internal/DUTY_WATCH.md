@@ -44,6 +44,24 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website redesign slice 2: landing page
+
+- **Status:** partial; slice 2 of 4, waiting for review
+- **Branch:** `claude/website-redesign-landing`, stacked on `claude/website-redesign-shell` (PR 627)
+- **Objective:** Replace the landing page with the approved scroll-led design in six languages.
+- **Completed:** Opening, facts, app window scene, four features, the line, FAQ and closing under
+  `apps/web/src/app/landing/`; new copy in six locales; self-hosted Instrument Serif; old landing
+  styles removed. `_landing-chrome.scss` is now `_chrome.scss`, and the Manifesto styles have their
+  own partial.
+- **Not completed:** Docs, methodology, compare, changelog, blog and the small pages keep their old
+  layout. Social image and press kit are unchanged.
+- **Validation:** `web` lint, type-check, tests and build passed. Chromium at 320, 375, 820, 1024 and
+  1440px in six locales: no sideways scroll or clipped text. Contrast at least 4.5:1 in both themes.
+  Checked with reduced motion and with scripts off. No screen reader or real phone pass yet.
+- **Risks:** the Spanish, Polish, Russian, Ukrainian and German copy has had no native review.
+- **Privacy/security impact:** none. No new event, request to another host or storage.
+- **Next first action:** Owner reviews the slice 2 pull request; slice 3 is the remaining pages.
+
 ### 2026-12-26, Website redesign slice 1: theme, header, footer
 
 - **Status:** partial; slice 1 of 4, waiting for review

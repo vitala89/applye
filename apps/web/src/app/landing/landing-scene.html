@@ -1,0 +1,80 @@
+<section class="scene" #scene>
+  <div class="scene__stage" #stage>
+    <h2 class="scene__title say"><app-word-reveal driven [text]="m().scene.title" /></h2>
+
+    <div class="window" role="img" [attr.aria-label]="m().scene.alt">
+      <!-- A picture of the app's own interface, so it stays in English. -->
+      <div class="window__app" aria-hidden="true" lang="en">
+        <div class="window__side">
+          <span class="brand"><app-brand-mark />applye</span>
+          @for (item of menu; track item) {
+          <span class="window__item" [class.is-active]="item === 'My Jobs'">{{ item }}</span>
+          }
+        </div>
+        <div class="window__pane">
+          <p class="window__job"><b>Fullstack Engineer</b>Vantaform GmbH, Munich, hybrid</p>
+          <div class="window__steps">
+            @for (name of steps; track name) {
+            <span
+              [class.is-done]="$index <= step()"
+              [style.--fill]="'var(--fill-' + $index + ', 1)'"
+              >{{ name }}</span
+            >
+            }
+          </div>
+          <div class="window__views">
+            <div class="window__view window__view--score" [class.is-shown]="step() === 0">
+              <div class="window__score">
+                <svg class="ring" viewBox="0 0 44 44" [style.--value]="score()">
+                  <circle cx="22" cy="22" r="18" />
+                  <circle class="ring__value" cx="22" cy="22" r="18" pathLength="100" />
+                </svg>
+                <div><strong>{{ score() }}</strong>Recruiter fit</div>
+              </div>
+              <div class="window__list">
+                <span><i class="dot dot--ok"></i>Likely to pass the ATS scan</span>
+                <span><i class="dot dot--gap"></i>German is B1, the role asks for B2</span>
+                <span><i class="dot dot--gap"></i>No notice period stated</span>
+              </div>
+            </div>
+            <div class="window__view" [class.is-shown]="step() === 1">
+              <div class="window__sheet">
+                <b>Mira Halvorsen</b>
+                <span>Senior Frontend Engineer, Berlin</span>
+                <p class="redline__old">Worked on bundle size and performance.</p>
+                <p class="redline__new">
+                  Cut the largest bundle from 1.9 MB to 640 KB by splitting the editor route and
+                  dropping three overlapping date libraries.
+                </p>
+              </div>
+            </div>
+            <div class="window__view" [class.is-shown]="step() === 2">
+              <div class="window__ask">
+                <b>Is this line true?</b>
+                <p>Cut the largest bundle from 1.9 MB to 640 KB by splitting the editor route.</p>
+                <div>
+                  <span class="window__btn window__btn--main">Keep</span>
+                  <span class="window__btn">Edit</span>
+                  <span class="window__btn">Use the original</span>
+                </div>
+              </div>
+            </div>
+            <div class="window__view" [class.is-shown]="step() === 3">
+              <div class="window__ask">
+                <b>Applye stops here.</b>
+                <p>
+                  Your PDF is ready. Open the posting, read everything once more, and send it
+                  yourself.
+                </p>
+                <div>
+                  <span class="window__btn window__btn--main">Open posting</span>
+                  <span class="window__btn">Show the PDF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,276 @@
+/* ---- App window (see app/landing/landing-scene.ts) ----
+   The normal flow shows the finished window under its title. Only when motion
+   is welcome and scripts run does the scene pin and play. The window is drawn
+   in em against its own width, so it scales as one picture. */
+.scene {
+  padding-block: 90px;
+}
+.scene__title {
+  max-width: none;
+  margin-bottom: var(--space-7);
+  padding-inline: 20px;
+}
+.window {
+  width: min(92vw, 1180px);
+  aspect-ratio: 1.6;
+  margin-inline: auto;
+  border-radius: 18px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #181817;
+  box-shadow:
+    0 0 0 1px #3b3b3f,
+    0 40px 90px -40px rgba(20, 20, 40, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scene {
+    height: 440vh;
+    padding-block: 0;
+  }
+  .scene__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .scene__title {
+    position: absolute;
+    inset: clamp(104px, 15svh, 170px) 0 auto;
+    margin: 0;
+    opacity: var(--title, 1);
+    transform: translateY(calc(var(--grow, 0) * -60px));
+  }
+  .window {
+    width: min(92vw, 1180px, (100svh - 150px) * 1.6);
+    margin-top: 72px;
+    transform: translateY(calc((1 - var(--grow, 0)) * 20svh))
+      scale(calc(0.66 + var(--grow, 0) * 0.34));
+    will-change: transform;
+  }
+}
+
+/* The app keeps its own dark look in both site themes. */
+.window__app {
+  --accent: #555bb5;
+  --surface-active: #30303c;
+  display: grid;
+  grid-template-columns: 13.1em 1fr;
+  height: 100%;
+  font-size: calc(100cqw / 70);
+  line-height: 1.5;
+  color: #e6e4df;
+}
+.window__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding: 1.6em 0.9em;
+  background: #121211;
+  border-right: 1px solid #2c2b28;
+  color: #a3a099;
+}
+.window__side .brand {
+  gap: 0.4em;
+  padding: 0 0.5em 1.1em;
+  font-size: 1.25em;
+  color: #e6e4df;
+}
+.window__item {
+  padding: 0.55em 0.75em;
+  border-radius: 0.5em;
+  font-size: 0.94em;
+}
+.window__item.is-active {
+  background: #27283c;
+  color: #e6e4df;
+}
+.window__pane {
+  display: flex;
+  flex-direction: column;
+  padding: 2.1em 2.75em;
+}
+.window__job {
+  margin: 0;
+  color: #a3a099;
+}
+.window__job b {
+  display: block;
+  font-size: 1.6em;
+  letter-spacing: -0.025em;
+  color: #e6e4df;
+}
+.window__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6em;
+  margin-top: 1.75em;
+  font-weight: var(--weight-medium);
+  color: #8d8a83;
+}
+.window__steps span {
+  position: relative;
+  padding-top: 0.75em;
+}
+.window__steps span::before,
+.window__steps span::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.25em;
+  border-radius: 2px;
+  background: #30302e;
+}
+.window__steps span::after {
+  background: #7d83cd;
+  transform: scaleX(var(--fill, 1));
+  transform-origin: 0 0;
+}
+.window__steps .is-done {
+  color: #e6e4df;
+}
+.window__views {
+  position: relative;
+  flex: 1;
+}
+.window__view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  opacity: 0;
+  transform: translateY(1.1em);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+.window__view.is-shown {
+  opacity: 1;
+  transform: none;
+}
+.window__view--score {
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 1.75em;
+}
+.window__score {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  color: #a3a099;
+}
+.window__score .ring {
+  width: 8.25em;
+}
+.window__score .ring__value {
+  stroke: #7d83cd;
+  transition: none;
+}
+.window__score strong {
+  display: block;
+  font-size: 5.25em;
+  font-weight: var(--weight-semibold);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: #e6e4df;
+}
+.window__list {
+  display: grid;
+  gap: 0.6em;
+}
+.window__app .dot--ok {
+  background: #7fb598;
+}
+.window__app .dot--gap {
+  background: #cfa765;
+}
+.window__sheet {
+  padding: 2.1em 2.4em;
+  border-radius: 0.25em;
+  background: #dad9d5;
+  color: #1d1d1c;
+}
+.window__sheet b {
+  display: block;
+  font-size: 1.6em;
+  letter-spacing: -0.02em;
+}
+.window__sheet > span {
+  color: #4a4945;
+}
+.window__sheet .redline__old {
+  margin-top: 1.4em;
+  color: #6b5250;
+}
+.window__sheet .redline__new {
+  font-size: 1.18em;
+  background: #c6c8e2;
+}
+.window__ask b {
+  display: block;
+  font-size: 2.1em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.window__ask p {
+  max-width: 34em;
+  margin: 0.75em 0 1.4em;
+  font-size: 1.18em;
+  color: #a9a69f;
+}
+.window__ask div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+.window__btn {
+  padding: 0.7em 1.25em;
+  border-radius: 0.5em;
+  background: #2a2a29;
+}
+.window__btn--main {
+  background: var(--accent);
+  color: #fff;
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 640px) {
+  .window {
+    width: min(92vw, (100svh - 150px) * 0.68);
+    aspect-ratio: 0.68;
+  }
+  .window__app {
+    grid-template-columns: 1fr;
+    font-size: calc(100cqw / 25);
+  }
+  .window__side {
+    display: none;
+  }
+  .window__pane {
+    padding: 1.5em 1.4em;
+  }
+  .window__view--score {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+  .window__score .ring {
+    width: 6.25em;
+  }
+  .window__score strong {
+    font-size: 4.25em;
+  }
+  .window__sheet {
+    padding: 1.5em;
+  }
+  .window__sheet .redline__new,
+  .window__ask p {
+    font-size: 1.05em;
+  }
+  .window__ask b {
+    font-size: 1.75em;
+  }
+}

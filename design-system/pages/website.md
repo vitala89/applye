@@ -9,6 +9,10 @@ The desktop app keeps following `MASTER.md`.
 - **No glow.** No blurred accent shadow anywhere. `--glow-accent` is a 1px line here.
 - **Theme.** Light is the default. Dark is complete and remembered once chosen.
 - **Type.** Inter for headings, labels and buttons. JetBrains Mono is for code only.
+- **Accent phrase.** Instrument Serif italic, once, in the landing headline. It has no Cyrillic, so
+  Russian and Ukrainian use the fallback serif at a smaller size.
+- **App samples.** The app window and document samples stay in English and are hidden from assistive
+  technology, with a translated description. The app window is dark in both themes.
 - **Scenery.** The stroke horizon (`app-stroke-field`) replaces pictures and gradients. It uses
   `--field-1` to `--field-3` and one `--accent` bar.
 - **Motion.** Everything that follows the scroll listens to `ScrollMotion`. The page scrolls natively,

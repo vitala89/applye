@@ -92,9 +92,29 @@
   color-scheme: dark;
 }
 
+/* One accent phrase, in the landing headline. Licence: /fonts/instrument-serif-OFL.txt.
+   The face has no Cyrillic, so Russian and Ukrainian use the fallback serif. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201E, U+2026;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+100-130, U+132-151, U+154-17E, U+218-21B;
+}
+
 /* Headings are Inter on the site. The mono face stays for code. */
 :root {
   --font-brand: var(--font-sans);
+  --font-accent: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --topbar-height: 76px;
 }
 h1,

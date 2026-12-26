@@ -5,12 +5,14 @@ import {
   ElementRef,
   afterNextRender,
   effect,
+  booleanAttribute,
   inject,
+  input,
   viewChild,
 } from '@angular/core';
 import { ThemeService } from '../shell/theme.service';
 import { progress, smooth } from './motion/easing';
-import { MotionFrame, ScrollMotion } from './motion/scroll-motion';
+import { MotionFrame, ScrollMotion, topOf } from './motion/scroll-motion';
 import { FieldShape, LAYERS, bar, strokes } from './stroke-field.geometry';
 
 /** How long the horizon takes to grow in, in milliseconds. */
@@ -36,6 +38,8 @@ const GROW_MS = 1700;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StrokeField {
+  /** The page opening: low ground under the copy, and scrolling the whole section straightens it. */
+  readonly opening = input(false, { transform: booleanAttribute });
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly motion = inject(ScrollMotion);
   private readonly theme = inject(ThemeService).theme;
@@ -73,10 +77,22 @@ export class StrokeField {
 
     this.grow = frame.still ? 1 : Math.min(1, this.grow + frame.dt / GROW_MS);
     const box = canvas.getBoundingClientRect();
-    const fromBottom = frame.vh - box.top;
-    const lean = frame.still ? 1 : 1 - smooth(progress(fromBottom, 0, box.height)) + frame.push;
-    this.paint(pen, { width: box.width, height: box.height, lean, grow: this.grow });
+    this.paint(pen, {
+      width: box.width,
+      height: box.height,
+      lean: frame.still ? 1 : 1 - smooth(this.passed(canvas, box, frame)) + frame.push,
+      grow: this.grow,
+      clearLeft: this.opening(),
+    });
     return this.grow < 1;
+  }
+
+  /** 0..1, how far the reader has scrolled through this scenery. */
+  private passed(canvas: HTMLElement, box: DOMRect, frame: MotionFrame): number {
+    const section = this.opening() ? canvas.closest('section') : null;
+    return section
+      ? progress(-topOf(section, frame), 0, section.offsetHeight - frame.vh)
+      : progress(frame.vh - box.top - frame.lag, 0, box.height);
   }
 
   private paint(pen: CanvasRenderingContext2D, shape: FieldShape): void {

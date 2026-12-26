@@ -44,6 +44,27 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
+### 2026-12-26, Website redesign and quieter design system proposed
+
+- **Status:** partial; design waiting for Owner approval, implementation not started
+- **Branch:** `claude/project-thread-kezme1`
+- **Objective:** Redesign applye.dev on the Applye design system and stop buttons and backgrounds
+  from glowing.
+- **Completed:** Design proposal and working landing prototype in `docs/designs/website-redesign/`.
+- **Not completed:** `libs/ui/tokens.css`, `design-system/MASTER.md` and `apps/web` are unchanged.
+  Prototype copy is English only.
+- **Validation:** `nx build web` passed on the unchanged site. On the prototype: every text node at
+  least 4.5:1 in both themes with the proposed palette, no sideways page scroll at 320, 375, 820 and
+  1440px. The impeccable detector gave three warnings, all reviewed and kept: the column divider in
+  the responsibility table (two hits) and Inter, which is a brand typeface. No screen reader pass yet.
+- **Privacy/security impact:** none.
+- **Decisions and assumptions:** "our site" read as `apps/web`; the palette change is proposed for the
+  shared tokens, so the desktop app changes too.
+- **Open issues or blockers:** Owner approval. New app captures need the desktop app on the Owner's
+  machine.
+- **Next first action:** After approval, implement slice 1 (tokens and `MASTER.md`) in its own PR.
+- **Evidence:** `docs/designs/website-redesign/README.md`.
+
 ### 2026-12-22, Career OS design approval recorded (#617)
 
 - **Status:** complete for approval record; implementation not started

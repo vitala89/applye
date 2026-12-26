@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-palette="new">
+  <head>
+    <meta charset="utf-8" />
+    <title>Applye website redesign</title>
+    <meta
+      name="claude:search"
+      content="Clickable prototype of the redesigned Applye landing page. Shows a marked-up CV sheet in the hero, a two-column table of what the app does and what the person does, product screens and a comparison table. A bar at the bottom switches between the current and the proposed palette and between dark and light themes."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+    />
+    <style>
+      /* Proposed token values. Names match libs/ui/tokens.css. */
+      :root {
+        --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+        --sans: 'Inter', system-ui, sans-serif;
+        --bg: #141413;
+        --s1: #1b1b1a;
+        --sunk: #242422;
+        --line: #2c2b28;
+        --line2: #3b3a35;
+        --ink: #e6e4df;
+        --ink2: #a3a099;
+        --ink3: #8d8a83;
+        --accent: #555bb5;
+        --accent-h: #4b51a8;
+        --accent-t: #a3a7d9;
+        --fg: #fff;
+        --ring: rgba(125, 131, 205, 0.55);
+        --glow: 0 0 0 1px #555bb5;
+        --ok: #7fb598;
+        --warn: #cfa765;
+        --bad: #d08a86;
+        --paper: #d8d7d3;
+        --paper-ink: #1d1d1c;
+        --paper-2: #4a4945;
+        --paper-line: #b9b7b1;
+        --mark: #c6c8e2;
+        --dim: brightness(0.86);
+        color-scheme: dark;
+      }
+      [data-theme='light'] {
+        --bg: #ececea;
+        --s1: #f5f5f4;
+        --sunk: #e2e2df;
+        --line: #d6d6d2;
+        --line2: #bdbdb8;
+        --ink: #1a1a1c;
+        --ink2: #505057;
+        --ink3: #606066;
+        --accent: #4b51a8;
+        --accent-h: #3f4593;
+        --accent-t: #454b9e;
+        --glow: 0 0 0 1px #4b51a8;
+        --ok: #2c6b4b;
+        --warn: #7a5714;
+        --bad: #a13a38;
+        --paper: #fafafa;
+        --paper-line: #d2d2ce;
+        --mark: #dcdef2;
+        --dim: none;
+        color-scheme: light;
+      }
+      /* Current shipped values, for comparison only. */
+      [data-palette='old'] {
+        --bg: #1c1b19;
+        --s1: #222220;
+        --sunk: #2e2c26;
+        --line: #35332c;
+        --line2: #3c392f;
+        --ink: #f4f2ed;
+        --ink2: #9a968c;
+        --ink3: #9a968c;
+        --accent: #4f5bff;
+        --accent-h: #6366f1;
+        --accent-t: #818cf8;
+        --glow: 0 0 0 1px rgba(79, 91, 255, 0.4), 0 0 20px rgba(79, 91, 255, 0.24);
+        --ok: #4ecb8c;
+        --warn: #f0b85c;
+        --bad: #f07a7a;
+        --paper: #fff;
+        --dim: none;
+      }
+      [data-palette='old'][data-theme='light'] {
+        --bg: #fafaf8;
+        --s1: #fff;
+        --sunk: #f4f4f2;
+        --line: #ececee;
+        --line2: #d6d6da;
+        --ink: #16161a;
+        --ink2: #5a5a63;
+        --ink3: #726e64;
+        --accent: #4f5bff;
+        --accent-h: #3a33d6;
+        --accent-t: #4f5bff;
+        --glow: 0 0 0 1px rgba(79, 91, 255, 0.24), 0 0 16px rgba(79, 91, 255, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.65 var(--sans);
+        overflow-x: clip;
+        padding-bottom: 64px;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--mono);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(28px, 3.6vw, 42px);
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+      a {
+        color: var(--accent-t);
+        text-underline-offset: 3px;
+      }
+      .shell {
+        max-width: 1248px;
+        margin: auto;
+        padding-inline: 24px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ring);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+      section {
+        padding-block: clamp(72px, 10vw, 136px);
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--ink2);
+        max-width: 58ch;
+        margin-top: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font: 500 14px var(--mono);
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.14s,
+          border-color 0.14s;
+      }
+      .btn.p {
+        background: var(--accent);
+        color: var(--fg);
+      }
+      .btn.p:hover {
+        background: var(--accent-h);
+      }
+      .btn.g {
+        color: var(--ink);
+        border-color: var(--line2);
+      }
+      .btn.g:hover {
+        background: var(--sunk);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      header .shell {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 60px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: 500 17px var(--mono);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .brand svg {
+        width: 18px;
+      }
+      nav a {
+        font: 14px var(--mono);
+        color: var(--ink2);
+        text-decoration: none;
+        margin-left: 24px;
+      }
+      nav a:hover {
+        color: var(--ink);
+      }
+
+      /* Hero: the page's picture is a CV being read. */
+      .hero {
+        padding-block: 0;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .hero .shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        gap: 56px;
+      }
+      .say {
+        padding-block: clamp(56px, 8vw, 112px);
+      }
+      h1 {
+        font-size: clamp(32px, 4.45vw, 58px);
+      }
+      .say .lead {
+        margin-block: 28px 32px;
+        max-width: 46ch;
+      }
+      .facts {
+        margin-top: 24px;
+        font-size: 14px;
+        color: var(--ink3);
+      }
+      .desk {
+        position: relative;
+        height: 640px;
+        margin-top: 56px;
+      }
+      .sheet {
+        position: absolute;
+        inset: 0 150px auto 0;
+        height: 760px;
+        background: var(--paper);
+        color: var(--paper-ink);
+        padding: 36px 34px;
+        border-radius: 3px 3px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .sheet b.n {
+        display: block;
+        font: 700 22px/1.2 var(--mono);
+        letter-spacing: -0.03em;
+      }
+      .sheet .c {
+        color: var(--paper-2);
+        margin-bottom: 18px;
+      }
+      .sheet h3 {
+        font-size: 13px;
+        letter-spacing: 0;
+        border-bottom: 1px solid var(--paper-line);
+        padding-bottom: 5px;
+        margin: 20px 0 10px;
+      }
+      .sheet p + p {
+        margin-top: 9px;
+      }
+      del {
+        color: #6b5250;
+        text-decoration-color: #a13a38;
+      }
+      ins {
+        text-decoration: none;
+        background: var(--mark);
+      }
+      .m {
+        border-bottom: 2px solid #a07324;
+      }
+      .note {
+        position: absolute;
+        right: 0;
+        width: 172px;
+        background: var(--bg);
+        border: 1px solid var(--line2);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ink2);
+      }
+      .note strong {
+        display: block;
+        color: var(--ink);
+        font: 500 13px var(--mono);
+        margin-bottom: 2px;
+      }
+      .note.s strong {
+        font-size: 30px;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+
+      /* The line: the bar from the logo, separating the app's work from yours. */
+      .ledger {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 56px;
+        table-layout: fixed;
+      }
+      .ledger th {
+        font: 700 20px var(--mono);
+        text-align: left;
+        padding: 0 0 20px;
+      }
+      .ledger td {
+        vertical-align: top;
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+        font-size: 17px;
+        color: var(--ink2);
+      }
+      .ledger th:first-child,
+      .ledger td:first-child {
+        padding-right: 48px;
+      }
+      .ledger th:last-child,
+      .ledger td:last-child {
+        padding-left: 48px;
+        border-left: 6px solid var(--accent);
+        color: var(--ink);
+      }
+      .ledger td strong {
+        display: block;
+        font: 500 17px/1.4 var(--mono);
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .ledger tr.end td {
+        padding-block: 36px;
+        font-size: 17px;
+      }
+      .ledger tr.end td strong {
+        font-weight: 700;
+        font-size: clamp(22px, 2.6vw, 32px);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      .ledger tr.end td:first-child strong {
+        color: var(--ink3);
+      }
+
+      .alt {
+        background: var(--s1);
+        border-block: 1px solid var(--line);
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: 7fr 4fr;
+        gap: 40px 56px;
+        align-items: end;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+      }
+      .app {
+        border: 1px solid var(--line2);
+      }
+      .shots h3,
+      .two h3 {
+        font-size: 22px;
+      }
+      .cap p {
+        color: var(--ink2);
+        margin-top: 12px;
+      }
+      .cap a {
+        display: inline-block;
+        margin-top: 14px;
+      }
+      .shots .b {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 4fr 7fr;
+        gap: 56px;
+        align-items: end;
+        margin-top: 56px;
+      }
+
+      .engines {
+        font: 500 clamp(20px, 2.7vw, 32px)/1.5 var(--mono);
+        letter-spacing: -0.03em;
+        margin-top: 40px;
+      }
+      .engines div {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        align-items: baseline;
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      .engines span {
+        font: 15px var(--sans);
+        letter-spacing: 0;
+        color: var(--ink2);
+      }
+      .small {
+        font-size: 14px;
+        color: var(--ink3);
+        margin-top: 16px;
+      }
+
+      .market {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .paper {
+        filter: var(--dim);
+      }
+      .paper img {
+        border-radius: 3px;
+      }
+      ul {
+        padding: 0;
+        margin: 28px 0 0;
+        list-style: none;
+      }
+      li {
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        color: var(--ink2);
+      }
+
+      .cmp {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 44px;
+        font-size: 15px;
+      }
+      .cmp th,
+      .cmp td {
+        text-align: left;
+        padding: 15px 18px;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .cmp thead th {
+        font: 500 16px var(--mono);
+      }
+      .cmp thead td,
+      .cmp thead th {
+        border: 0;
+      }
+      .cmp tbody th {
+        font-weight: 500;
+        color: var(--ink2);
+        padding-left: 0;
+        width: 22%;
+      }
+      .cmp td {
+        color: var(--ink2);
+      }
+      .cmp td.us {
+        color: var(--ink);
+        background: var(--s1);
+        font-weight: 500;
+      }
+      .cmp thead .us {
+        background: var(--s1);
+        border-radius: 8px 8px 0 0;
+      }
+      .cmp .us {
+        width: 28%;
+      }
+      .cmp tbody tr:last-child .us {
+        border-radius: 0 0 8px 8px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        margin-top: 56px;
+      }
+      .faq {
+        display: grid;
+        grid-template-columns: 4fr 7fr;
+        gap: 56px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+      }
+      details:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        font: 500 17px var(--mono);
+        padding: 18px 0;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '+';
+        color: var(--ink3);
+      }
+      [open] > summary::after {
+        content: '\2212';
+      }
+      details p {
+        color: var(--ink2);
+        padding-bottom: 22px;
+        max-width: 66ch;
+      }
+      .last {
+        padding-block: clamp(64px, 8vw, 104px);
+        border-bottom: 1px solid var(--line);
+      }
+      .last .shell {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .last h2 {
+        font-size: clamp(30px, 5vw, 64px);
+      }
+      footer {
+        padding-block: 40px;
+        color: var(--ink3);
+        font-size: 14px;
+      }
+      footer .shell {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+      }
+      footer a {
+        color: var(--ink2);
+      }
+      footer span {
+        margin-right: auto;
+      }
+
+      .tool {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 9;
+        background: var(--sunk);
+        border-top: 1px solid var(--line2);
+        padding: 8px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        justify-content: center;
+        align-items: center;
+        font-size: 13px;
+        color: var(--ink2);
+      }
+      .tool button {
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--line2);
+        background: transparent;
+        color: var(--ink);
+        font: 500 13px var(--sans);
+        cursor: pointer;
+      }
+      .tool button:first-of-type {
+        border-radius: 6px 0 0 6px;
+      }
+      .tool button:last-of-type {
+        border-radius: 0 6px 6px 0;
+        border-left: 0;
+      }
+      .tool button[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      @media (max-width: 940px) {
+        .hero .shell,
+        .shots,
+        .shots .b,
+        .market,
+        .two,
+        .faq {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+        .say {
+          padding-bottom: 0;
+        }
+        h1 {
+          font-size: clamp(27px, 7.9vw, 54px);
+        }
+        .desk {
+          height: 520px;
+          margin-top: 8px;
+        }
+        nav a:not(.keep) {
+          display: none;
+        }
+        .shots .b {
+          margin-top: 24px;
+        }
+      }
+      @media (max-width: 560px) {
+        .shell {
+          padding-inline: 18px;
+        }
+        .sheet {
+          right: 58px;
+          padding: 24px 64px 24px 20px;
+          font-size: 12px;
+        }
+        .note {
+          width: 132px;
+          font-size: 12px;
+          padding: 8px 10px;
+        }
+        .ledger th:first-child,
+        .ledger td:first-child {
+          padding-right: 16px;
+        }
+        .ledger th:last-child,
+        .ledger td:last-child {
+          padding-left: 16px;
+          border-left-width: 4px;
+        }
+        .ledger td {
+          font-size: 15px;
+        }
+        .ledger td strong {
+          font-size: 15px;
+        }
+        .engines div {
+          grid-template-columns: 1fr;
+        }
+        .cmp {
+          min-width: 600px;
+          font-size: 14px;
+        }
+        .cmp th,
+        .cmp td {
+          padding: 13px 12px;
+        }
+        .shots .app {
+          height: 300px;
+          object-fit: cover;
+          object-position: 0 100%;
+        }
+        .shots .b .app {
+          object-position: 62% 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M37 10h8L15 54H7z" fill="currentColor" />
+            <path d="M50 10h8v44h-8z" fill="var(--accent)" /></svg
+          >applye</a
+        >
+        <nav aria-label="Primary">
+          <a href="#line">How it works</a><a href="#compare">Compare</a><a href="#faq">FAQ</a
+          ><a class="keep" href="https://github.com/vitala89/applye">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="shell">
+          <div class="say">
+            <h1>Drafting is automated.<br />Submitting is not.</h1>
+            <p class="lead">
+              Applye Desktop reads a job the way a recruiter would, drafts the CV for it, and stops
+              there. Your data stays on your machine. Sending the application stays with you.
+            </p>
+            <div class="row">
+              <a class="btn p" href="https://github.com/vitala89/applye/releases">Download</a
+              ><a class="btn g" href="https://applye.dev/docs/">Read the docs</a>
+            </div>
+            <p class="facts">Free and MIT licensed. No Applye account, no desktop telemetry.</p>
+          </div>
+          <div
+            class="desk"
+            role="img"
+            aria-label="Sample CV with one line rewritten and three notes from the recruiter check: fit 72, a German language gap, and no notice period stated."
+          >
+            <div class="sheet" aria-hidden="true">
+              <b class="n">Mira Halvorsen</b>
+              <div class="c">Senior Frontend Engineer, Berlin</div>
+              <h3>Summary</h3>
+              <p>
+                Senior frontend engineer with seven years on product surfaces that other teams
+                depend on. Owns quality end to end: performance budgets, accessibility gates and the
+                build that enforces both.
+              </p>
+              <h3>Experience</h3>
+              <p><b>Halden Interactive</b>, since 2022</p>
+              <p>
+                <del>Worked on bundle size and performance.</del>
+                <ins
+                  >Cut the largest bundle from 1.9 MB to 640 KB by splitting the editor route and
+                  dropping three overlapping date libraries.</ins
+                >
+              </p>
+              <p>
+                Introduced accessibility review as a release gate; the console now passes WCAG 2.2
+                AA on every shipped screen.
+              </p>
+              <p>Mentored three engineers, two of whom now run their own areas.</p>
+              <h3>Languages</h3>
+              <p>English C1, <span class="m">German B1</span></p>
+              <h3>Availability</h3>
+              <p><span class="m">Currently employed</span></p>
+            </div>
+            <div class="note s" style="top: 34px">
+              <strong>72</strong>Recruiter fit, Fullstack Engineer at Vantaform
+            </div>
+            <div class="note" style="top: 252px">
+              <strong>Rewritten</strong>Read it. Keep it or change it.
+            </div>
+            <div class="note" style="top: 452px">
+              <strong>Gap</strong>The role asks for German B2.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="line">
+        <div class="shell">
+          <h2>There is a line, and Applye stays on its side.</h2>
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">Applye</th>
+                <th scope="col">You</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Reads the job like a recruiter</strong>A fit score, the keywords you are
+                  missing, the red flags, and a plain ATS pass or fail.
+                </td>
+                <td>
+                  <strong>Paste a job, then decide</strong>A low score is an answer too. Skipping a
+                  role costs you nothing.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Drafts the CV in three passes</strong>A rewrite, a critique that argues
+                  with it, then a clean PDF that survives ATS parsing.
+                </td>
+                <td>
+                  <strong>Read every line</strong>Nothing becomes a file until you have reviewed it.
+                </td>
+              </tr>
+              <tr class="end">
+                <td><strong>Does nothing here</strong>There is no auto-apply, by principle.</td>
+                <td><strong>Submit</strong>A recruiter is a person. That relationship is yours.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Keeps the dates</strong>Stages are dated for you, and an overdue follow-up
+                  gets a badge.
+                </td>
+                <td>
+                  <strong>Move the role along</strong>Applied, interview, offer. Drag it when
+                  something changes.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="shell shots">
+          <figure>
+            <img
+              class="app"
+              src="score.jpg"
+              width="1400"
+              height="1025"
+              alt="Applye scoring screen: language requirements at 60 percent, one missing keyword, likely to pass the ATS scan, and three red flags"
+            />
+          </figure>
+          <div class="cap">
+            <h2>Signal, not encouragement.</h2>
+            <p>
+              This is the app's own screen for a role that scored 72. It names the gap, says what it
+              will cost you, and lists what to settle before you apply.
+            </p>
+            <a href="https://applye.dev/methodology/">How the scoring works</a>
+          </div>
+          <div class="b">
+            <div class="cap">
+              <h3>One board, on your disk</h3>
+              <p>
+                Every role you are chasing, with its stage, score and next date. It lives in a
+                single SQLite file. Delete the file and it is gone.
+              </p>
+            </div>
+            <figure>
+              <img
+                class="app"
+                src="pipeline.jpg"
+                width="922"
+                height="472"
+                alt="Applye pipeline board with applied, interview and offer columns; one card is marked overdue"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="shell">
+          <h2>Works with the AI you already pay for.</h2>
+          <p class="lead">
+            Applye ships no model and resells no tokens. Calls go straight from your machine to the
+            provider you choose, and only when you ask.
+          </p>
+          <div class="engines">
+            <div><span>With an API key</span>Anthropic Claude, DeepSeek</div>
+            <div><span>With a CLI subscription</span>Claude Code, Codex CLI</div>
+          </div>
+          <p class="small">
+            Independent trademarks of their owners. No affiliation or endorsement implied.
+          </p>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="shell market">
+          <div>
+            <h2>It does the local paperwork.</h2>
+            <p class="lead">
+              In Germany, the Agentur für Arbeit wants proof that you are applying. Applye builds
+              that report from the applications you already track.
+            </p>
+            <ul>
+              <li>CVs, cover letters and interview prep in six languages</li>
+              <li>Photo or no photo, dates and layout as each market expects</li>
+              <li>Visa and work-permit awareness, including the EU Blue Card</li>
+            </ul>
+          </div>
+          <figure class="paper">
+            <img
+              src="report.jpg"
+              width="1618"
+              height="867"
+              alt="German job-search activity report generated by Applye, listing five applications with status and date"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="compare">
+        <div class="shell">
+          <h2>Three tools, one missing one.</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label="Comparison">
+            <table class="cmp">
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col" class="us">Applye</th>
+                  <th scope="col">Cloud SaaS</th>
+                  <th scope="col">career-ops</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Your data lives</th>
+                  <td class="us">On your machine</td>
+                  <td>In their cloud</td>
+                  <td>In local files</td>
+                </tr>
+                <tr>
+                  <th scope="row">You use it in</th>
+                  <td class="us">A desktop app</td>
+                  <td>A web app</td>
+                  <td>A terminal and an AI coding CLI</td>
+                </tr>
+                <tr>
+                  <th scope="row">Price</th>
+                  <td class="us">Free, MIT</td>
+                  <td>$9 to $40 a month</td>
+                  <td>Free, MIT</td>
+                </tr>
+                <tr>
+                  <th scope="row">Auto-apply</th>
+                  <td class="us">Never</td>
+                  <td>Some do</td>
+                  <td>Never</td>
+                </tr>
+                <tr>
+                  <th scope="row">Local paperwork</th>
+                  <td class="us">Built in</td>
+                  <td>No</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <th scope="row">On your phone</th>
+                  <td class="us">No</td>
+                  <td>Yes</td>
+                  <td>No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="two">
+            <div>
+              <h3>Use it if</h3>
+              <ul>
+                <li>You want fewer, better-targeted applications.</li>
+                <li>You care where your job-search data lives.</li>
+                <li>You already have an AI subscription or an API key.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Look elsewhere if</h3>
+              <ul>
+                <li>You want a bot that applies for you.</li>
+                <li>You need a synced account or a phone app today.</li>
+                <li>You want help making up experience.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt" id="faq">
+        <div class="shell faq">
+          <h2>Straight answers.</h2>
+          <div>
+            <details open>
+              <summary>Is it really free?</summary>
+              <p>
+                The desktop core is MIT-licensed and works without an Applye subscription. Optional
+                hosted services may have paid plans later; the local workflow stays usable without
+                them.
+              </p>
+            </details>
+            <details>
+              <summary>What AI do I need?</summary>
+              <p>
+                An Anthropic or DeepSeek API key, or a Claude Code or Codex subscription you already
+                have. Nothing calls a model until you ask.
+              </p>
+            </details>
+            <details>
+              <summary>Is my data private?</summary>
+              <p>
+                Your profile, jobs and documents live in a local SQLite database. Data leaves the
+                machine only when you call an AI provider you configured.
+              </p>
+            </details>
+            <details>
+              <summary>Does it work outside Germany?</summary>
+              <p>
+                Yes. Nothing in the core loop assumes a country. The local paperwork is an extra,
+                never a requirement.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="last">
+        <div class="shell">
+          <h2>The last click is yours.</h2>
+          <a class="btn p" href="https://github.com/vitala89/applye/releases">Download Applye</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="shell">
+        <span>MIT licensed, © 2026 Applye. Sample data throughout.</span
+        ><a href="https://applye.dev/docs/">Docs</a><a href="https://applye.dev/privacy/">Privacy</a
+        ><a href="https://applye.dev/changelog/">Changelog</a>
+      </div>
+    </footer>
+
+    <div class="tool" lang="ru">
+      <div>
+        Палитра: <button data-k="palette" data-v="new">Новая</button
+        ><button data-k="palette" data-v="old">Текущая</button>
+      </div>
+      <div>
+        Тема: <button data-k="theme" data-v="dark">Тёмная</button
+        ><button data-k="theme" data-v="light">Светлая</button>
+      </div>
+    </div>
+    <script>
+      {
+        const r = document.documentElement,
+          bs = [...document.querySelectorAll('.tool button')];
+        const draw = () =>
+          bs.forEach((b) => b.setAttribute('aria-pressed', r.dataset[b.dataset.k] === b.dataset.v));
+        bs.forEach((b) =>
+          b.addEventListener('click', () => {
+            r.dataset[b.dataset.k] = b.dataset.v;
+            draw();
+          }),
+        );
+        new MutationObserver(draw).observe(r, {
+          attributes: true,
+          attributeFilter: ['data-theme'],
+        });
+        r.dataset.theme ||= 'dark';
+        draw();
+      }
+    </script>
+  </body>
+</html>

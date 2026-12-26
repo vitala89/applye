@@ -18,8 +18,8 @@ Career Discovery, and a web backend remain later. Existing Profile, Experience, 
 Story Bank rows are not converted.
 
 **Website redesign** (website only) is approved: [`docs/designs/website-redesign/`](../designs/website-redesign/README.md)
-(2026-12-26). Slices 1 to 3 (site theme, header and footer; landing page in six languages; all other
-pages) are implemented and wait for review. The social image and press kit follow.
+(2026-12-26). All four slices (site theme, header and footer; landing page in six languages; other
+pages; social image) are implemented and wait for review. The press kit still holds the old hero banner.
 
 ## Active product direction
 

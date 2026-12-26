@@ -17,7 +17,7 @@ Evidence desktop persistence (#597), then approved Career OS slices
 Career Discovery, and a web backend remain later. Existing Profile, Experience, Education, and
 Story Bank rows are not converted.
 
-**Website redesign and quieter design system** is proposed at
+**Website redesign** (website only) is proposed at
 [`docs/designs/website-redesign/`](../designs/website-redesign/README.md) (2026-12-26) and waits for
 Owner approval. Nothing is implemented.
 

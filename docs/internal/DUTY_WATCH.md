@@ -44,26 +44,26 @@ Before a watch can be marked complete:
 
 ## Watch Log
 
-### 2026-12-26, Website redesign and quieter design system proposed
+### 2026-12-26, Website redesign proposed
 
 - **Status:** partial; design waiting for Owner approval, implementation not started
 - **Branch:** `claude/project-thread-kezme1`
-- **Objective:** Redesign applye.dev on the Applye design system and stop buttons and backgrounds
-  from glowing.
-- **Completed:** Design proposal and working landing prototype in `docs/designs/website-redesign/`.
-- **Not completed:** `libs/ui/tokens.css`, `design-system/MASTER.md` and `apps/web` are unchanged.
+- **Objective:** Redesign applye.dev without glowing buttons and backgrounds. The Owner narrowed it to
+  the website only, with the scroll-led rhythm of heynatively.com, a flat open screen instead of a
+  laptop, our own light background and no added libraries.
+- **Completed:** Design proposal (revision 2) and working landing prototype in
+  `docs/designs/website-redesign/`.
+- **Not completed:** `apps/web`, `libs/ui/tokens.css` and `design-system/MASTER.md` are unchanged.
   Prototype copy is English only.
-- **Validation:** `nx build web` passed on the unchanged site. On the prototype: every text node at
-  least 4.5:1 in both themes with the proposed palette, no sideways page scroll at 320, 375, 820 and
-  1440px. The impeccable detector gave three warnings, all reviewed and kept: the column divider in
-  the responsibility table (two hits) and Inter, which is a brand typeface. No screen reader pass yet.
+- **Validation:** `nx build web` passed on the unchanged site. On the prototype: text contrast at least
+  5:1 in both themes, no sideways page scroll at 320, 375, 820, 1024 and 1440px, all content visible
+  with reduced motion and with scripts off, no long frames in a scripted headless scroll. The
+  impeccable detector gave one warning, kept: Inter is a brand typeface. No screen reader or real phone
+  pass yet.
 - **Privacy/security impact:** none.
-- **Decisions and assumptions:** "our site" read as `apps/web`; the palette change is proposed for the
-  shared tokens, so the desktop app changes too.
-- **Open issues or blockers:** Owner approval. New app captures need the desktop app on the Owner's
-  machine.
-- **Next first action:** After approval, implement slice 1 (tokens and `MASTER.md`) in its own PR.
-- **Evidence:** `docs/designs/website-redesign/README.md`.
+- **Decisions and assumptions:** the prototype follows the Owner's December design system artifact for
+  type (Inter, one Instrument Serif phrase) and opens in light; `MASTER.md` differs until approval.
+- **Next first action:** Owner reviews the prototype and approves or edits revision 2; then slice 1.
 
 ### 2026-12-22, Career OS design approval recorded (#617)
 
